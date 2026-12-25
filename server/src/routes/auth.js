@@ -63,7 +63,7 @@ export function authRoutes(pool, cfg) {
   });
 
   r.get("/me", requireUser, (req, res) => {
-    res.json({ user: publicUser(req.user), region: cfg.dataRegion, ai: cfg.ai.enabled });
+    res.json({ user: publicUser(req.user), region: cfg.dataRegion, ai: cfg.ai.enabled, evidence: !!cfg.evidenceOn });
   });
 
   r.post("/password", requireUser, async (req, res) => {

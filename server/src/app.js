@@ -6,11 +6,14 @@ import { adminRoutes } from "./routes/admin.js";
 import { aiRoutes } from "./routes/ai.js";
 import { assessmentRoutes } from "./routes/assessments.js";
 import { authRoutes } from "./routes/auth.js";
+import { evidenceRoutes } from "./routes/evidence.js";
+import { remediationRoutes } from "./routes/remediation.js";
 import { csrfGuard, requireUser, sessionMiddleware } from "./security.js";
 
 const WEB = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "web");
 
-export function createApp({ pool, cfg, aiClient } = {}) {
+export function createApp({ pool, cfg, aiClient, storage } = {}) {
+  cfg = { ...cfg, evidenceOn: !!storage };
   const app = express();
   app.disable("x-powered-by");
   app.set("trust proxy", cfg.trustProxy);
@@ -49,11 +52,13 @@ export function createApp({ pool, cfg, aiClient } = {}) {
   api.use(requireUser);
   api.use("/assessments", assessmentRoutes(pool));
   api.use("/ai", aiRoutes(pool, cfg, { client: aiClient }));
+  api.use("/", evidenceRoutes(pool, storage));
+  api.use("/", remediationRoutes(pool));
   api.use("/", adminRoutes(pool, cfg));
   api.use((_req, res) => res.status(404).json({ error: "not_found", message: "Unknown API route." }));
   // eslint-disable-next-line no-unused-vars
   api.use((err, _req, res, _next) => {
-    if (err.type === "entity.too.large") return res.status(413).json({ error: "too_large", message: "The request is too large." });
+    if (err.type === "entity.too.large") return res.status(413).json({ error: "too_large", message: "The file or request is too large (files up to 25 MB)." });
     if (err.type === "entity.parse.failed") return res.status(400).json({ error: "invalid", message: "The request is not valid JSON." });
     console.error(err);
     res.status(500).json({ error: "server_error", message: "Something went wrong on the server." });

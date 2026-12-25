@@ -27,6 +27,12 @@ export function loadConfig(overrides = {}) {
       // Where inference runs matters for data residency: see docs/DEPLOYMENT.md.
       baseUrl: env.ANTHROPIC_BASE_URL || undefined,
     },
+    // Evidence files: encrypted at rest and stored in EVIDENCE_DIR (an in-country persistent volume).
+    // Off when either is unset; the rest of the app works without it.
+    evidence: {
+      dir: env.EVIDENCE_DIR || "",
+      key: env.EVIDENCE_KEY || "",
+    },
     ...overrides,
   };
   if (!cfg.databaseUrl) cfg.databaseUrl = required("DATABASE_URL");

@@ -2,6 +2,7 @@ import { createApp } from "./app.js";
 import { loadConfig } from "./config.js";
 import { createPool } from "./db.js";
 import { migrate } from "./migrate.js";
+import { createStorage } from "./storage.js";
 
 const cfg = loadConfig();
 const pool = createPool(cfg.databaseUrl);
@@ -9,8 +10,12 @@ const pool = createPool(cfg.databaseUrl);
 const applied = await migrate(pool);
 if (applied.length) console.log(`Applied migrations: ${applied.join(", ")}`);
 
-const server = createApp({ pool, cfg }).listen(cfg.port, () => {
-  console.log(`Data Protection Workbench listening on :${cfg.port} (data region ${cfg.dataRegion}, AI ${cfg.ai.enabled ? "on" : "off"})`);
+// Evidence storage is optional; a half-configured setup is an error rather than silently off.
+let storage = null;
+if (cfg.evidence.dir || cfg.evidence.key) storage = createStorage({ dir: cfg.evidence.dir, masterKey: cfg.evidence.key });
+
+const server = createApp({ pool, cfg, storage }).listen(cfg.port, () => {
+  console.log(`Data Protection Workbench listening on :${cfg.port} (data region ${cfg.dataRegion}, AI ${cfg.ai.enabled ? "on" : "off"}, evidence ${storage ? "on" : "off"})`);
 });
 
 const stop = () => server.close(() => pool.end().then(() => process.exit(0)));

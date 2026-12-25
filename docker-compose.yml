@@ -25,6 +25,12 @@ services:
       DATA_REGION: SA
       COOKIE_SECURE: "false" # local http only; keep the default (true) behind HTTPS
       AI_ENABLED: "false"
+      EVIDENCE_DIR: /data/evidence
+      # Local demo key only. In production the key comes from a secret manager.
+      EVIDENCE_KEY: ${EVIDENCE_KEY:-bG9jYWwtZGVtby1rZXktbm90LWZvci1wcm9kdWN0aW8=}
+    volumes:
+      - evidence:/data/evidence
 
 volumes:
   dbdata:
+  evidence:
