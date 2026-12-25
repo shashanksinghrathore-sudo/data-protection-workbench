@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin · Data Protection Workbench</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="hosted.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div><p class="brand">intellect&amp;</p><h1>Administration</h1><p class="sub" id="who"></p></div>
+    <div><a href="/">Back to the workbench</a></div>
+  </div>
+
+  <section class="card" id="sec-orgs">
+    <h2>Client organisations</h2>
+    <p class="sub" id="orgs-note"></p>
+    <form id="f-org" class="row" hidden>
+      <div><label for="org-name">Name</label><input id="org-name" required maxlength="200"></div>
+      <div><label for="org-region">Data region</label><input id="org-region" readonly></div>
+      <div style="flex:0 0 auto"><button class="btn primary" type="submit">Add organisation</button></div>
+    </form>
+    <div class="scroll"><table><thead><tr><th>Name</th><th>Region</th><th>AI document reading</th><th></th></tr></thead><tbody id="orgs"></tbody></table></div>
+  </section>
+
+  <section class="card" id="sec-users">
+    <h2>Users</h2>
+    <p class="sub">New accounts get a temporary password, shown once. Give it to the person through a separate channel; they must change it at first sign-in.</p>
+    <form id="f-user" class="row">
+      <div><label for="u-email">Email</label><input id="u-email" type="email" required maxlength="320"></div>
+      <div><label for="u-name">Name</label><input id="u-name" maxlength="200"></div>
+      <div><label for="u-role">Role</label><select id="u-role"></select></div>
+      <div id="u-org-wrap"><label for="u-org">Organisation</label><select id="u-org"></select></div>
+      <div style="flex:0 0 auto"><button class="btn primary" type="submit">Create account</button></div>
+    </form>
+    <div id="user-msg" class="msg" role="status" hidden></div>
+    <div class="scroll" style="margin-top:12px"><table><thead><tr><th>User</th><th>Role</th><th>Organisation</th><th>Last sign-in</th><th></th></tr></thead><tbody id="users"></tbody></table></div>
+  </section>
+
+  <section class="card" id="sec-audit">
+    <h2>Audit trail</h2>
+    <p class="sub">Sign-ins, account changes, assessment changes and AI use. Assessment content and documents are never written here.</p>
+    <div class="row"><div><label for="a-org">Organisation</label><select id="a-org"></select></div><div style="flex:0 0 auto"><button class="btn" id="b-audit" type="button">Show</button></div></div>
+    <div class="scroll" style="margin-top:12px"><table><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Detail</th></tr></thead><tbody id="audit"></tbody></table></div>
+  </section>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

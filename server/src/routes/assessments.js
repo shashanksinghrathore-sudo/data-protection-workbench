@@ -1,0 +1,113 @@
+// Assessments: the workbench's assessment document, stored per organisation with
+// optimistic concurrency (version) and saved checkpoints.
+import { Router } from "express";
+import { z } from "zod";
+import { tx } from "../db.js";
+import { audit, canAccessOrg, requireRole, visibleOrgIds } from "../security.js";
+
+const uuid = z.string().uuid();
+const MAX_STATE_BYTES = 8 * 1024 * 1024;
+const state = z.record(z.string(), z.unknown()).refine((s) => JSON.stringify(s).length <= MAX_STATE_BYTES, "Assessment is too large.");
+const summary = (a) => ({ id: a.id, orgId: a.org_id, orgName: a.org_name, name: a.name, version: a.version, gaps: a.gaps, updatedAt: a.updated_at, createdAt: a.created_at, updatedBy: a.updated_by_email || null });
+
+export function assessmentRoutes(pool) {
+  const r = Router();
+
+  // Loads the assessment and checks access; responds 404 for both missing and forbidden.
+  async function load(req, res, withState = true) {
+    const id = uuid.safeParse(req.params.id);
+    if (!id.success) { res.status(404).json({ error: "not_found", message: "No such assessment." }); return null; }
+    const { rows } = await pool.query(
+      `SELECT a.id, a.org_id, a.name, a.version, a.gaps, a.updated_at, a.created_at ${withState ? ", a.state" : ""}, o.name AS org_name, o.data_region
+         FROM assessments a JOIN organisations o ON o.id = a.org_id WHERE a.id = $1 AND NOT a.archived`, [id.data]);
+    const a = rows[0];
+    if (!a || !(await canAccessOrg(pool, req.user, a.org_id))) { res.status(404).json({ error: "not_found", message: "No such assessment." }); return null; }
+    return a;
+  }
+
+  r.get("/", async (req, res) => {
+    const ids = await visibleOrgIds(pool, req.user);
+    const org = req.query.org ? uuid.safeParse(req.query.org) : null;
+    if (org && !org.success) return res.status(400).json({ error: "invalid", message: "Invalid organisation." });
+    const filter = org ? [org.data].filter((o) => ids === null || ids.includes(o)) : ids;
+    const { rows } = await pool.query(
+      `SELECT a.id, a.org_id, a.name, a.version, a.gaps, a.updated_at, a.created_at, o.name AS org_name, u.email AS updated_by_email
+         FROM assessments a JOIN organisations o ON o.id = a.org_id LEFT JOIN users u ON u.id = a.updated_by
+        WHERE NOT a.archived AND ($1::uuid[] IS NULL OR a.org_id = ANY($1))
+        ORDER BY a.updated_at DESC LIMIT 500`, [filter]);
+    res.json({ assessments: rows.map(summary) });
+  });
+
+  r.post("/", async (req, res) => {
+    const body = z.object({ orgId: uuid.optional(), name: z.string().trim().min(1).max(200), state, gaps: z.number().int().min(0).max(100000).default(0) }).safeParse(req.body);
+    if (!body.success) return res.status(400).json({ error: "invalid", message: body.error.issues[0]?.message || "Invalid assessment." });
+    const orgId = body.data.orgId || req.user.org_id;
+    if (!(await canAccessOrg(pool, req.user, orgId))) return res.status(403).json({ error: "forbidden", message: "Choose an organisation you have access to." });
+    const { rows } = await pool.query(
+      `INSERT INTO assessments (org_id, name, state, gaps, created_by, updated_by) VALUES ($1,$2,$3,$4,$5,$5)
+       RETURNING id, org_id, name, version, gaps, updated_at, created_at`, [orgId, body.data.name, body.data.state, body.data.gaps, req.user.id]);
+    await audit(pool, req, "assessment_created", { orgId, target: rows[0].id });
+    res.status(201).json({ assessment: summary(rows[0]) });
+  });
+
+  r.get("/:id", async (req, res) => {
+    const a = await load(req, res);
+    if (a) res.json({ assessment: { ...summary(a), state: a.state } });
+  });
+
+  // Autosave. The client sends the version it last loaded; a mismatch means someone else saved first.
+  r.put("/:id", async (req, res) => {
+    const body = z.object({ version: z.number().int().min(1), name: z.string().trim().min(1).max(200).optional(), state, gaps: z.number().int().min(0).max(100000).optional() }).safeParse(req.body);
+    if (!body.success) return res.status(400).json({ error: "invalid", message: body.error.issues[0]?.message || "Invalid assessment." });
+    const a = await load(req, res, false);
+    if (!a) return;
+    const { rows } = await pool.query(
+      `UPDATE assessments SET state = $3, name = COALESCE($4, name), gaps = COALESCE($5, gaps), version = version + 1, updated_by = $6, updated_at = now()
+        WHERE id = $1 AND version = $2 RETURNING id, org_id, name, version, gaps, updated_at, created_at`,
+      [a.id, body.data.version, body.data.state, body.data.name ?? null, body.data.gaps ?? null, req.user.id]);
+    if (!rows[0]) return res.status(409).json({ error: "conflict", message: "Someone else saved this assessment after you opened it. Reload to see their changes.", version: a.version });
+    res.json({ assessment: summary({ ...rows[0], org_name: a.org_name }) });
+  });
+
+  r.delete("/:id", requireRole("platform_admin", "consultant", "client_admin"), async (req, res) => {
+    const a = await load(req, res, false);
+    if (!a) return;
+    await pool.query("UPDATE assessments SET archived = true, updated_by = $2, updated_at = now() WHERE id = $1", [a.id, req.user.id]);
+    await audit(pool, req, "assessment_archived", { orgId: a.org_id, target: a.id });
+    res.json({ ok: true });
+  });
+
+  /* ---------- Checkpoints ("Save" in the workbench) ---------- */
+  r.post("/:id/checkpoints", async (req, res) => {
+    const body = z.object({ label: z.string().trim().max(200).default("") }).safeParse(req.body || {});
+    if (!body.success) return res.status(400).json({ error: "invalid", message: "Invalid label." });
+    const a = await load(req, res);
+    if (!a) return;
+    const cp = await tx(pool, async (c) => (await c.query(
+      `INSERT INTO assessment_checkpoints (assessment_id, version, label, state, gaps, saved_by) VALUES ($1,$2,$3,$4,$5,$6)
+       RETURNING id, version, label, gaps, saved_at`, [a.id, a.version, body.data.label, a.state, a.gaps, req.user.id])).rows[0]);
+    await audit(pool, req, "checkpoint_saved", { orgId: a.org_id, target: a.id, detail: { checkpoint: cp.id } });
+    res.status(201).json({ checkpoint: cp });
+  });
+
+  r.get("/:id/checkpoints", async (req, res) => {
+    const a = await load(req, res, false);
+    if (!a) return;
+    const { rows } = await pool.query(
+      `SELECT c.id, c.version, c.label, c.gaps, c.saved_at, u.email AS saved_by FROM assessment_checkpoints c
+         LEFT JOIN users u ON u.id = c.saved_by WHERE c.assessment_id = $1 ORDER BY c.saved_at DESC LIMIT 200`, [a.id]);
+    res.json({ checkpoints: rows });
+  });
+
+  r.get("/:id/checkpoints/:cp", async (req, res) => {
+    const a = await load(req, res, false);
+    if (!a) return;
+    const cp = z.coerce.number().int().positive().safeParse(req.params.cp);
+    if (!cp.success) return res.status(404).json({ error: "not_found", message: "No such checkpoint." });
+    const { rows } = await pool.query("SELECT id, version, label, gaps, saved_at, state FROM assessment_checkpoints WHERE id = $1 AND assessment_id = $2", [cp.data, a.id]);
+    if (!rows[0]) return res.status(404).json({ error: "not_found", message: "No such checkpoint." });
+    res.json({ checkpoint: rows[0] });
+  });
+
+  return r;
+}

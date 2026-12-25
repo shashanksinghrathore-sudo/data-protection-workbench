@@ -1,0 +1,1114 @@
+{
+"version": "0.1",
+"updated": "27 November 2026",
+"reviewStatus": "Draft. Compiled from public summaries of the official texts; every obligation needs intellect& legal review before client use.",
+"method": {
+"name": "Interim self-assessment method",
+"note": "Compliant / Partially compliant / Non-compliant / Not applicable, with evidence. Replace with the regulator's published self-assessment methodology (SDAIA / NDMO) once it is loaded into the library.",
+"levels": [
+[
+"C",
+"Compliant",
+"Requirement met and evidence available"
+],
+[
+"P",
+"Partially compliant",
+"Met for some processes or systems, or not documented"
+],
+[
+"N",
+"Non-compliant",
+"Not in place"
+],
+[
+"NA",
+"Not applicable",
+"Does not apply to this entity; give the reason"
+]
+]
+},
+"watch": [
+{
+"j": "SA",
+"title": "Draft amendments to the PDPL Implementing Regulation",
+"date": "Consultation 6 Oct to 5 Nov 2026",
+"note": "Proposed: storing personal data within the Kingdom (transfers still permitted); removing the potential-harm threshold for notifying SDAIA of breaches; emerging technologies as a standalone impact assessment trigger; folding the DPO and National Register rules into the Regulation; 20 business days to answer SDAIA requests. Would take effect 60 days after publication in the Official Gazette.",
+"src": "https://www.akingump.com/en/insights/alerts/saudi-data-and-ai-authority-proposes-amendments-to-implementing-regulations-of-the-pdpl-10-key-proposed-changes"
+}
+],
+"instruments": [
+{
+"id": "SA-PDPL",
+"j": "SA",
+"tier": 1,
+"name": "Personal Data Protection Law (PDPL)",
+"ref": "Royal Decree M/19 of 9/2/1443H, amended by Royal Decree M/148 of 5/9/1444H",
+"atlas": "Personal Data Protection Law (PDPL)",
+"url": "https://dgp.sdaia.gov.sa/",
+"applies": {
+"sa": true
+},
+"why": {
+"est": "The entity processes personal data in the Kingdom.",
+"res": "The PDPL also applies to processing outside the Kingdom of personal data relating to individuals residing in the Kingdom."
+}
+},
+{
+"id": "SA-IR",
+"j": "SA",
+"tier": 1,
+"name": "PDPL Implementing Regulation",
+"ref": "Issued September 2023 (amendments in consultation, October 2026)",
+"atlas": "The Implementing Regulation of the Personal Data Protection Law",
+"url": "https://dgp.sdaia.gov.sa/",
+"applies": {
+"sa": true
+},
+"why": {
+"any": "Sets the detailed rules for consent, rights, breach notification, impact assessments, DPOs and records under the PDPL."
+}
+},
+{
+"id": "SA-TR",
+"j": "SA",
+"tier": 1,
+"name": "Regulation on Personal Data Transfer outside the Kingdom",
+"ref": "Amended 1 September 2024, with SDAIA Standard Contractual Clauses",
+"atlas": "Regulation on Personal Data Transfer Outside the Kingdom",
+"url": "https://dgp.sdaia.gov.sa/",
+"applies": {
+"sa": true,
+"flag": "transfers"
+},
+"why": {
+"any": "The entity transfers or discloses personal data outside the Kingdom."
+}
+},
+{
+"id": "SA-DPOR",
+"j": "SA",
+"tier": 1,
+"name": "Rules for Appointing Personal Data Protection Officers",
+"ref": "SDAIA rules, 2024",
+"atlas": "Rules for Appointing Personal Data Protection Officer",
+"url": "https://dgp.sdaia.gov.sa/",
+"applies": {
+"sa": true
+},
+"why": {
+"any": "Sets when a DPO is required and the DPO's role."
+}
+},
+{
+"id": "SA-SAMA-PSP",
+"j": "SA",
+"tier": 2,
+"name": "Payment Services Provider Regulations (Customer Protection: 11.6 Data protection and confidentiality)",
+"ref": "SAMA, issued under the Law of Payments and Payment Services",
+"atlas": "Payment Services Provider Regulations",
+"url": "https://www.sama.gov.sa/en-US/payment/Pages/default.aspx",
+"applies": {
+"sa": true,
+"licence": [
+"PSP",
+"OB"
+]
+},
+"why": {
+"any": "The entity holds, or is applying for, a SAMA payment services licence."
+}
+},
+{
+"id": "SA-SAMA-CIRC",
+"j": "SA",
+"tier": 2,
+"name": "SAMA circular on compliance with customer personal data protection instructions",
+"ref": "SAMA, 2022",
+"atlas": "SAMA circular on compliance with customer personal data protection instructions (No. 44043873)",
+"url": "https://rulebook.sama.gov.sa/en/node/2879",
+"applies": {
+"sa": true,
+"sector": [
+"FIN"
+]
+},
+"why": {
+"any": "The entity is a SAMA-regulated financial institution."
+}
+},
+{
+"id": "SA-SAMA-OB",
+"j": "SA",
+"tier": 2,
+"name": "Open Banking Framework",
+"ref": "SAMA, 2022",
+"atlas": "Open Banking Framework",
+"url": "https://www.sama.gov.sa/en-US",
+"applies": {
+"sa": true,
+"licence": [
+"OB"
+]
+},
+"why": {
+"any": "The entity provides or consumes open banking account information or payment initiation services."
+}
+},
+{
+"id": "SA-SAMA-CSF",
+"j": "SA",
+"tier": 2,
+"name": "SAMA Cyber Security Framework",
+"ref": "SAMA, 2017",
+"atlas": "SAMA Cyber Security Framework",
+"url": "https://www.sama.gov.sa/en-US",
+"applies": {
+"sa": true,
+"sector": [
+"FIN"
+]
+},
+"why": {
+"any": "Binding on SAMA-regulated banks, insurers, finance companies and payment providers."
+}
+},
+{
+"id": "SA-SAMA-OUT",
+"j": "SA",
+"tier": 2,
+"name": "SAMA Rules on Outsourcing",
+"ref": "SAMA",
+"atlas": "SAMA Rules on Outsourcing",
+"url": "https://rulebook.sama.gov.sa/",
+"applies": {
+"sa": true,
+"sector": [
+"FIN"
+],
+"flag": "processors"
+},
+"why": {
+"any": "The entity outsources functions that involve customer data."
+}
+},
+{
+"id": "SA-NDMO",
+"j": "SA",
+"tier": 3,
+"name": "National Data Management and Personal Data Protection Standards",
+"ref": "NDMO / SDAIA",
+"atlas": "National Data Management and Personal Data Protection Standards",
+"url": "https://sdaia.gov.sa/en/",
+"applies": {
+"sa": true
+},
+"why": {
+"pub": "Mandatory for government entities.",
+"gov": "Applies through contracts where the entity processes government data.",
+"any": "Recommended benchmark for private entities; SAMA's 2022 circular points financial institutions to NDMO rules."
+}
+},
+{
+"id": "SA-ECC",
+"j": "SA",
+"tier": 3,
+"name": "Essential Cybersecurity Controls (ECC-2:2024)",
+"ref": "National Cybersecurity Authority",
+"atlas": "Essential Cybersecurity Controls (ECC)",
+"url": "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/",
+"applies": {
+"sa": true
+},
+"why": {
+"pub": "Mandatory for government entities.",
+"cii": "Mandatory for critical national infrastructure operators.",
+"any": "Benchmark for other private entities."
+}
+},
+{
+"id": "SA-DCC",
+"j": "SA",
+"tier": 3,
+"name": "Data Cybersecurity Controls (DCC-1:2022)",
+"ref": "National Cybersecurity Authority",
+"atlas": "Data Cybersecurity Controls (DCC-1:2022)",
+"url": "https://nca.gov.sa/en/",
+"applies": {
+"sa": true,
+"any": [
+"pub",
+"cii",
+"gov"
+]
+},
+"why": {
+"any": "Classification-based data controls for government entities, critical infrastructure operators and their suppliers."
+}
+},
+{
+"id": "SA-NCNICC",
+"j": "SA",
+"tier": 3,
+"name": "Cybersecurity controls for non-critical private entities (NCNICC-1:2025)",
+"ref": "National Cybersecurity Authority; enforcement timing to be set",
+"atlas": "Cybersecurity controls for non-critical private entities (NCNICC-1:2025)",
+"url": "https://nca.gov.sa/en/",
+"applies": {
+"sa": true,
+"not": [
+"pub",
+"cii"
+]
+},
+"why": {
+"any": "Minimum baseline for private entities outside critical infrastructure."
+}
+},
+{
+"id": "SA-SDAIA-G",
+"j": "SA",
+"tier": 3,
+"name": "SDAIA guidelines: records of processing, breach incidents procedural guide, SCC guidance",
+"ref": "SDAIA",
+"atlas": "Personal Data Breach Incidents Procedural Guide",
+"url": "https://dgp.sdaia.gov.sa/",
+"applies": {
+"sa": true
+},
+"why": {
+"any": "SDAIA guidance on how to meet PDPL duties."
+}
+},
+{
+"id": "SA-AIETH",
+"j": "SA",
+"tier": 3,
+"name": "AI Ethics Principles",
+"ref": "SDAIA, 2023",
+"atlas": "AI Ethics Principles",
+"url": "https://dgp.sdaia.gov.sa/wps/wcm/connect/4c56ed1c-1b82-447d-ac29-638f5f99c12e/ai-principles-EN.pdf?MOD=AJPERES",
+"applies": {
+"sa": true,
+"flag": "ai"
+},
+"why": {
+"any": "The entity develops or uses AI or automated decision systems."
+}
+},
+{
+"id": "OM-PDPL",
+"j": "OM",
+"tier": 1,
+"name": "Personal Data Protection Law (PDPL)",
+"ref": "Royal Decree 6/2022, amended by Royal Decree 68/2026",
+"url": "https://www.mtcit.gov.om/library-3/legislations-policies-8/regulations-72",
+"why": {
+"est": "Applies to processing of personal data of natural persons in Oman, whether carried out inside or outside Oman (Art. 2).",
+"res": "Applies to processing of personal data of natural persons in Oman, even when carried out outside Oman (Art. 2)."
+}
+},
+{
+"id": "OM-ER",
+"j": "OM",
+"tier": 1,
+"name": "Executive Regulation of the Personal Data Protection Law",
+"ref": "Ministerial Decision 34/2024 (Official Gazette 1531; one-year transition)",
+"url": "https://www.mtcit.gov.om/library-3/legislations-policies-8/regulations-72/executive-regulations-of-the-personal-data-protection-law-1035",
+"why": {
+"any": "Sets the sensitive-data permit, children's data, rights, register of processing, breach, DPO and transfer procedures."
+}
+},
+{
+"id": "KW-DPPR",
+"j": "KW",
+"tier": 1,
+"name": "CITRA Data Privacy Protection Regulation (DPPR)",
+"ref": "CITRA Decision 26 of 2024, version 2.5",
+"url": "https://citra.gov.kw/sites/ar/LegalReferences/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA.pdf",
+"why": {
+"any": "Binds every CITRA-licensed service provider that collects, processes or stores users' personal data, inside or outside Kuwait (Art. 1). Kuwait has no general data protection law, so other entities can apply it as good practice."
+}
+},
+{
+"id": "KW-CITRA",
+"j": "KW",
+"tier": 2,
+"name": "Law No. 37 of 2014 establishing CITRA",
+"ref": "As amended by Law No. 98 of 2015; source of penalties under the DPPR (Art. 7(3))",
+"url": "https://citra.gov.kw/",
+"why": {
+"any": "CITRA's establishing law, which sets the penalties for breaching the DPPR."
+}
+}
+],
+"obligations": [
+{
+"id": "PDPL-01",
+"inst": "SA-PDPL",
+"art": "Art. 5, 6",
+"dom": "Lawful basis",
+"w": 3,
+"ctl": "LAW-1",
+"req": "Process personal data only with the data subject's consent or under one of the exceptions in Article 6 (actual interest of the subject, a law or prior agreement, public-entity purposes, or legitimate interest, which cannot be used for sensitive data).",
+"q": "Is a lawful basis identified and documented for every processing activity?",
+"good": "Every row of the record of processing names its basis; legitimate interest uses have a written assessment.",
+"ev": [
+"Record of processing with a lawful basis column",
+"Legitimate interest assessments"
+]
+},
+{
+"id": "PDPL-02",
+"inst": "SA-PDPL",
+"art": "Art. 5",
+"dom": "Consent",
+"w": 2,
+"ctl": "LAW-2",
+"req": "Data subjects may withdraw consent at any time; consent must be obtained in the manner set by the Implementing Regulation.",
+"q": "Where consent is relied on, can people withdraw it as easily as they gave it, and is the withdrawal applied to all systems?",
+"good": "Consent records with timestamp and wording version; withdrawal in the same channel; withdrawal propagated within a defined time.",
+"ev": [
+"Consent records",
+"Withdrawal procedure"
+]
+},
+{
+"id": "PDPL-03",
+"inst": "SA-PDPL",
+"art": "Art. 7",
+"dom": "Consent",
+"w": 1,
+"ctl": "LAW-2",
+"req": "Consent may not be a condition for providing a service unless the processing is directly necessary for that service.",
+"q": "Are services provided without requiring consent to unrelated processing (for example marketing)?",
+"good": "Sign-up flows separate service terms from optional consents.",
+"ev": [
+"Screenshots of sign-up and onboarding flows"
+]
+},
+{
+"id": "PDPL-04",
+"inst": "SA-PDPL",
+"art": "Art. 8",
+"dom": "Processors",
+"w": 3,
+"ctl": "VEN-1",
+"applies": {
+"flag": "processors"
+},
+"req": "Choose processors that give sufficient guarantees to apply the PDPL, and verify their compliance; the controller remains responsible.",
+"q": "Are processors selected on documented data protection due diligence and bound by written terms?",
+"good": "Due-diligence records and data processing agreements for every processor.",
+"ev": [
+"Vendor due-diligence records",
+"Data processing agreements"
+]
+},
+{
+"id": "PDPL-05",
+"inst": "SA-PDPL",
+"art": "Art. 10, 11",
+"dom": "Purpose and minimisation",
+"w": 2,
+"ctl": "LAW-5",
+"req": "Collect data directly from the data subject where possible, for a purpose directly related to the controller's activities, limited to the minimum necessary.",
+"q": "Is collection limited to what each purpose needs, and reviewed when forms or data feeds change?",
+"good": "Minimisation review in design sign-off; field-by-field justification for high-risk processes.",
+"ev": [
+"Design review records",
+"Data field justification"
+]
+},
+{
+"id": "PDPL-06",
+"inst": "SA-PDPL",
+"art": "Art. 12",
+"dom": "Transparency",
+"w": 2,
+"ctl": "LAW-4",
+"req": "Have a privacy policy and make it available to data subjects before collecting their data.",
+"q": "Is a privacy policy published and shown before data is collected at every channel?",
+"good": "Policy linked at every collection point, versioned, reviewed yearly.",
+"ev": [
+"Published privacy policy",
+"Collection-point screenshots"
+]
+},
+{
+"id": "PDPL-07",
+"inst": "SA-PDPL",
+"art": "Art. 13",
+"dom": "Transparency",
+"w": 2,
+"ctl": "LAW-4",
+"req": "When collecting directly, tell the data subject the legal basis and purpose, the controller's identity and contact address, recipients, whether data is transferred abroad, the consequences of not providing it, and their rights.",
+"q": "Do collection notices contain every item Article 13 lists?",
+"good": "A notice checklist mapped to Article 13 for each collection channel.",
+"ev": [
+"Collection notices",
+"Notice checklist"
+]
+},
+{
+"id": "PDPL-08",
+"inst": "SA-PDPL",
+"art": "Art. 14",
+"dom": "Data quality",
+"w": 1,
+"ctl": "LAW-5",
+"req": "Verify that personal data is accurate, complete, up to date and relevant before processing it.",
+"q": "Are there checks on accuracy and completeness before data is used?",
+"good": "Validation at capture; periodic data quality checks on key records.",
+"ev": [
+"Data quality procedures"
+]
+},
+{
+"id": "PDPL-09",
+"inst": "SA-PDPL",
+"art": "Art. 15",
+"dom": "Disclosure",
+"w": 2,
+"ctl": "VEN-1",
+"req": "Disclose personal data only in the cases the law permits, such as consent, publicly available sources, or a request from a public entity for security or judicial purposes.",
+"q": "Is every disclosure to third parties checked against the permitted cases and logged?",
+"good": "Disclosure approval procedure and a disclosure log.",
+"ev": [
+"Disclosure procedure",
+"Disclosure log"
+]
+},
+{
+"id": "PDPL-10",
+"inst": "SA-PDPL",
+"art": "Art. 4",
+"dom": "Rights",
+"w": 3,
+"ctl": "RTS-1",
+"req": "Data subjects have the right to be informed, to access their data, to obtain a copy in a readable format, to correction, and to destruction of data no longer needed.",
+"q": "Is there a working process for every Article 4 right, across all systems?",
+"good": "Single intake channel, system search scripts, response templates for each right.",
+"ev": [
+"Rights request procedure",
+"Request log"
+]
+},
+{
+"id": "PDPL-11",
+"inst": "SA-IR",
+"art": "PDPL Art. 21; Implementing Regulation",
+"dom": "Rights",
+"w": 3,
+"ctl": "RTS-1",
+"deadline": "30 days, extendable in the cases the Regulation allows",
+"req": "Respond to data subject requests within the period set by the Implementing Regulation (30 days), with any extension notified to the data subject.",
+"q": "Are requests answered within 30 days, with deadlines tracked?",
+"good": "Deadline tracking set to 30 days; monthly on-time reporting.",
+"ev": [
+"Request log with dates",
+"On-time rate report"
+]
+},
+{
+"id": "PDPL-12",
+"inst": "SA-PDPL",
+"art": "Art. 18",
+"dom": "Retention",
+"w": 3,
+"ctl": "RET-1",
+"req": "Destroy personal data once the purpose of collection ends, unless a law requires retention, in which case destroy it when that period ends.",
+"q": "Is there a retention schedule for every data category, and is data destroyed when the period ends?",
+"good": "Retention schedule with legal basis for each period; automated deletion with logs.",
+"ev": [
+"Retention schedule",
+"Deletion logs"
+]
+},
+{
+"id": "PDPL-13",
+"inst": "SA-PDPL",
+"art": "Art. 19",
+"dom": "Security",
+"w": 3,
+"ctl": "SEC-1",
+"req": "Take the organisational, administrative and technical measures needed to protect personal data, including during transfer, in line with NCA controls and standards.",
+"q": "Are security measures for personal data defined, implemented and aligned with NCA controls?",
+"good": "Encryption, access control, logging and testing mapped to NCA controls for each system holding personal data.",
+"ev": [
+"Security standards",
+"Control mapping to NCA"
+]
+},
+{
+"id": "PDPL-14",
+"inst": "SA-IR",
+"art": "PDPL Art. 20; Implementing Regulation",
+"dom": "Breach",
+"w": 3,
+"ctl": "BRC-1",
+"deadline": "72 hours to SDAIA; data subjects without undue delay",
+"req": "Notify SDAIA within 72 hours of becoming aware of a personal data breach that may harm data subjects or their rights, through the National Data Governance Platform; notify affected data subjects without undue delay where the breach may harm them; document the breach and corrective action.",
+"q": "Can the entity notify SDAIA within 72 hours with all required information, and notify affected individuals?",
+"good": "Breach procedure with a 72-hour clock, a named person with platform access, templates and a breach register.",
+"ev": [
+"Breach response procedure",
+"Breach register",
+"Tabletop exercise record"
+],
+"tmpl": "breach"
+},
+{
+"id": "PDPL-15",
+"inst": "SA-IR",
+"art": "PDPL Art. 22; Implementing Regulation",
+"dom": "Impact assessment",
+"w": 3,
+"ctl": "RSK-1",
+"req": "Assess the impact of processing for any product or service, as set by the Implementing Regulation, including processing of sensitive data, combining datasets, large-scale processing, systematic monitoring and new technologies.",
+"q": "Is an impact assessment completed before high-risk processing starts?",
+"good": "Screening for every new project; full assessments for high-risk processing with documented sign-off.",
+"ev": [
+"DPIA screening records",
+"Completed DPIAs"
+],
+"tmpl": "dpia"
+},
+{
+"id": "PDPL-16",
+"inst": "SA-PDPL",
+"art": "Art. 23",
+"dom": "Sector data",
+"w": 2,
+"ctl": "LAW-3",
+"applies": {
+"sector": [
+"HLT"
+]
+},
+"req": "Health data: limit access to the minimum number of authorised staff and only for providing health services.",
+"q": "Is access to health data restricted to the staff who provide care?",
+"good": "Role-based access for clinical systems with quarterly review.",
+"ev": [
+"Access matrices",
+"Access review records"
+]
+},
+{
+"id": "PDPL-17",
+"inst": "SA-PDPL",
+"art": "Art. 24",
+"dom": "Sector data",
+"w": 2,
+"ctl": "LAW-3",
+"applies": {
+"sector": [
+"FIN"
+]
+},
+"req": "Credit data: obtain the data subject's consent to collect or disclose it and inform them of any request for disclosure, in line with credit information laws.",
+"q": "Is consent obtained and are customers informed before credit data is collected or disclosed?",
+"good": "Credit bureau enquiries and disclosures linked to recorded consent.",
+"ev": [
+"Credit enquiry consent records"
+]
+},
+{
+"id": "PDPL-18",
+"inst": "SA-PDPL",
+"art": "Art. 25",
+"dom": "Marketing",
+"w": 2,
+"ctl": "RTS-3",
+"applies": {
+"flag": "marketing"
+},
+"req": "Use personal contact details to send marketing or awareness material only with the recipient's consent, and give a way to stop receiving it.",
+"q": "Does all direct marketing rely on consent and include a working opt-out?",
+"good": "Consent per channel, suppression list, opt-out honoured promptly.",
+"ev": [
+"Marketing consent records",
+"Suppression list"
+]
+},
+{
+"id": "PDPL-19",
+"inst": "SA-PDPL",
+"art": "Art. 27",
+"dom": "Identity documents",
+"w": 2,
+"ctl": "LAW-5",
+"req": "Do not copy or photograph official documents that identify the data subject except where a law requires it or a competent public authority requests it.",
+"q": "Are copies of ID documents (passports, national ID, Iqama) taken only where a law requires them?",
+"good": "Legal basis documented for each ID copy (for example AML/KYC rules); copies encrypted and access-restricted.",
+"ev": [
+"KYC procedure citing the legal requirement"
+]
+},
+{
+"id": "PDPL-20",
+"inst": "SA-PDPL",
+"art": "Art. 29",
+"dom": "Transfers",
+"w": 3,
+"ctl": "XBT-1",
+"applies": {
+"flag": "transfers"
+},
+"req": "Transfer personal data outside the Kingdom only where it does not prejudice national security or vital interests, there is an adequate level of protection or appropriate safeguards, and the transfer is limited to the minimum necessary.",
+"q": "Is every transfer outside the Kingdom mapped and covered by a permitted ground?",
+"good": "Transfer register with destination, ground and minimisation check for every flow.",
+"ev": [
+"Transfer register"
+],
+"tmpl": "transfer"
+},
+{
+"id": "PDPL-21",
+"inst": "SA-PDPL",
+"art": "Art. 31; Implementing Regulation",
+"dom": "Records",
+"w": 3,
+"ctl": "GOV-3",
+"deadline": "Keep for the processing period plus five years",
+"req": "Keep a record of processing activities covering the controller's details, purposes, categories of data subjects and data, recipients, transfers outside the Kingdom and retention periods, kept during processing and for five years after it ends.",
+"q": "Is a complete record of processing activities maintained and kept for the required period?",
+"good": "RoPA covering every process and system, reviewed quarterly, with history kept.",
+"ev": [
+"Record of processing activities"
+],
+"tmpl": "ropa"
+},
+{
+"id": "IR-01",
+"inst": "SA-IR",
+"art": "Implementing Regulation (consent)",
+"dom": "Consent",
+"w": 3,
+"ctl": "LAW-3",
+"applies": {
+"flag": "sensitive"
+},
+"req": "Obtain explicit consent where the Regulation requires it, including for sensitive data, credit data and decisions based solely on automated processing; keep proof of consent.",
+"q": "Is explicit consent obtained and recorded for sensitive data, credit data and solely automated decisions?",
+"good": "Explicit opt-in captured and stored with the wording shown.",
+"ev": [
+"Explicit consent records"
+]
+},
+{
+"id": "IR-02",
+"inst": "SA-IR",
+"art": "Implementing Regulation (legitimate interest)",
+"dom": "Lawful basis",
+"w": 2,
+"ctl": "LAW-1",
+"req": "Where legitimate interest is relied on, document an assessment showing the interest is legitimate, the processing necessary, and the rights of data subjects not overridden; it cannot be used for sensitive data.",
+"q": "Is a written legitimate interest assessment held for each use of legitimate interest?",
+"good": "One assessment per purpose, reviewed when the processing changes.",
+"ev": [
+"Legitimate interest assessments"
+]
+},
+{
+"id": "IR-03",
+"inst": "SA-DPOR",
+"art": "Implementing Regulation; DPO Appointment Rules",
+"dom": "Governance",
+"w": 3,
+"ctl": "GOV-1",
+"req": "Appoint a Data Protection Officer where the controller is a public entity providing services that involve large-scale processing, or its core activities involve regular and systematic monitoring or processing of sensitive data; document the appointment and give SDAIA and data subjects the DPO's contact details.",
+"q": "Is a DPO appointed where required, with the appointment documented and contact details given to SDAIA?",
+"good": "Board-approved appointment, independent reporting line, details on the SDAIA platform and in the privacy policy.",
+"ev": [
+"DPO appointment letter",
+"SDAIA platform record"
+]
+},
+{
+"id": "IR-04",
+"inst": "SA-IR",
+"art": "Implementing Regulation (National Register)",
+"dom": "Registration",
+"w": 2,
+"ctl": "GOV-5",
+"req": "Register on SDAIA's National Register of Controllers where the registration criteria apply (for example public entities, controllers whose main activity is processing personal data, and controllers processing sensitive data).",
+"q": "Has the entity checked the registration criteria and registered on the National Data Governance Platform if they apply?",
+"good": "Registration record and a named owner for keeping it updated.",
+"ev": [
+"National Register registration"
+]
+},
+{
+"id": "IR-05",
+"inst": "SA-IR",
+"art": "Implementing Regulation (breach records)",
+"dom": "Breach",
+"w": 2,
+"ctl": "BRC-2",
+"req": "Keep a record of personal data breaches, the measures taken and the corrective action, including breaches not notified.",
+"q": "Is every breach logged with its assessment and corrective action, including ones not notified?",
+"good": "Breach register reviewed by the DPO; yearly tabletop exercise.",
+"ev": [
+"Breach register"
+],
+"tmpl": "breach"
+},
+{
+"id": "TR-01",
+"inst": "SA-TR",
+"art": "Transfer Regulation (grounds)",
+"dom": "Transfers",
+"w": 3,
+"ctl": "XBT-1",
+"applies": {
+"flag": "transfers"
+},
+"req": "Where the destination has no adequacy decision, use an appropriate safeguard: SDAIA Standard Contractual Clauses (four versions by role), Binding Common Rules for a group, or a certificate of accreditation, or a listed exemption.",
+"q": "Is each transfer to a non-adequate country covered by SCCs, binding common rules, certification or a documented exemption?",
+"good": "Signed SCCs of the correct version, used without modification, for each importer.",
+"ev": [
+"Signed SDAIA SCCs",
+"Binding common rules approval"
+],
+"tmpl": "transfer"
+},
+{
+"id": "TR-02",
+"inst": "SA-TR",
+"art": "Transfer Regulation (risk assessment)",
+"dom": "Transfers",
+"w": 2,
+"ctl": "XBT-2",
+"applies": {
+"flag": "transfers"
+},
+"req": "Carry out a transfer risk assessment in the cases the Regulation requires, such as transfers based on safeguards or exemptions and continuous or large-scale transfers of sensitive data. Sources differ on the scope after the 2024 amendment; confirm against the official text.",
+"q": "Is a documented risk assessment held for transfers that require one?",
+"good": "Risk assessment covering destination law, government access, data sensitivity and safeguards.",
+"ev": [
+"Transfer risk assessments"
+],
+"tmpl": "transfer"
+},
+{
+"id": "TR-03",
+"inst": "SA-TR",
+"art": "Transfer Regulation (onward transfers)",
+"dom": "Transfers",
+"w": 2,
+"ctl": "XBT-1",
+"applies": {
+"flag": "transfers"
+},
+"req": "The PDPL and its regulations continue to apply to personal data after transfer, including onward transfers by the importer.",
+"q": "Do contracts with importers control onward transfers and require PDPL-level protection?",
+"good": "Onward transfer clauses and sub-processor approval in every importer contract.",
+"ev": [
+"Importer contracts"
+]
+},
+{
+"id": "SAMA-01",
+"inst": "SA-SAMA-PSP",
+"art": "PSP Regulations 11.6",
+"dom": "Sector: SAMA",
+"w": 3,
+"ctl": "SEC-1",
+"req": "Comply with data protection laws in the Kingdom and SAMA instructions, and protect client data and its confidentiality, including when it is held by a third party or an agent.",
+"q": "Are client data protections applied to agents and third parties as well as in-house systems?",
+"good": "Agent and third-party contracts carry confidentiality and security terms; client data held by them is in scope of audits.",
+"ev": [
+"Agent agreements",
+"Third-party audit reports"
+]
+},
+{
+"id": "SAMA-02",
+"inst": "SA-SAMA-CIRC",
+"art": "SAMA circular (2022)",
+"dom": "Sector: SAMA",
+"w": 2,
+"ctl": "VEN-1",
+"req": "Comply strictly with SDAIA and NDMO personal data rules and review current procedures for disclosing customers' personal data.",
+"q": "Has the entity reviewed its customer data disclosure procedures against SDAIA and NDMO rules?",
+"good": "Documented review of disclosure practices with actions closed.",
+"ev": [
+"Disclosure procedure review"
+]
+},
+{
+"id": "SAMA-03",
+"inst": "SA-SAMA-OB",
+"art": "Open Banking Framework",
+"dom": "Sector: SAMA",
+"w": 2,
+"ctl": "LAW-5",
+"applies": {
+"licence": [
+"OB"
+]
+},
+"req": "Use account data only to provide the service the customer requested, and keep high standards for secure storage, sharing and transmission of client data.",
+"q": "Is open banking data used only for the service the customer requested, and secured in storage and transit?",
+"good": "Purpose restriction enforced in code; consent dashboard; encryption in transit and at rest.",
+"ev": [
+"Open banking data flow documentation"
+]
+},
+{
+"id": "SAMA-04",
+"inst": "SA-SAMA-CSF",
+"art": "Cyber Security Framework",
+"dom": "Sector: SAMA",
+"w": 2,
+"ctl": "SEC-5",
+"req": "Meet the SAMA Cyber Security Framework, including data protection and cryptography controls, at the maturity level SAMA expects (level 3 is the usual minimum).",
+"q": "Has the latest SAMA CSF self-assessment reached the required maturity for data protection domains?",
+"good": "Annual CSF self-assessment with remediation tracked.",
+"ev": [
+"SAMA CSF self-assessment"
+]
+},
+{
+"id": "SAMA-05",
+"inst": "SA-SAMA-OUT",
+"art": "Rules on Outsourcing",
+"dom": "Sector: SAMA",
+"w": 2,
+"ctl": "VEN-2",
+"applies": {
+"flag": "processors"
+},
+"req": "Assess and approve material outsourcing, notify or obtain SAMA's non-objection where the rules require, and control outsourcing of data or services outside the Kingdom.",
+"q": "Is material outsourcing assessed, approved and notified to SAMA as required, including any outside the Kingdom?",
+"good": "Outsourcing register with materiality assessments and SAMA correspondence.",
+"ev": [
+"Outsourcing register",
+"SAMA notifications"
+]
+},
+{
+"id": "NCA-01",
+"inst": "SA-ECC",
+"art": "ECC (data and information protection; cloud)",
+"dom": "Security",
+"w": 2,
+"ctl": "SEC-5",
+"applies": {
+"any": [
+"pub",
+"cii"
+]
+},
+"req": "Apply ECC data protection, cryptography and third-party controls, including hosting and storing the entity's data in cloud services located within the Kingdom where the controls require.",
+"q": "Are ECC data protection and cloud hosting controls implemented, including hosting within the Kingdom?",
+"good": "ECC compliance assessment submitted; data hosted in-Kingdom.",
+"ev": [
+"ECC assessment",
+"Hosting locations"
+]
+},
+{
+"id": "NCA-02",
+"inst": "SA-DCC",
+"art": "DCC",
+"dom": "Security",
+"w": 2,
+"ctl": "SEC-1",
+"applies": {
+"any": [
+"pub",
+"cii",
+"gov"
+]
+},
+"req": "Classify data and apply the DCC controls for each classification level, including for data handled by suppliers.",
+"q": "Is data classified and are DCC controls applied for each level?",
+"good": "Classification policy; controls mapped per level; supplier obligations.",
+"ev": [
+"Data classification register"
+]
+},
+{
+"id": "NDMO-01",
+"inst": "SA-NDMO",
+"art": "NDMO PDP standards",
+"dom": "Governance",
+"w": 2,
+"ctl": "GOV-2",
+"applies": {
+"any": [
+"pub",
+"gov"
+]
+},
+"req": "Implement the NDMO data management and personal data protection domains, including data governance roles, classification and a privacy programme.",
+"q": "Has the entity assessed itself against the NDMO standards that apply to it?",
+"good": "NDMO compliance assessment with a remediation plan.",
+"ev": [
+"NDMO self-assessment"
+]
+},
+{
+"id": "AI-01",
+"inst": "SA-AIETH",
+"art": "AI Ethics Principles",
+"dom": "AI",
+"w": 2,
+"ctl": "AIA-1",
+"applies": {
+"flag": "ai"
+},
+"req": "Apply SDAIA's AI ethics principles (fairness, privacy and security, humanity, social and environmental benefit, reliability and safety, transparency and explainability, accountability) across the AI lifecycle.",
+"q": "Are AI systems governed against SDAIA's AI ethics principles, with human review of significant automated decisions?",
+"good": "AI register, risk classification and human review for significant decisions.",
+"ev": [
+"AI system register",
+"Model risk assessments"
+]
+}
+],
+"templates": {
+"breach_sa": {
+"title": "Personal data breach notification to SDAIA",
+"channel": "National Data Governance Platform (dgp.sdaia.gov.sa)",
+"deadlineHours": 72,
+"verify": "Field list compiled from the Implementing Regulation and SDAIA's Personal Data Breach Incidents Procedural Guide as publicly summarised. Check against the live platform form before filing.",
+"fields": [
+[
+"ctl_name",
+"Controller name and commercial registration"
+],
+[
+"contact",
+"Contact person or DPO: name, role, phone, email"
+],
+[
+"aware",
+"Date and time the controller became aware of the breach"
+],
+[
+"occurred",
+"Date and time (or period) the breach occurred"
+],
+[
+"discovered",
+"How the breach was discovered"
+],
+[
+"desc",
+"Description of the breach: what happened and the cause"
+],
+[
+"cats",
+"Categories of personal data affected"
+],
+[
+"sens",
+"Whether sensitive data is affected"
+],
+[
+"subjects",
+"Categories and approximate number of data subjects affected"
+],
+[
+"records",
+"Approximate number of records affected"
+],
+[
+"risks",
+"Likely consequences and risks for data subjects"
+],
+[
+"measures",
+"Measures taken or proposed to contain the breach and reduce its effects"
+],
+[
+"ds_notice",
+"Whether, when and how data subjects were or will be notified"
+],
+[
+"delay",
+"If notified after 72 hours, the reasons for the delay"
+]
+]
+},
+"ropa_cols": [
+[
+"process",
+"Processing activity"
+],
+[
+"function",
+"Business function"
+],
+[
+"system",
+"Systems"
+],
+[
+"purpose",
+"Purpose"
+],
+[
+"basis",
+"Lawful basis"
+],
+[
+"subjects",
+"Categories of data subjects"
+],
+[
+"cats",
+"Categories of personal data"
+],
+[
+"sensitive",
+"Sensitive data"
+],
+[
+"recipients",
+"Recipients"
+],
+[
+"hosting",
+"Hosting location"
+],
+[
+"transfer",
+"Transfers outside the Kingdom (destination and ground)"
+],
+[
+"retention",
+"Retention period"
+],
+[
+"security",
+"Security measures"
+],
+[
+"dpia",
+"Impact assessment reference"
+],
+[
+"owner",
+"Process owner"
+]
+]
+},
+"extraC": {
+"OM": [
+"Oman",
+"Middle East & Africa",
+"Binding core",
+"Personal Data Protection Law (Royal Decree 6/2022, amended by Royal Decree 68/2026) with its Executive Regulation (Ministerial Decision 34/2024), enforced by the Ministry of Transport, Communications and IT. Added from the obligations library; not yet in the Atlas."
+],
+"KW": [
+"Kuwait",
+"Middle East & Africa",
+"Sectoral (ICT licensees)",
+"No general data protection law. CITRA's Data Privacy Protection Regulation binds CITRA-licensed communications and IT service providers. Added from the obligations library; not yet in the Atlas."
+]
+}
+}

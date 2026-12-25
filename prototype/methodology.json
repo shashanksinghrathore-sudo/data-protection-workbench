@@ -1,0 +1,2058 @@
+{
+"version": "2.2",
+"source": "intellect& data compliance assessment methodology (engagement approach, D1-D3 deliverables), applied to any jurisdiction. Citations for Saudi Arabia follow intellect&'s PDPL gap analysis reports; UAE (federal PDPL, DIFC), Qatar, Bahrain, Oman, Kuwait and GDPR citations are taken from the official texts, ADGM section numbers are partial. Confirm all citations before client use.",
+"phases": [
+{
+"n": 1,
+"title": "Data collection and analysis",
+"deliverable": "D1",
+"dname": "Compliance baseline report",
+"steps": [
+{
+"id": "1.1",
+"title": "Scope and applicable regulations",
+"short": "Scope",
+"do": "Profile the entity: where it is established, whose data it processes, its sector and licences. Identify every law, sector rule and standard that applies, and choose which to assess.",
+"produce": "Register of applicable instruments by jurisdiction and tier, each with the reason it applies."
+},
+{
+"id": "1.2",
+"title": "Current-state collection",
+"short": "Current state",
+"do": "Send the request for information and the current-state questionnaire. When they come back, upload the workbook, the RoPA and the entity's documents together: the workbench reads them, files each data point and rates what the evidence shows.",
+"produce": "RFI tracker, completed questionnaire with evidence, and first compliance ratings with the gaps they reveal."
+},
+{
+"id": "1.3",
+"title": "Records of processing (RoPA)",
+"short": "RoPA",
+"do": "Build the RoPA with every department: activities, purposes, legal bases, data, systems, transfers, security measures and high-risk triggers.",
+"produce": "RoPA reviewed by each department, and RoPA findings."
+}
+]
+},
+{
+"n": 2,
+"title": "Compliance and gap analysis",
+"deliverable": "D2",
+"dname": "Compliance gap analysis report",
+"steps": [
+{
+"id": "2.1",
+"title": "Law, sector rule and regulator compliance",
+"short": "Compliance",
+"do": "Rate the entity against the common data protection areas (each shows what every in-scope law requires), the sector laws and standards you selected, and any regulator or audit observations.",
+"produce": "Status and observation for each area and instrument; observation register by pillar."
+},
+{
+"id": "2.2",
+"title": "Data management standards",
+"short": "Data management",
+"do": "Optional. Rate data management practices by domain (NDMO standards in Saudi Arabia, DAMA-DMBOK domains elsewhere), starting from the questionnaire answers.",
+"produce": "Data management compliance status by domain."
+},
+{
+"id": "2.3",
+"title": "Gap analysis report",
+"short": "Gap report",
+"do": "Review the consolidated gaps across laws, sector rules, standards and observations, and issue the report.",
+"produce": "D2 Compliance gap analysis report."
+}
+]
+},
+{
+"n": 3,
+"title": "Recommendations and roadmap",
+"deliverable": "D3",
+"dname": "Recommendations, initiatives and roadmap report",
+"steps": [
+{
+"id": "3.1",
+"title": "Recommendations",
+"short": "Recommendations",
+"do": "Turn each gap into one or more recommendations, each linked to the gap it closes.",
+"produce": "Recommendation register by pillar, and the key documents to adopt."
+},
+{
+"id": "3.2",
+"title": "Initiatives and prioritisation",
+"short": "Initiatives",
+"do": "Group recommendations into initiatives and programmes, then prioritise each by impact and ease of implementation.",
+"produce": "Initiative portfolio with priority and in-house or outsourced delivery."
+},
+{
+"id": "3.3",
+"title": "Implementation roadmap",
+"short": "Roadmap",
+"do": "Schedule initiatives by priority and dependency, assign owners and track progress.",
+"produce": "D3 Recommendations, initiatives and roadmap report."
+}
+]
+}
+],
+"pillars": [
+[
+"OG",
+"Organization and Governance",
+"Operating model, organisation structure, roles, processes, KPIs and SLAs"
+],
+[
+"RF",
+"Regulatory Framework",
+"Policies and regulatory instruments, such as the privacy policy and data classification framework"
+],
+[
+"DCP",
+"Data Compliance Program",
+"Compliance activities such as the RoPA, DPIAs, processor and transfer compliance"
+],
+[
+"TS",
+"Technology and Systems",
+"Technical and system controls that protect personal data"
+],
+[
+"KT",
+"Knowledge Management and Trainings",
+"Training, awareness, scripts, registers and operational adoption"
+]
+],
+"programs": [
+[
+"A",
+"Operating model",
+"Data strategy, operating model, policy governance, compliance monitoring, registration"
+],
+[
+"B",
+"Data compliance enhancements",
+"RoPA, DPIA, policies, retention, breach response, classification"
+],
+[
+"C",
+"Platform and systems update",
+"Consent and disclosure controls, security measures, processors, transfers, data platform"
+],
+[
+"D",
+"Knowledge management and trainings",
+"Data subject rights operations, scripts, documents, training"
+]
+],
+"rfi": [
+"Organisation structure",
+"Current and planned data initiatives",
+"Operating model for the data management office",
+"Key stakeholders of the data management office",
+"Data management roles and responsibilities",
+"Data management framework",
+"Data policies and processes (privacy, data subject rights, disclosure, retention)",
+"Data management guidelines and controls (consent, complaints, correction)",
+"AI/ML, analytics and BI use cases",
+"Current and planned data platform and IT application architecture",
+"Data sharing and integration documentation",
+"Metadata management practices",
+"Data quality practices",
+"Master and reference data management practices",
+"Data storage, retention, archival, backup and restore practices",
+"Document management practices",
+"Data monetisation practices",
+"Data management artefacts (registers, RoPA, DQ rulebook, issue tracking)"
+],
+"keyDocs": [
+[
+"Framework Personal Data Protection Policy",
+"Operating model and DPO role; consent, legitimate interest and disclosure rules; notices and RoPA maintenance; purpose limitation, minimisation and accuracy; sensitive data, children, marketing; transfers and localisation; key security controls; impact assessment rules."
+],
+[
+"Data Subject Rights Policy",
+"How employees cooperate to answer requests within each law's deadline."
+],
+[
+"Third-Party Policy and processor due diligence questionnaire",
+"Onboarding, monitoring and exit of processors, with the onboarding questionnaire."
+],
+[
+"Data Retention Policy",
+"How retention periods are set, destruction triggers and anonymisation."
+],
+[
+"Personal Data Breach Response Procedure",
+"Cooperation during a breach and notification to each regulator and to individuals."
+],
+[
+"Privacy Notices",
+"Information each law requires, for every category of data subject in the RoPA."
+]
+],
+"sama": [
+[
+"OG",
+"Data privacy governance is not embedded in the approved organisation chart, with no dedicated function or reporting line",
+"Update the organisation structure and the roles of departments that handle data subjects",
+"A1"
+],
+[
+"OG",
+"The DPO appointment is not formalised (no appointment letter with scope, effective date and approval authority)",
+"Formalise the DPO appointment",
+"A1"
+],
+[
+"OG",
+"DPO responsibilities do not cover all duties in the applicable law",
+"Update the DPO's roles and responsibilities",
+"A1"
+],
+[
+"OG",
+"Department roles in handling data subject requests are not defined",
+"Define department roles for data subject requests",
+"D2"
+],
+[
+"OG",
+"No operational mechanism for personal data breach notification",
+"Review and update the personal data breach process",
+"B6"
+],
+[
+"OG",
+"No KPIs for end-to-end data processes and controls",
+"Define KPIs for data management processes",
+"A3"
+],
+[
+"OG",
+"No SLA between the data privacy and cybersecurity teams",
+"Develop an SLA between data privacy and cybersecurity",
+"A3"
+],
+[
+"OG",
+"The 30-day limit for answering data subject requests is not set out",
+"Develop an SLA for responding to data subject requests",
+"D2"
+],
+[
+"OG",
+"No risk-based procedure for requesting evidence, or for destroying documents obtained after corrections",
+"Review the evidence request and data destruction processes",
+"B5"
+],
+[
+"OG",
+"No evaluation of proposed processing and its impact on data subjects' rights",
+"Review and update the personal data processing process",
+"B3"
+],
+[
+"RF",
+"The published privacy policy has deficiencies, including no description of how to withdraw consent",
+"Review and update the privacy policy",
+"B8"
+],
+[
+"RF",
+"The data subject rights policy has passed its review date without an update",
+"Review and update the data subject rights policy",
+"A2"
+],
+[
+"RF",
+"Types of consent required from customers are not defined in policies",
+"Review and update consent collection and management documents",
+"C1"
+],
+[
+"RF",
+"The retention and disposal policy is not formally approved",
+"Review, approve and adopt the retention and disposal policy",
+"B5"
+],
+[
+"RF",
+"Approved data classification documentation was not provided",
+"Develop data classification in line with the national classification policy",
+"B4"
+],
+[
+"DCP",
+"The RoPA is incomplete and does not cover third parties",
+"Review and complete the RoPA, including third-party processing",
+"B1"
+],
+[
+"DCP",
+"A DPIA template exists but no DPIAs have been completed for the cases the law requires",
+"Conduct DPIAs for the processing activities that require them",
+"B3"
+],
+[
+"DCP",
+"No data mapping links data sources to processing purposes",
+"Complete data mapping as part of the RoPA",
+"B1"
+],
+[
+"DCP",
+"Processor selection criteria are not documented or assessed",
+"Update the documents on selecting data processors",
+"C5"
+],
+[
+"TS",
+"Personal data in databases is stored in plaintext",
+"Encrypt or mask personal data at rest",
+"C2"
+],
+[
+"TS",
+"One-time passwords or other messages are stored unmasked or unencrypted",
+"Mask or encrypt message content holding personal data",
+"C2"
+],
+[
+"TS",
+"Accounts of employees who have left remain active on third-party platforms",
+"Run access reviews and deprovision leavers immediately",
+"C3"
+],
+[
+"TS",
+"Database logs cover only authentication events, with no activity audit trail",
+"Enable database activity logging and SIEM integration",
+"C3"
+],
+[
+"TS",
+"No data loss prevention (DLP) solution or SIEM integration",
+"Implement DLP with SIEM use cases",
+"C2"
+],
+[
+"TS",
+"No restrictions on external email through the email gateway",
+"Restrict external email at the gateway",
+"C2"
+],
+[
+"TS",
+"The published contact channel for data subject requests does not work or is not reflected in policies",
+"Make the contact channel operational and consistent across all documents",
+"D2"
+],
+[
+"TS",
+"No secure method to give data subjects a copy of their data",
+"Define a secure channel for sharing personal data with data subjects",
+"D2"
+],
+[
+"TS",
+"Consent is captured only through acceptance of the Terms and Conditions",
+"Implement separate, explicit consent where required",
+"C1"
+],
+[
+"TS",
+"No policy on when data is anonymised, and no criteria for minimisation",
+"Adopt anonymisation and minimisation controls",
+"B5"
+],
+[
+"KT",
+"Policies are documented but not implemented in operations",
+"Update and adopt operational documents in line with the regulations",
+"A2"
+],
+[
+"KT",
+"The call centre script lacks guidance on data protection requests and complaints",
+"Update the call centre script",
+"D1"
+],
+[
+"KT",
+"Data protection training is planned but not rolled out",
+"Deliver data protection training",
+"D5"
+],
+[
+"KT",
+"No adequate register of data subject requests",
+"Introduce a data subject request register",
+"D2"
+],
+[
+"KT",
+"The customer care system does not categorise data protection requests",
+"Add data protection request categories to the customer care system",
+"D2"
+]
+],
+"ndmo": [
+{
+"code": "DG",
+"name": "Data Governance",
+"block": "Data Governance",
+"q": [
+"Is there an approved organisation-level data management strategy and plan, data governance policy and charter?",
+"Who is the accountable executive for data (name and role)?",
+"Is there a data governance council or committee with terms of reference, membership and an operating model?",
+"Are data ownership and stewardship roles assigned for major data domains and systems?",
+"How are data governance decisions escalated and enforced?",
+"Is there an annual data governance roadmap and measurement framework, and are compliance audits run against the policy?"
+],
+"map": [
+0,
+2,
+2,
+2,
+3,
+3
+],
+"recs": [
+[
+"DG-A",
+"Data management strategy and roadmap",
+"Draft a data management strategy with key initiatives, principles, resources, budget and a roadmap meeting NDMO requirements; approve and publish it.",
+"A1"
+],
+[
+"DG-B",
+"Data management policy",
+"Publish a data management policy covering all NDMO domains, with KPIs and awareness sessions.",
+"A2"
+],
+[
+"DG-C",
+"Data management office operating model",
+"Design the data management office operating model and appoint data management roles (CDO, governance officer, DPO, stewards).",
+"A1"
+],
+[
+"DG-D",
+"Data management compliance framework",
+"Design a compliance management framework, review practices periodically and report progress.",
+"A3"
+],
+[
+"DG-E",
+"Data management office artefacts",
+"Maintain data management artefacts such as the approval register and issue register.",
+"A2"
+]
+]
+},
+{
+"code": "MCM",
+"name": "Data Catalog and Metadata",
+"block": "Data Assetization",
+"q": [
+"Do you maintain an enterprise data catalogue or automated metadata repository?",
+"What percentage of core or critical datasets are registered in the catalogue?",
+"Are metadata standards, processes and mandatory metadata elements defined and documented?",
+"Is lineage (source to consumer) captured for critical data elements?",
+"Can business and technical users search and request data through the catalogue?",
+"Is metadata ownership assigned and reviewed, and what KPIs are tracked?"
+],
+"map": [
+0,
+0,
+1,
+0,
+1,
+2
+],
+"recs": [
+[
+"MCM-A",
+"Data catalogue implementation",
+"Implement a data catalogue and scale it across enterprise applications in phases, aligned to NDMO metadata requirements.",
+"C8"
+],
+[
+"MCM-B",
+"Data catalogue workflows",
+"Design workflows for dataset onboarding, updates, access and certification.",
+"C8"
+],
+[
+"MCM-C",
+"Catalogue KPIs and adoption",
+"Monitor metadata KPIs and catalogue adoption, and train users.",
+"C8"
+]
+]
+},
+{
+"code": "DQ",
+"name": "Data Quality",
+"block": "Data Assetization",
+"q": [
+"Is there an enterprise data quality policy and framework?",
+"Are data quality rules defined for critical datasets across dimensions such as completeness, accuracy and timeliness?",
+"Is there a data quality tool, and how often are checks run and reported?",
+"Is there an issue management process for data defects with remediation SLAs?",
+"Are data quality KPIs and trends tracked over time?",
+"Are business data owners accountable for data quality improvements?"
+],
+"map": [
+0,
+0,
+0,
+1,
+2,
+1
+],
+"recs": [
+[
+"DQ-A",
+"Data quality tool and framework",
+"Design a data quality framework and scoring method, identify critical data elements and build a rule inventory in a DQ tool.",
+"C9"
+],
+[
+"DQ-B",
+"Data quality processes",
+"Operationalise rule management, monitoring and issue resolution.",
+"C9"
+],
+[
+"DQ-C",
+"Data quality monitoring",
+"Build data quality into the development lifecycle and monitor scores periodically.",
+"C9"
+]
+]
+},
+{
+"code": "DO",
+"name": "Data Operations",
+"block": "Data Assetization",
+"q": [
+"Is there a documented data lifecycle management policy?",
+"How are storage requirements forecast, and which database systems are used?",
+"Is there capacity planning and change management for databases?",
+"Are SLAs defined for data availability, backup and recovery?",
+"Are retention and disposal processes implemented across applications?",
+"Are KPIs tracked for data lifecycle management?"
+],
+"map": [
+1,
+0,
+0,
+0,
+1,
+2
+],
+"recs": [
+[
+"DO-A",
+"Data operations processes",
+"Formalise data operations processes (retention, storage approvals) with a rollout and monitoring plan.",
+"A5"
+],
+[
+"DO-B",
+"Data storage and retention policy",
+"Design and adopt a data storage and retention policy.",
+"A5"
+],
+[
+"DO-C",
+"Data operations KPIs",
+"Design and monitor KPIs across the data lifecycle.",
+"A5"
+]
+]
+},
+{
+"code": "DCM",
+"name": "Document and Content Management",
+"block": "Data Assetization",
+"q": [
+"Is there an enterprise document and content management policy?",
+"Is unstructured content classified and indexed for discoverability?",
+"Are versioning and lifecycle controls applied to official documents?",
+"Is access to sensitive documents controlled and audited?",
+"Are scanned or legacy documents digitised and catalogued?",
+"Are records retention rules aligned to legal and regulatory requirements?",
+"Are document approval workflows automated?",
+"Are KPIs tracked for document management?"
+],
+"map": [
+1,
+0,
+1,
+1,
+0,
+1,
+2,
+2
+],
+"recs": [
+[
+"DCM-A",
+"Document management plan",
+"Plan a document management platform to digitise documents and manage workflows.",
+"D4"
+],
+[
+"DCM-B",
+"Document management policy",
+"Design and roll out a document management policy.",
+"D4"
+],
+[
+"DCM-C",
+"Document management tool",
+"Implement a document management tool across departments and monitor adoption.",
+"D4"
+]
+]
+},
+{
+"code": "DAM",
+"name": "Data Architecture and Modelling",
+"block": "Data Assetization",
+"q": [
+"Is there a data platform with current and target architecture blueprints?",
+"Are standard data models (conceptual, logical, physical) designed across projects?",
+"How are new data sources assessed and integrated?",
+"Are modelling standards and naming conventions enforced?",
+"Is architecture reviewed for scalability, resilience and interoperability?",
+"Is there a data modelling tool?",
+"Is there a data architecture and modelling policy with KPIs?"
+],
+"map": [
+0,
+0,
+0,
+1,
+2,
+0,
+1
+],
+"recs": [
+[
+"DAM-A",
+"Data architecture and modelling plan",
+"Adopt a plan to improve and document data architecture and models.",
+"C6"
+],
+[
+"DAM-B",
+"Data architecture and modelling policy",
+"Design and adopt a data architecture and modelling policy.",
+"C6"
+],
+[
+"DAM-C",
+"Architecture review and monitoring",
+"Add architecture and model review gates to the development lifecycle and track KPIs.",
+"C6"
+]
+]
+},
+{
+"code": "DSI",
+"name": "Data Sharing and Interoperability",
+"block": "Data Usage",
+"q": [
+"Are there formal data sharing policies and data sharing agreements?",
+"Are APIs catalogued and managed for internal and external exchange?",
+"Is data exchanged in agreed formats, standards and semantics?",
+"Are data sharing requests logged, evaluated and approved centrally?",
+"Are contractual, privacy and security controls assessed for external partners?",
+"Is there a documented data sharing policy and process?"
+],
+"map": [
+1,
+2,
+2,
+1,
+1,
+1
+],
+"recs": [
+[
+"DSI-A",
+"Data sharing and integration plan",
+"Assess integration and sharing needs and design an enterprise integration architecture.",
+"A6"
+],
+[
+"DSI-B",
+"Data sharing policy and processes",
+"Design data sharing policies, templates, channels and processes, with training.",
+"A6"
+],
+[
+"DSI-C",
+"Integration solution",
+"Implement the integration and sharing solution in line with NDMO requirements.",
+"A6"
+],
+[
+"DSI-D",
+"Data sharing KPIs",
+"Design and monitor data sharing and integration KPIs.",
+"A6"
+]
+]
+},
+{
+"code": "RMD",
+"name": "Reference and Master Data",
+"block": "Data Assetization",
+"q": [
+"Is there a master data management strategy and tool?",
+"Are master and reference datasets defined, owned and versioned?",
+"How are source systems reconciled and synchronised?",
+"Are rules defined for creating, updating and retiring master records?",
+"Is deduplication and identity resolution implemented?",
+"Are reference code lists and taxonomies published and reused?"
+],
+"map": [
+0,
+1,
+1,
+1,
+1,
+2
+],
+"recs": [
+[
+"RMD-A",
+"Master data management plan",
+"Plan master and reference data management based on master data inventories.",
+"C10"
+],
+[
+"RMD-B",
+"Master data hub",
+"Implement a master data hub with ownership and stewardship.",
+"C10"
+],
+[
+"RMD-C",
+"Master data KPIs and registers",
+"Document SLAs, change logs and KPIs, and keep decision registers.",
+"C10"
+]
+]
+},
+{
+"code": "BIA",
+"name": "Business Intelligence and Analytics",
+"block": "Data Usage",
+"q": [
+"Is there a BI strategy aligned to organisational goals?",
+"Which BI tools and use cases are in place?",
+"Are ROI and payback of use cases monitored?",
+"Is there an analytics team?",
+"Are analytics models and datasets governed and validated?",
+"Are self-service analytics provided to business users?",
+"Are lineage and reproducibility of analytical outputs documented?",
+"Are usage and value metrics tracked for analytics products?",
+"Is sensitive data masked in analytics environments?",
+"Are analytics trainings conducted?",
+"Are analytics KPIs monitored?"
+],
+"map": [
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+1
+],
+"recs": [
+[
+"BIA-A",
+"Analytics use cases",
+"Implement analytics use cases on the data platform and train users.",
+"C7"
+],
+[
+"BIA-B",
+"Analytics KPIs",
+"Monitor KPIs and value for analytics use cases.",
+"C7"
+]
+]
+},
+{
+"code": "DVR",
+"name": "Data Value Realization",
+"block": "Data Usage",
+"q": [
+"Is there a programme to identify and prioritise data product opportunities?",
+"Are business cases defined for data initiatives?",
+"Are realised benefits and ROI measured for data projects?",
+"Are cross-functional teams engaged to run data products?",
+"Is data monetised, with a charging model for reusable data products?"
+],
+"map": [
+0,
+0,
+2,
+0,
+1
+],
+"recs": [
+[
+"DVR-A",
+"Data monetisation plan",
+"Identify and plan data monetisation use cases.",
+"A7"
+],
+[
+"DVR-B",
+"Pricing scheme",
+"Design pricing and charge-out models for data products.",
+"A7"
+],
+[
+"DVR-C",
+"Monetisation KPIs",
+"Monitor ROI and KPIs for data value use cases.",
+"A7"
+]
+]
+},
+{
+"code": "OD",
+"name": "Open Data",
+"block": "Data Usage",
+"q": [
+"Is there an open data policy aligned to NDMO open data requirements?",
+"Are datasets published with metadata in machine-readable formats?",
+"Is a catalogue of public datasets maintained?",
+"How are privacy and confidentiality risks assessed before publishing?",
+"Is there a process to monitor and update published datasets?",
+"Are open data KPIs monitored?"
+],
+"map": [
+0,
+1,
+1,
+0,
+1,
+1
+],
+"recs": [
+[
+"OD-A",
+"Open data policy",
+"Adopt an open data policy with a privacy risk check before publication.",
+"A6"
+],
+[
+"OD-B",
+"Open data processes",
+"Set up processes and KPIs for publishing and maintaining open datasets.",
+"A6"
+]
+]
+},
+{
+"code": "DC",
+"name": "Data Classification",
+"block": "Data Classification and Availability",
+"q": [
+"Is the classification policy aligned to NDMO classification levels?",
+"Are datasets labelled with their classification in metadata and systems?",
+"Are access controls and handling procedures enforced by classification?",
+"Is classification reviewed periodically or on significant change?",
+"Are staff trained on classification and handling?",
+"Is automated classification used for large volumes?"
+],
+"map": [
+0,
+0,
+1,
+1,
+1,
+2
+],
+"recs": [
+[
+"DC-A",
+"Data classification plan",
+"Plan the classification of data and documents across departments and record it in the catalogue.",
+"B4"
+],
+[
+"DC-B",
+"Data classification processes",
+"Design and socialise classification processes and handling rules.",
+"B4"
+],
+[
+"DC-C",
+"Classification KPIs and register",
+"Monitor classification KPIs and keep a classification register.",
+"B4"
+]
+]
+}
+],
+"initiatives": [
+[
+"A1",
+"Establish the data strategy, operating model and DPO",
+"A",
+"OG",
+"H",
+"M",
+"L",
+3,
+"In-house"
+],
+[
+"A2",
+"Establish policy governance and document control",
+"A",
+"OG",
+"H",
+"L",
+"L",
+2,
+"In-house"
+],
+[
+"A3",
+"Establish compliance monitoring, KPIs, SLAs and management reporting",
+"A",
+"OG",
+"M",
+"M",
+"M",
+3,
+"In-house"
+],
+[
+"A4",
+"Complete regulator registrations and notifications",
+"A",
+"OG",
+"H",
+"L",
+"L",
+1,
+"In-house"
+],
+[
+"A5",
+"Develop data operations and storage processes, monitoring and KPIs",
+"A",
+"OG",
+"L",
+"M",
+"M",
+4,
+"In-house"
+],
+[
+"A6",
+"Develop the data sharing and interoperability framework",
+"A",
+"OG",
+"M",
+"M",
+"M",
+6,
+"Outsource"
+],
+[
+"A7",
+"Develop the data monetisation framework",
+"A",
+"OG",
+"L",
+"H",
+"H",
+6,
+"Outsource"
+],
+[
+"A8",
+"Close sector-specific regulatory gaps",
+"A",
+"OG",
+"H",
+"M",
+"M",
+4,
+"In-house"
+],
+[
+"B1",
+"Establish RoPA governance and complete the RoPA",
+"B",
+"DCP",
+"H",
+"L",
+"L",
+2,
+"In-house"
+],
+[
+"B3",
+"Establish the DPIA framework and conduct DPIAs",
+"B",
+"DCP",
+"H",
+"M",
+"M",
+3,
+"Outsource"
+],
+[
+"B4",
+"Develop the data classification framework",
+"B",
+"RF",
+"M",
+"M",
+"L",
+4,
+"Outsource"
+],
+[
+"B5",
+"Develop the retention, destruction, anonymisation and minimisation framework",
+"B",
+"RF",
+"H",
+"M",
+"M",
+3,
+"In-house"
+],
+[
+"B6",
+"Establish the personal data breach response framework",
+"B",
+"RF",
+"H",
+"L",
+"L",
+2,
+"In-house"
+],
+[
+"B7",
+"Develop data collection, use and special processing rules",
+"B",
+"RF",
+"M",
+"L",
+"M",
+2,
+"In-house"
+],
+[
+"B8",
+"Update privacy notices and contact transparency",
+"B",
+"RF",
+"H",
+"L",
+"L",
+1,
+"In-house"
+],
+[
+"C1",
+"Operationalise the lawful basis, consent and disclosure framework",
+"C",
+"TS",
+"H",
+"M",
+"M",
+3,
+"In-house"
+],
+[
+"C2",
+"Review and update technical measures on the platform",
+"C",
+"TS",
+"H",
+"H",
+"L",
+4,
+"In-house"
+],
+[
+"C3",
+"Formalise personal data security controls",
+"C",
+"TS",
+"H",
+"M",
+"L",
+3,
+"In-house"
+],
+[
+"C4",
+"Address cross-border transfer compliance gaps",
+"C",
+"DCP",
+"H",
+"M",
+"H",
+3,
+"Outsource"
+],
+[
+"C5",
+"Address processor and third-party compliance gaps",
+"C",
+"DCP",
+"H",
+"M",
+"H",
+4,
+"In-house"
+],
+[
+"C6",
+"Design data architecture and models",
+"C",
+"TS",
+"L",
+"H",
+"M",
+6,
+"Outsource"
+],
+[
+"C7",
+"Implement analytics use cases and monitor KPIs",
+"C",
+"TS",
+"L",
+"M",
+"H",
+6,
+"In-house"
+],
+[
+"C8",
+"Implement the data catalogue",
+"C",
+"TS",
+"M",
+"H",
+"M",
+6,
+"Outsource"
+],
+[
+"C9",
+"Implement data quality tooling, processes and workflows",
+"C",
+"TS",
+"M",
+"H",
+"H",
+6,
+"Outsource"
+],
+[
+"C10",
+"Develop the master data plan, hub and KPIs",
+"C",
+"TS",
+"L",
+"H",
+"H",
+9,
+"Outsource"
+],
+[
+"C11",
+"Establish AI governance and automated decision controls",
+"C",
+"TS",
+"M",
+"M",
+"M",
+4,
+"Outsource"
+],
+[
+"D1",
+"Update call centre scripts",
+"D",
+"KT",
+"M",
+"L",
+"M",
+1,
+"In-house"
+],
+[
+"D2",
+"Operationalise data subject rights handling",
+"D",
+"KT",
+"H",
+"M",
+"L",
+2,
+"In-house"
+],
+[
+"D3",
+"Perform official document inventory and disposal",
+"D",
+"KT",
+"M",
+"L",
+"L",
+2,
+"In-house"
+],
+[
+"D4",
+"Develop the document management plan and policy",
+"D",
+"KT",
+"L",
+"M",
+"M",
+4,
+"In-house"
+],
+[
+"D5",
+"Deliver data management and data protection training",
+"D",
+"KT",
+"H",
+"L",
+"H",
+3,
+"In-house"
+]
+],
+"ropaCols": [
+[
+"activity",
+"Processing activity"
+],
+[
+"purpose",
+"Purpose of the processing activity"
+],
+[
+"basis",
+"Legal basis of processing activity"
+],
+[
+"cats",
+"Categories of personal data"
+],
+[
+"subjects",
+"Categories of data subjects"
+],
+[
+"volume",
+"Approximate volume of data subjects (per month)"
+],
+[
+"source",
+"Source of personal data"
+],
+[
+"retention",
+"Retention period of personal data"
+],
+[
+"systems",
+"Systems used to store the personal data and their country"
+],
+[
+"recipients",
+"Entities the personal data can be transferred to (name, industry, country)"
+],
+[
+"transfer",
+"Is personal data transferred abroad? (storage or access outside the country of collection counts)"
+],
+[
+"toms",
+"Technical and organisational measures"
+],
+[
+"t_capacity",
+"Involves people who fully or partially lack legal capacity?"
+],
+[
+"t_monitor",
+"Involves continuous monitoring of data subjects?"
+],
+[
+"t_tech",
+"Involves modern technologies, for example AI?"
+],
+[
+"t_sensitive",
+"Involves sensitive data?"
+],
+[
+"t_linking",
+"Involves collecting, comparing or linking two or more datasets from different sources?"
+],
+[
+"t_auto",
+"Involves decisions based on automated processing?"
+],
+[
+"t_highrisk",
+"Relates to a product or service likely to cause serious harm to data subjects?"
+],
+[
+"controller",
+"Name and contact details of the controller and its DPO"
+],
+[
+"comments",
+"Comments or questions"
+]
+],
+"bases": [
+"Consent",
+"Explicit consent",
+"Performance of an agreement",
+"Legal obligation",
+"Legitimate interest",
+"Vital interest",
+"Public interest"
+],
+"depts": [
+"Business operations",
+"Product",
+"Customer care",
+"Cybersecurity",
+"IT",
+"Finance",
+"Compliance",
+"Risk",
+"Legal",
+"Internal audit",
+"CEO office",
+"HR and admin",
+"Marketing",
+"Sales"
+],
+"areas": [
+{
+"n": 1,
+"area": "Legal bases for processing",
+"checks": [
+"A legal basis is identified for every processing activity in the RoPA",
+"Consent, where used, is specific, recorded, separate from terms and conditions, and as easy to withdraw as to give",
+"A balancing (legitimate interest) assessment is documented for each activity relying on legitimate interest",
+"Disclosures to other entities follow each law's disclosure rules, set out in an internal policy"
+],
+"obs": "Legal bases are not identified for all processing activities, and consent, legitimate interest and disclosure rules are not fully documented.",
+"recs": [
+[
+"1.1",
+"RoPA completion",
+"Complete the RoPA and record every processing activity, its purpose and legal basis, with the other information each law requires.",
+"B1"
+],
+[
+"1.2",
+"Consent management",
+"Set out in policy which purposes need consent, whether it must be explicit, the collection point and the withdrawal method; collect consent separately from terms and conditions and record it.",
+"C1"
+],
+[
+"1.3",
+"Legitimate interest",
+"Perform and document a legitimate interest (balancing) assessment for each activity relying on it, and set out the rules in policy.",
+"C1"
+],
+[
+"1.4",
+"Disclosure controls",
+"Set out in policy when personal data may be disclosed to other entities, and apply it to every disclosure that is not to a processor.",
+"C1"
+]
+],
+"cite": {
+"EU": "GDPR Art. 6, 7",
+"UK": "UK GDPR Art. 6, 7",
+"IN": "DPDPA 2023 s.4, 6, 7",
+"SA": "PDPL Art. 5, 6, 10, 15; IR Art. 11, 12, 16",
+"AE": "UAE PDPL Art. 4, 6",
+"DIFC": "DIFC DPL Art. 10, 12, 13",
+"QA": "PDPPL Art. 4",
+"BH": "Bahrain PDPL Art. 4, 24",
+"OM": "Oman PDPL Art. 10, 10bis; ER Art. 4",
+"KW": "CITRA DPPR Art. 2-3"
+}
+},
+{
+"n": 2,
+"area": "Transparency and privacy notices",
+"checks": [
+"Privacy notices give the information each law requires (identity, purposes, legal basis, recipients, transfers, retention, rights, contact)",
+"Privacy notices exist for every category of data subject in the RoPA",
+"Contact details for privacy requests are published, correct and working"
+],
+"obs": "Privacy notices do not give complete information and do not cover every category of data subject.",
+"recs": [
+[
+"2.1",
+"Privacy notice content",
+"Update privacy notices with all the information each applicable law requires.",
+"B8"
+],
+[
+"2.2",
+"Privacy notice coverage",
+"Prepare and deliver notices for every category of data subject in the RoPA: candidates, employees, customers and users, client representatives, website and app users.",
+"B8"
+]
+],
+"cite": {
+"EU": "GDPR Art. 12, 13, 14",
+"UK": "UK GDPR Art. 12, 13, 14",
+"IN": "DPDPA 2023 s.5",
+"SA": "PDPL Art. 12, 13; IR Art. 4",
+"AE": "UAE PDPL Art. 13",
+"DIFC": "DIFC DPL Art. 29-31",
+"QA": "PDPPL Art. 9",
+"BH": "Bahrain PDPL Art. 17",
+"OM": "Oman PDPL Art. 10; ER Art. 21",
+"KW": "CITRA DPPR Art. 2, 4(1)-(3), 4(14)"
+}
+},
+{
+"n": 3,
+"area": "Rights of data subjects",
+"checks": [
+"A step-by-step workflow covers every right, with department responsibilities and the statutory response time",
+"Request channels (email, customer care, web or app) are operational, tested and consistent across documents",
+"Requests are logged in a data subject request register",
+"A secure method is defined for giving data subjects a copy of their data"
+],
+"obs": "There is no clear mechanism for data subjects to exercise their rights within the statutory time.",
+"recs": [
+[
+"3.1",
+"Rights workflow",
+"Adopt a right-by-right workflow with department duties, step timelines and the shortest statutory deadline across jurisdictions; document and communicate any extension.",
+"D2"
+],
+[
+"3.2",
+"Rights channels",
+"Verify, test and evidence every request channel; align policies, scripts and registers to the same channels; define a secure way to provide copies.",
+"D2"
+],
+[
+"3.3",
+"Request register",
+"Keep a register of every request with dates, verification, systems searched and outcome; report on-time rates.",
+"D2"
+]
+],
+"cite": {
+"EU": "GDPR Art. 12, 15-22",
+"UK": "UK GDPR Art. 12, 15-22",
+"IN": "DPDPA 2023 s.11-14",
+"SA": "PDPL Art. 4; IR Art. 3",
+"AE": "UAE PDPL Art. 13-19",
+"DIFC": "DIFC DPL Art. 32-40",
+"QA": "PDPPL Art. 5-7",
+"BH": "Bahrain PDPL Art. 18-24",
+"OM": "Oman PDPL Art. 11; ER Art. 16-20",
+"KW": "CITRA DPPR Art. 4(8), 4(12)-(13)"
+},
+"jf": "rights"
+},
+{
+"n": 4,
+"area": "Controllers and processors",
+"checks": [
+"Processor agreements contain the terms each law requires (instructions, security, sub-processors, breach notice, deletion, audit)",
+"A third-party policy covers processor onboarding, monitoring and exit",
+"Processors complete due diligence before contracting"
+],
+"obs": "There is no evidence that processors are selected for their ability to comply, or bound by the required contract terms.",
+"recs": [
+[
+"4.1",
+"Processor contracts",
+"Identify processors in the RoPA and update every agreement with the terms each applicable law requires.",
+"C5"
+],
+[
+"4.2",
+"Third-party governance",
+"Adopt a third-party policy covering onboarding, monitoring (for example audits) and termination of processors.",
+"C5"
+],
+[
+"4.3",
+"Processor due diligence",
+"Introduce a due diligence questionnaire for new and existing processors covering security, breach notification, sub-processors, foreign law exposure, retention and ability to follow instructions.",
+"C5"
+]
+],
+"cite": {
+"EU": "GDPR Art. 28, 29",
+"UK": "UK GDPR Art. 28, 29",
+"IN": "DPDPA 2023 s.8(1)-(2)",
+"SA": "PDPL Art. 8; IR Art. 17",
+"AE": "UAE PDPL Art. 7, 8",
+"DIFC": "DIFC DPL Art. 23, 24",
+"QA": "PDPPL Art. 8, 11(2), 11(8), 12",
+"BH": "Bahrain PDPL Art. 8(3)",
+"OM": "Oman ER Art. 3",
+"KW": "CITRA DPPR Art. 4(5)"
+}
+},
+{
+"n": 5,
+"area": "Data minimisation and purpose limitation",
+"checks": [
+"Documented rules decide which data is necessary for each purpose, with review of forms, fields, reports and integrations",
+"Use is limited to the purposes recorded in the RoPA unless a new legal basis applies"
+],
+"obs": "There is no evidence that collection is limited to what each purpose needs, or that data is used only for identified purposes.",
+"recs": [
+[
+"5.1",
+"Data minimisation",
+"Document minimisation rules based on the RoPA and require review of forms, fields, reports and integrations against them.",
+"B5"
+],
+[
+"5.2",
+"Purpose limitation",
+"State in policy that data is used only for the purposes recorded in the RoPA, and for other purposes only with a new legal basis.",
+"B7"
+]
+],
+"cite": {
+"EU": "GDPR Art. 5(1)(b)-(c), 25",
+"UK": "UK GDPR Art. 5(1)(b)-(c), 25",
+"IN": "DPDPA 2023 s.4, 6",
+"SA": "PDPL Art. 10, 11",
+"AE": "UAE PDPL Art. 5",
+"DIFC": "DIFC DPL Art. 9(1)(c)-(f), 14(2)(c), 14(3)",
+"QA": "PDPPL Art. 10",
+"BH": "Bahrain PDPL Art. 3",
+"OM": "Oman PDPL Art. 10, 13",
+"KW": "CITRA DPPR Art. 2(3), 4(2)"
+}
+},
+{
+"n": 6,
+"area": "Retention and destruction",
+"checks": [
+"Retention periods are recorded in the RoPA for every activity",
+"An approved retention policy sets responsibilities, how periods are set, destruction triggers and disposal methods",
+"Rules define when and how data is anonymised"
+],
+"obs": "There is no clear approach to retention and no retention schedule.",
+"recs": [
+[
+"6.1",
+"Retention mapping",
+"Record retention periods for every activity in the RoPA.",
+"B1"
+],
+[
+"6.2",
+"Retention policy",
+"Adopt a retention policy covering responsibilities, how periods are set, destruction triggers (requests, consent withdrawal, end of purpose) and disposal methods.",
+"B5"
+],
+[
+"6.3",
+"Anonymisation",
+"Set out when data is anonymised, the method and who is responsible.",
+"B5"
+]
+],
+"cite": {
+"EU": "GDPR Art. 5(1)(e), 17",
+"UK": "UK GDPR Art. 5(1)(e), 17",
+"IN": "DPDPA 2023 s.8(7)",
+"SA": "PDPL Art. 11, 18; IR Art. 9",
+"AE": "UAE PDPL Art. 5, 15",
+"DIFC": "DIFC DPL Art. 9(1)(i), 33",
+"QA": "PDPPL Art. 10",
+"BH": "Bahrain PDPL Art. 3",
+"OM": "Oman PDPL Art. 15; ER Art. 27",
+"KW": "CITRA DPPR Art. 4(2), 4(10), 4(13)"
+}
+},
+{
+"n": 7,
+"area": "Data accuracy",
+"checks": [
+"A procedure sets who keeps data accurate, how often it is reviewed, and how processors are told of corrections"
+],
+"obs": "There is no evidence of sufficient steps to keep personal data accurate and up to date.",
+"recs": [
+[
+"7.1",
+"Data accuracy procedure",
+"Adopt a correction and accuracy procedure with responsibilities, review frequency and how corrections reach processors.",
+"D2"
+]
+],
+"cite": {
+"EU": "GDPR Art. 5(1)(d), 16",
+"UK": "UK GDPR Art. 5(1)(d), 16",
+"IN": "DPDPA 2023 s.8(3)",
+"SA": "PDPL Art. 14, 17",
+"AE": "UAE PDPL Art. 5, 15",
+"DIFC": "DIFC DPL Art. 9(1)(h), 33",
+"QA": "PDPPL Art. 6, 10",
+"BH": "Bahrain PDPL Art. 3, 23",
+"OM": "Oman PDPL Art. 11(b)",
+"KW": "CITRA DPPR Art. 4(6), 4(8)"
+}
+},
+{
+"n": 8,
+"area": "Security of personal data",
+"checks": [
+"Security measures are recorded in the RoPA for each activity",
+"Controls are documented and operating: encryption or masking, access review and leaver deprovisioning, audit logging, email and data loss controls",
+"Privacy policies are approved, version-controlled, owned and reviewed",
+"The data protection operating model sets who is responsible centrally and in each department",
+"Staff complete data protection training, with records",
+"KPIs and periodic control testing evidence that controls operate"
+],
+"obs": "There is not enough evidence that the organisational and technical measures required to protect personal data are implemented.",
+"recs": [
+[
+"8.1",
+"RoPA security measures",
+"Record the key technical and organisational measures for each activity in the RoPA.",
+"B1"
+],
+[
+"8.2",
+"Security controls",
+"Document and implement security controls for personal data, including encryption or masking, access reviews and leaver deprovisioning, database activity logging with SIEM, and email and data loss controls, aligned to the national cybersecurity baseline.",
+"C3"
+],
+[
+"8.3",
+"Policy governance",
+"Approve, version-control, assign an owner to and review every privacy policy and procedure.",
+"A2"
+],
+[
+"8.4",
+"Operating model",
+"Document the data protection operating model: the DPO or responsible person, responsibility in each department, and management oversight.",
+"A1"
+],
+[
+"8.5",
+"Training",
+"Run a role-based data protection training and awareness programme and keep completion records.",
+"D5"
+],
+[
+"8.6",
+"KPIs and control assurance",
+"Define KPIs for key privacy processes and evidence control operation through periodic testing and management reporting.",
+"A3"
+]
+],
+"cite": {
+"EU": "GDPR Art. 24, 32",
+"UK": "UK GDPR Art. 24, 32",
+"IN": "DPDPA 2023 s.8(4)-(5)",
+"SA": "PDPL Art. 19; IR Art. 23",
+"AE": "UAE PDPL Art. 20",
+"DIFC": "DIFC DPL Art. 14(2)(b)",
+"QA": "PDPPL Art. 8, 13",
+"BH": "Bahrain PDPL Art. 8, 9",
+"OM": "Oman PDPL Art. 13, 21; ER Art. 26",
+"KW": "CITRA DPPR Art. 5(1)-(3)"
+}
+},
+{
+"n": 9,
+"area": "Personal data breach response",
+"checks": [
+"A breach procedure covers identification, containment, investigation and documentation",
+"A decision process covers notifying each regulator and affected individuals within each law's deadline",
+"Roles, response times and escalation between privacy, security and legal are defined and tested"
+],
+"obs": "There are no detailed procedures for responding to personal data breaches within each regulator's deadline.",
+"recs": [
+[
+"9.1",
+"Breach response",
+"Adopt a breach response procedure covering identification, containment, investigation, documentation, notification decisions per jurisdiction, notice content, and coordination between privacy, security and legal. Plan to the shortest deadline in scope.",
+"B6"
+]
+],
+"cite": {
+"EU": "GDPR Art. 33, 34",
+"UK": "UK GDPR Art. 33, 34",
+"IN": "DPDPA 2023 s.8(6)",
+"SA": "PDPL Art. 20; IR Art. 24",
+"AE": "UAE PDPL Art. 9",
+"DIFC": "DIFC DPL Art. 41, 42",
+"QA": "PDPPL Art. 13, 14",
+"BH": "2022 implementing resolutions (72 hours; confirm the resolution)",
+"OM": "Oman PDPL Art. 19; ER Art. 30-33",
+"KW": "CITRA DPPR Art. 6, 4(15)"
+},
+"jf": "breach"
+},
+{
+"n": 10,
+"area": "Impact assessments (DPIA)",
+"checks": [
+"Activities requiring an impact assessment are identified in the RoPA",
+"Impact assessments are completed for every high-risk activity",
+"An impact assessment procedure, template and register exist"
+],
+"obs": "Impact assessments have not been conducted for high-risk processing.",
+"recs": [
+[
+"10.1",
+"DPIA identification",
+"Identify in the RoPA every activity meeting a high-risk criterion.",
+"B1"
+],
+[
+"10.2",
+"DPIA execution",
+"Perform impact assessments for all high-risk activities.",
+"B3"
+],
+[
+"10.3",
+"DPIA procedure",
+"Adopt a DPIA procedure, template and register of outcomes, approvals, mitigations and review dates; consult the regulator where required.",
+"B3"
+]
+],
+"cite": {
+"EU": "GDPR Art. 35, 36",
+"UK": "UK GDPR Art. 35, 36",
+"IN": "DPDPA 2023 s.10(2) (Significant Data Fiduciaries)",
+"SA": "PDPL Art. 22; IR Art. 25",
+"AE": "UAE PDPL Art. 21",
+"DIFC": "DIFC DPL Art. 20, 21; Schedule 1 (High Risk Processing Activities)",
+"ADGM": "ADGM DPR 2021 s. 34",
+"QA": "PDPPL Art. 11(1); NCSA DPIA guidance",
+"BH": "Bahrain PDPL Art. 15 (prior authorisation)",
+"OM": "Oman PDPL Art. 13(a)",
+"KW": "CITRA DPPR Art. 4(16), 5(6) (privacy by design)"
+},
+"jf": "dpia"
+},
+{
+"n": 11,
+"area": "Sensitive and health data",
+"checks": [
+"Each sensitive data category has an explicit condition (usually explicit consent or a legal duty)",
+"Access to sensitive and health data is restricted and logged"
+],
+"obs": "Sensitive data, such as health data in employee benefits, is processed without documented conditions and restrictions.",
+"recs": [
+[
+"11.1",
+"Sensitive data rules",
+"Map every sensitive data field to an explicit condition and set rules restricting access to it, including health data.",
+"B7"
+]
+],
+"cite": {
+"EU": "GDPR Art. 9, 10",
+"UK": "UK GDPR Art. 9, 10",
+"SA": "PDPL Art. 23; IR Art. 26",
+"AE": "UAE PDPL Art. 4, 21(2)(b) (sensitive personal data)",
+"DIFC": "DIFC DPL Art. 11",
+"QA": "PDPPL Art. 16",
+"BH": "Bahrain PDPL Art. 5, 15",
+"OM": "Oman PDPL Art. 5, 5bis; ER Art. 5-10, 25"
+},
+"cond": "sensitive"
+},
+{
+"n": 12,
+"area": "Children's data",
+"checks": [
+"Age is checked and parental or guardian consent obtained where required",
+"Services used by children default to high privacy, with no profiling for advertising"
+],
+"obs": "There are no safeguards for processing children's data.",
+"recs": [
+[
+"12.1",
+"Children's data",
+"Apply age assurance, obtain verifiable guardian consent below each law's age threshold, and set high-privacy defaults.",
+"B7"
+]
+],
+"cite": {
+"EU": "GDPR Art. 8",
+"UK": "UK GDPR Art. 8",
+"IN": "DPDPA 2023 s.9",
+"QA": "PDPPL Art. 17",
+"BH": "Bahrain PDPL Art. 24 (guardian for those lacking capacity)",
+"OM": "Oman PDPL Art. 6; ER Art. 11-15",
+"KW": "CITRA DPPR Art. 3(5)"
+},
+"cond": "children"
+},
+{
+"n": 13,
+"area": "Direct marketing",
+"checks": [
+"Marketing uses personal data only on the basis each law requires (usually consent)",
+"Opting out is possible at any time and no harder than opting in"
+],
+"obs": "There are no documented restrictions on processing personal data for marketing.",
+"recs": [
+[
+"13.1",
+"Marketing rules",
+"Set out in policy that marketing relies on the required consent and that people can opt out at any time as easily as they opted in; keep suppression lists.",
+"B7"
+]
+],
+"cite": {
+"EU": "GDPR Art. 21(2)-(3); ePrivacy Directive Art. 13",
+"UK": "UK GDPR Art. 21; PECR reg. 22",
+"SA": "PDPL Art. 25, 26; IR Art. 28, 29",
+"AE": "UAE PDPL Art. 17(1)",
+"DIFC": "DIFC DPL Art. 34",
+"QA": "PDPPL Art. 22",
+"BH": "Bahrain PDPL Art. 19, 20",
+"OM": "Oman PDPL Art. 22; ER Art. 22",
+"KW": "CITRA DPPR Art. 4(11)"
+},
+"cond": "marketing"
+},
+{
+"n": 14,
+"area": "Automated decisions and AI",
+"checks": [
+"Automated decisions with significant effects offer notice, explanation and human review",
+"AI systems are inventoried, risk-classified and governed"
+],
+"obs": "Automated decisions and AI use are not governed or transparent to data subjects.",
+"recs": [
+[
+"14.1",
+"Automated decisions",
+"List solely automated decisions, give notice and an explanation, provide human review and a way to contest, and test models for bias.",
+"C11"
+],
+[
+"14.2",
+"AI governance",
+"Keep an AI system register with risk classification and govern models under an ISO/IEC 42001-aligned system, meeting any national AI rules in scope.",
+"C11"
+]
+],
+"cite": {
+"EU": "GDPR Art. 22; AI Act",
+"UK": "UK GDPR Art. 22A-22D",
+"SA": "IR Art. 11 (explicit consent); SDAIA AI Ethics Principles",
+"AE": "UAE PDPL Art. 18",
+"DIFC": "DIFC DPL Art. 38",
+"BH": "Bahrain PDPL Art. 22",
+"OM": "Oman PDPL Art. 14"
+},
+"cond": "ai"
+},
+{
+"n": 15,
+"area": "Cross-border transfers and localisation",
+"checks": [
+"All activities that transfer data abroad, including remote access, are identified in the RoPA",
+"Each transfer uses a mechanism the origin country allows (adequacy, standard clauses, binding rules, certification or exemption)",
+"A transfer risk assessment is documented where required",
+"Data localisation and sovereignty requirements are checked for each data category"
+],
+"obs": "There is no evidence of compliance with the rules on transferring personal data abroad, or with localisation requirements.",
+"recs": [
+[
+"15.1",
+"Transfers identification",
+"Identify in the RoPA every activity that transfers personal data abroad, including remote access.",
+"B1"
+],
+[
+"15.2",
+"Transfer policy",
+"Set out the transfer and localisation approach in policy and name a person responsible.",
+"C4"
+],
+[
+"15.3",
+"Transfer documentation",
+"For each transfer, put the required mechanism in place (adequacy, standard contractual clauses, binding rules or certification) and document a transfer risk assessment where required.",
+"C4"
+]
+],
+"cite": {
+"EU": "GDPR Art. 44-49",
+"UK": "UK GDPR Art. 44-49",
+"IN": "DPDPA 2023 s.16",
+"SA": "PDPL Art. 29; Transfer Regulation (incl. Art. 7)",
+"AE": "UAE PDPL Art. 22, 23",
+"DIFC": "DIFC DPL Art. 26, 27",
+"QA": "PDPPL Art. 15",
+"BH": "Bahrain PDPL Art. 12, 13; Resolution 42 of 2022",
+"OM": "Oman PDPL Art. 23; ER Art. 37-40",
+"KW": "CITRA DPPR Art. 4(7), 4(9), 5(4.4)"
+},
+"jf": "xfer",
+"cond": "transfers"
+},
+{
+"n": 16,
+"area": "Data Protection Officer and accountability",
+"checks": [
+"A DPO or privacy lead is formally appointed with scope, authority, reporting line and independence",
+"The DPO has the resources and job description to perform all required duties"
+],
+"obs": "There is no evidence that a Data Protection Officer has been appointed where required.",
+"recs": [
+[
+"16.1",
+"DPO appointment",
+"Appoint the DPO with a formal document setting scope, effective date, authority, reporting line and independence; publish contact details and notify regulators where required.",
+"A1"
+],
+[
+"16.2",
+"DPO resources",
+"Give the DPO the authority, access, staff and budget to perform all required duties, with a job description covering them.",
+"A1"
+]
+],
+"cite": {
+"EU": "GDPR Art. 37-39",
+"UK": "UK GDPR Art. 37-39",
+"IN": "DPDPA 2023 s.10(2)(a)",
+"SA": "IR Art. 32",
+"AE": "UAE PDPL Art. 10-12",
+"DIFC": "DIFC DPL Art. 16-19",
+"QA": "PDPPL Art. 11(2) (persons responsible for data protection)",
+"BH": "Bahrain PDPL Art. 10 (Data Protection Guardian)",
+"OM": "Oman PDPL Art. 20; ER Art. 34-36",
+"KW": "CITRA DPPR Art. 5(4.1), 6(2.2)"
+},
+"jf": "dpo"
+},
+{
+"n": 17,
+"area": "Records of processing (RoPA)",
+"checks": [
+"A RoPA maintenance procedure requires completion by all departments, includes processors, and links sources, systems, purposes, legal bases, disclosures, transfers and retention"
+],
+"obs": "The RoPA maintenance procedure does not require all the information each law requires.",
+"recs": [
+[
+"17.1",
+"RoPA procedure",
+"Adopt a RoPA maintenance procedure requiring completion by all departments, inclusion of processors, and linkage of sources, systems, purposes, legal bases, disclosures, transfers and retention.",
+"B1"
+]
+],
+"cite": {
+"EU": "GDPR Art. 30",
+"UK": "UK GDPR Art. 30",
+"SA": "PDPL Art. 31; IR Art. 33",
+"AE": "UAE PDPL Art. 7(4), 8(7)",
+"DIFC": "DIFC DPL Art. 15",
+"ADGM": "ADGM DPR 2021 s. 28",
+"QA": "PDPPL Art. 11; NCSA RoPA guideline",
+"BH": "Bahrain PDPL Art. 10, 14",
+"OM": "Oman PDPL Art. 17; ER Art. 28-29",
+"KW": "CITRA DPPR Art. 5(4)-(5)"
+}
+},
+{
+"n": 18,
+"area": "Registration and regulator notifications",
+"checks": [
+"Registration, fee or notification duties are identified for each jurisdiction and filed"
+],
+"obs": "Registration and notification duties with data protection regulators are not met.",
+"recs": [
+[
+"18.1",
+"Regulator registrations",
+"Confirm and file registration, fee or notification duties in each jurisdiction and keep a renewal calendar.",
+"A4"
+]
+],
+"cite": {
+"UK": "Data Protection (Charges and Information) Regulations 2018",
+"SA": "IR (National Register of Controllers)",
+"DIFC": "DIFC DPL Art. 14(7) (notification to the Commissioner)",
+"QA": "PDPPL Art. 16 (permit for special-nature data)",
+"BH": "Bahrain PDPL Art. 14-16",
+"OM": "Oman PDPL Art. 5, 16 (sensitive-data permit; external auditor on request)"
+},
+"jf": "reg"
+},
+{
+"n": 19,
+"area": "Official identity documents",
+"checks": [
+"Copies of official documents with personal data are kept only where a law or competent authority requires",
+"An inventory of stored official documents exists and unnecessary copies are disposed of"
+],
+"obs": "There is no evidence that copies of official documents are limited to those the law requires.",
+"recs": [
+[
+"19.1",
+"Document storage limits",
+"Set out that official documents are stored only where required, and name a person responsible.",
+"B7"
+],
+[
+"19.2",
+"Document inventory",
+"Inventory the official documents held, dispose of those not required, and keep a single list of documents that may be stored.",
+"D3"
+]
+],
+"cite": {
+"SA": "PDPL Art. 28; IR Art. 31"
+},
+"cond": "SA"
+}
+],
+"obsNote": "Observations from a regulator inspection (for example SAMA, the ICO or a DPA), internal audit or an external review.",
+"ndmoLabel": "Data management standards"
+}

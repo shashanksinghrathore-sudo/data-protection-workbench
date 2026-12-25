@@ -1,0 +1,30 @@
+# Local development and demos only. For production, see docs/DEPLOYMENT.md.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: dpw
+      POSTGRES_USER: dpw
+      POSTGRES_PASSWORD: dpw-local-only
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dpw"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: postgres://dpw:dpw-local-only@db:5432/dpw
+      DATA_REGION: SA
+      COOKIE_SECURE: "false" # local http only; keep the default (true) behind HTTPS
+      AI_ENABLED: "false"
+
+volumes:
+  dbdata:

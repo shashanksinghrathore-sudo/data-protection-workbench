@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Data Protection Workbench</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="hosted.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="card narrow">
+    <p class="brand">intellect&amp;</p>
+    <h1>Data Protection Workbench</h1>
+
+    <form id="f-login">
+      <p class="sub">Sign in with the account your administrator created for you.</p>
+      <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+      <p><button class="btn primary" type="submit">Sign in</button></p>
+    </form>
+
+    <form id="f-change" hidden>
+      <p class="sub">Choose a new password to replace your temporary one. Use at least 12 characters, with letters and a number.</p>
+      <label for="cur">Current or temporary password</label><input id="cur" type="password" autocomplete="current-password" required>
+      <label for="new1">New password</label><input id="new1" type="password" autocomplete="new-password" minlength="12" required>
+      <label for="new2">Repeat new password</label><input id="new2" type="password" autocomplete="new-password" minlength="12" required>
+      <p><button class="btn primary" type="submit">Save password</button></p>
+    </form>
+
+    <div id="msg" class="msg" role="status" hidden></div>
+  </div>
+</main>
+<script src="login.js"></script>
+</body>
+</html>

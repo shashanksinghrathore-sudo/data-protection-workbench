@@ -1,0 +1,67 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import express from "express";
+import helmet from "helmet";
+import { adminRoutes } from "./routes/admin.js";
+import { aiRoutes } from "./routes/ai.js";
+import { assessmentRoutes } from "./routes/assessments.js";
+import { authRoutes } from "./routes/auth.js";
+import { csrfGuard, requireUser, sessionMiddleware } from "./security.js";
+
+const WEB = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "web");
+
+export function createApp({ pool, cfg, aiClient } = {}) {
+  const app = express();
+  app.disable("x-powered-by");
+  app.set("trust proxy", cfg.trustProxy);
+
+  app.use(helmet({
+    contentSecurityPolicy: {
+      useDefaults: false,
+      directives: {
+        "default-src": ["'self'"],
+        // Export and file-reading libraries load from these CDNs (see docs/SECURITY.md to self-host them).
+        "script-src": ["'self'", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net"],
+        "worker-src": ["'self'", "blob:"],
+        "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+        "font-src": ["'self'", "https://fonts.gstatic.com"],
+        "img-src": ["'self'", "data:", "blob:"],
+        "connect-src": ["'self'"],
+        "frame-ancestors": ["'none'"],
+        "form-action": ["'self'"],
+        "base-uri": ["'self'"],
+        "object-src": ["'none'"],
+      },
+    },
+    crossOriginEmbedderPolicy: false,
+  }));
+
+  app.get("/healthz", async (_req, res) => {
+    try { await pool.query("SELECT 1"); res.json({ ok: true, region: cfg.dataRegion }); }
+    catch { res.status(503).json({ ok: false }); }
+  });
+
+  const api = express.Router();
+  api.use(express.json({ limit: "12mb" }));
+  api.use(sessionMiddleware(pool, cfg));
+  api.use(csrfGuard);
+  api.use("/auth", authRoutes(pool, cfg));
+  api.use(requireUser);
+  api.use("/assessments", assessmentRoutes(pool));
+  api.use("/ai", aiRoutes(pool, cfg, { client: aiClient }));
+  api.use("/", adminRoutes(pool, cfg));
+  api.use((_req, res) => res.status(404).json({ error: "not_found", message: "Unknown API route." }));
+  // eslint-disable-next-line no-unused-vars
+  api.use((err, _req, res, _next) => {
+    if (err.type === "entity.too.large") return res.status(413).json({ error: "too_large", message: "The request is too large." });
+    if (err.type === "entity.parse.failed") return res.status(400).json({ error: "invalid", message: "The request is not valid JSON." });
+    console.error(err);
+    res.status(500).json({ error: "server_error", message: "Something went wrong on the server." });
+  });
+  app.use("/api", api);
+
+  app.use(express.static(WEB, { index: "index.html", extensions: ["html"], setHeaders: (res, p) => {
+    if (p.endsWith(".html")) res.set("Cache-Control", "no-store");
+  } }));
+  return app;
+}
