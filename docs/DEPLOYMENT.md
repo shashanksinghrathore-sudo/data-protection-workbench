@@ -19,6 +19,10 @@ A deployment consists of:
 | TLS termination / load balancer | Yes | Forward to port 8080; set `TRUST_PROXY` accordingly |
 | AI inference | Depends | See below |
 
+The browser needs nothing outside the deployment: libraries and fonts are served by the app itself
+(`web/vendor/`). Outbound traffic from the app is only needed for the Claude API, and only when AI
+reading is switched on.
+
 ## Choosing hosting (to confirm with legal)
 
 Before choosing a provider for a country, confirm with intellect&'s legal team, against the current

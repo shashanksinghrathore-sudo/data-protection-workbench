@@ -443,8 +443,10 @@ function d3(){const on=X.recs.filter(r=>r.on);return{file:"D3_Recommendations_an
 const FWL={LAW:"Data protection law",INST:"Sector rule or standard",OBS:"Observation",DM:"Data management"};
 
 /* ---------- Export engine ---------- */
-const libs={};function loadScript(u){return libs[u]||(libs[u]=new Promise((res,rej)=>{const s=document.createElement("script");s.src=u;s.onload=res;s.onerror=()=>{delete libs[u];rej(new Error("load"))};document.head.appendChild(s)}))}
-const LIB={docx:"https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js",xlsx:"https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",jspdf:"https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",at:"https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js",zip:"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"};
+const libs={};function loadScript(u){return libs[u]||(libs[u]=new Promise((res,rej)=>{const s=document.createElement("script");if(SRI[u])s.integrity=SRI[u];s.src=u;s.onload=res;s.onerror=()=>{delete libs[u];rej(new Error("load"))};document.head.appendChild(s)}))}
+const LIB={docx:"/vendor/docx-8.5.0.umd.js",xlsx:"/vendor/xlsx-0.18.5.full.min.js",jspdf:"/vendor/jspdf-2.5.1.umd.min.js",at:"/vendor/jspdf-autotable-3.8.2.min.js",zip:"/vendor/jszip-3.10.1.min.js"};
+// Subresource integrity for the bundled libraries (web/vendor/manifest.json); a changed file is refused.
+const SRI={"/vendor/docx-8.5.0.umd.js":"sha384-4xaIisuLEy2lo2HkB2C4rEf7v8jbTb2kuogX6TkuEt9feTWKBSFSOzsqNNbV+sKh","/vendor/xlsx-0.18.5.full.min.js":"sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw","/vendor/jspdf-2.5.1.umd.min.js":"sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk","/vendor/jspdf-autotable-3.8.2.min.js":"sha384-fCAW/rDWORTbQXSiB7mOg0QtQ5c+r0f544y6XoKjuVva0nMBlCpNUjiFeG5iMdS3","/vendor/jszip-3.10.1.min.js":"sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG","/vendor/pdfjs-3.11.174.min.js":"sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e","/vendor/pdfjs-3.11.174.worker.min.js":"sha384-SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2"};
 let DL=null,SAMPLE=null;
 async function save(filename,data){if(DL){try{await DL.save({filename,data});toast("Saved "+filename)}catch(e){toast(e&&e.code==="declined"?"Download cancelled":"This view cannot save files. Open the artifact in a browser.")}return}
   try{const url=URL.createObjectURL(data);const a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast("Saved "+filename)}catch(e){toast("Saving files is not available here.")}}
@@ -498,7 +500,7 @@ async function importSurvey(f){const wb=await readWb(f);let n=0;const XL=window.
     XL.utils.sheet_to_json(wb.Sheets[ss],{header:1,defval:""}).slice(1).forEach(r=>{const dn=norm(r[1]);const d=doms.find(([c,nm])=>norm(nm)===dn||dn.startsWith(norm(nm).slice(0,10)));if(!d||!String(r[3]).trim())return;cnt[d[0]]=(cnt[d[0]]||0);const k=d[0]+"."+cnt[d[0]]++;S.survey[k]={r:String(r[3]).trim(),e:String(r[4]||"").trim()};n++})}
   toast(n?`Imported ${n} answers`:"No 'Request for Information' or 'Assessment Survey' sheet found");if(n)changed()}
 async function fileText(f){const nm=f.name.toLowerCase();if(nm.endsWith(".docx")){await loadScript(LIB.zip);const z=await window.JSZip.loadAsync(await f.arrayBuffer());return(await z.file("word/document.xml").async("string")).replace(/<\/w:p>/g,"\n").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">")}if(/\.xlsx?$/.test(nm)){const wb=await readWb(f);return wb.SheetNames.map(s=>"## "+s+"\n"+window.XLSX.utils.sheet_to_csv(wb.Sheets[s])).join("\n\n")}return await f.text()}
-async function aiExtract(name,text){const box=$("#ai-box");box.hidden=false;if(!SAMPLE){box.innerHTML='<div class="empty">AI extraction works on the published page in claude.ai. Here, import the RoPA spreadsheet instead.</div>';return}
+async function aiExtract(name,text){const box=$("#ai-box");box.hidden=false;if(!SAMPLE){box.innerHTML='<div class="empty">'+esc((window.DPW&&DPW.region?"AI reading is off for this deployment or organisation; an administrator can allow it.":"AI reading works only on the published page in claude.ai."))+' Import the RoPA spreadsheet instead.</div>';return}
   box.innerHTML=`<div class="empty">Reading ${esc(name)}… This can take a minute.</div>`;
   const keys=ropaExportCols().map(c=>c[0]);
   const prompt=`Extract processing activities from this client document for a record of processing activities.
@@ -513,8 +515,8 @@ ${text.slice(0,150000)}
 
 /* ---------- Upload and analyse ---------- */
 const UP={files:[],props:[],done:null,optDm:true};function upReset(){UP.files=[];UP.props=[];UP.done=null}
-const LIBPDF="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",LIBPDFW="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-async function pdfText(f){await loadScript(LIBPDFW);await loadScript(LIBPDF);const lib=window.pdfjsLib;lib.GlobalWorkerOptions.workerSrc=LIBPDFW;const doc=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;let out="";for(let p=1;p<=Math.min(doc.numPages,300);p++){const tc=await(await doc.getPage(p)).getTextContent();out+=tc.items.map(i=>i.str+(i.hasEOL?"\n":" ")).join("")+"\n\n"}return out}
+const LIBPDF="/vendor/pdfjs-3.11.174.min.js",LIBPDFW="/vendor/pdfjs-3.11.174.worker.min.js";
+async function pdfText(f){await loadScript(LIBPDFW);await loadScript(LIBPDF);const lib=window.pdfjsLib;lib.GlobalWorkerOptions.workerSrc=LIBPDFW;const doc=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false}).promise;let out="";for(let p=1;p<=Math.min(doc.numPages,300);p++){const tc=await(await doc.getPage(p)).getTextContent();out+=tc.items.map(i=>i.str+(i.hasEOL?"\n":" ")).join("")+"\n\n"}return out}
 function lawItems(){return X.pdpl.flatMap(x=>x.a.checks.map((t,i)=>({k:x.a.n+"."+i,ref:x.a.n+"."+(i+1),n:x.a.n,area:x.a.area,t})))}
 function survItems(){return[...M.ndmo.map(d=>[d.code,d.name,d.q]),["PDP","Personal Data Protection",PDP_Q]].flatMap(([code,name,qs])=>qs.map((q,i)=>({k:code+"."+i,ref:code+"."+(i+1),dom:name,q})))}
 function normSt(v){const t=String(v||"").trim().toLowerCase();if(!t)return"";if(/^(n\/?a\b|not applicable)/.test(t))return"NA";if(/^(non|not (yet )?compliant|no\b|n$)/.test(t))return"N";if(/^(partial|p$|partly|in progress)/.test(t))return"P";if(/^(compliant|c$|yes\b|fully|in place)/.test(t))return"C";return""}
@@ -552,7 +554,7 @@ async function ingest(list){const files=[...list];if(!files.length)return;UP.don
         text=wb.SheetNames.map(s=>"## "+s+"\n"+window.XLSX.utils.sheet_to_csv(wb.Sheets[s])).join("\n\n")}
       else if(nm.endsWith(".pdf"))text=await pdfText(f);else text=await fileText(f);
       if(!String(text||"").trim()){upFileStatus(rec,"err","No readable text. Scanned PDFs need OCR before upload.");continue}
-      if(!SAMPLE){upFileStatus(rec,"err","Not a workbench template, so it needs AI reading, which works only on the published page in claude.ai.");continue}
+      if(!SAMPLE){upFileStatus(rec,"err","Not a workbench template, so it needs AI reading. "+(window.DPW&&DPW.region?"AI reading is off for this deployment or organisation; an administrator can allow it.":"AI reading works only on the published page in claude.ai."));continue}
       upFileStatus(rec,"run","Analysing with AI… this can take a minute or two");const n=await aiAnalyse(f.name,text);upFileStatus(rec,"ok",n.summary+` (${n.count} findings, AI)`)}
     catch(e){upFileStatus(rec,"err",e&&e.code==="not_granted"?"Claude access was declined.":e&&e.code?"AI reading did not finish ("+e.code+").":"Could not read this file.")}}
   derive();render()}

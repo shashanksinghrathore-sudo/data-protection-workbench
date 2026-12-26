@@ -11,7 +11,8 @@
     "start": "node src/index.js",
     "migrate": "node src/migrate.js",
     "create-admin": "node scripts/create-admin.js",
-    "test": "node --test --test-concurrency=1 test/*.test.js"
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "verify-vendor": "node scripts/verify-vendor.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.20.0",

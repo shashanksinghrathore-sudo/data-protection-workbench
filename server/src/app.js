@@ -23,11 +23,11 @@ export function createApp({ pool, cfg, aiClient, storage } = {}) {
       useDefaults: false,
       directives: {
         "default-src": ["'self'"],
-        // Export and file-reading libraries load from these CDNs (see docs/SECURITY.md to self-host them).
-        "script-src": ["'self'", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net"],
-        "worker-src": ["'self'", "blob:"],
-        "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
-        "font-src": ["'self'", "https://fonts.gstatic.com"],
+        // Everything, libraries and fonts included, is served from this app (web/vendor): no third-party origins.
+        "script-src": ["'self'"],
+        "worker-src": ["'self'"],
+        "style-src": ["'self'", "'unsafe-inline'"],
+        "font-src": ["'self'"],
         "img-src": ["'self'", "data:", "blob:"],
         "connect-src": ["'self'"],
         "frame-ancestors": ["'none'"],
@@ -67,6 +67,8 @@ export function createApp({ pool, cfg, aiClient, storage } = {}) {
 
   app.use(express.static(WEB, { index: "index.html", extensions: ["html"], setHeaders: (res, p) => {
     if (p.endsWith(".html")) res.set("Cache-Control", "no-store");
+    // Bundled libraries and fonts carry their version in the file name, so they never change in place.
+    else if (/[\\/]vendor[\\/].+\.(js|woff2)$/.test(p)) res.set("Cache-Control", "public, max-age=31536000, immutable");
   } }));
   return app;
 }

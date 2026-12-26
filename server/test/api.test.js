@@ -209,9 +209,19 @@ describe("web pages", () => {
     assert.equal(r.status, 200);
     assert.match(r.text, /<script src="hosted.js"><\/script>/);
     const csp = r.headers.get("content-security-policy");
-    assert.match(csp, /script-src 'self' https:\/\/cdnjs.cloudflare.com/);
+    assert.match(csp, /script-src 'self';/);
+    assert.doesNotMatch(csp, /https?:/, "no third-party origins in the policy");
     assert.doesNotMatch(csp, /script-src[^;]*unsafe-inline/);
     assert.match(csp, /frame-ancestors 'none'/);
+  });
+
+  test("serve bundled libraries from the app, versioned files cached long-term", async () => {
+    const r = await client().get("/vendor/jszip-3.10.1.min.js");
+    assert.equal(r.status, 200);
+    assert.match(r.headers.get("cache-control"), /immutable/);
+    const css = await client().get("/vendor/fonts.css");
+    assert.equal(css.status, 200);
+    assert.doesNotMatch(css.headers.get("cache-control") || "", /immutable/);
   });
 
   test("health check reports the data region", async () => {

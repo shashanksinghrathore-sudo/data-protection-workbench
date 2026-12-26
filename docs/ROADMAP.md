@@ -13,8 +13,12 @@
   progress log, evidence, verification by a client admin or intellect&, CSV export
 - Reassessment: copy an assessment, re-send initiatives; progress is kept, gaps that remain reopen actions
 
+## 0.2.1: bundled libraries
+- Export and file-reading libraries and the font served from the app (`web/vendor/`), with
+  subresource integrity, a manifest, licences and a verification check; CSP limited to the app's own origin
+
 ## 0.3: ready for a pilot client
-- Vendor the browser libraries with subresource integrity (SECURITY.md, gap 1)
+- Upgrade SheetJS and pdf.js past their published advisories (SECURITY.md, gap 1)
 - Invitation emails with one-time links; password reset by email; due-date reminders by email
 - Single sign-on (Microsoft Entra ID) and MFA
 - Malware scanning of uploads; evidence key rotation; object-storage driver for evidence

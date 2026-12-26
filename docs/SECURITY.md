@@ -13,7 +13,9 @@
 **Requests**
 - State-changing API calls need an `X-DPW: 1` header (blocks cross-site request forgery along with SameSite cookies; no CORS is enabled).
 - Input validated with zod on every route; JSON bodies limited to 12 MB, assessment state to 8 MB.
-- Content Security Policy: scripts only from the app and two CDNs, no inline scripts, no framing (`frame-ancestors 'none'`), plus Helmet's other headers.
+- Content Security Policy: scripts, workers, styles and fonts only from the app itself (no third-party origins), no inline scripts, no framing (`frame-ancestors 'none'`), plus Helmet's other headers.
+- Third-party libraries and fonts are bundled in `web/vendor/`, each script loaded with a subresource integrity hash. `npm run verify-vendor` (also part of the tests) checks every file against `web/vendor/manifest.json` and fails if any page loads from another origin.
+- PDFs are read with pdf.js's font evaluation turned off (`isEvalSupported: false`), and the CSP blocks `eval` in any case.
 - HTML pages are served `no-store`.
 
 **Tenancy**
@@ -38,10 +40,12 @@
 
 ## Known gaps, in priority order
 
-1. **Third-party scripts.** The export and file-reading libraries (docx, SheetJS, jsPDF, JSZip,
-   pdf.js) load from cdnjs and jsDelivr at exact versions. Vendor them into `web/vendor/` with
-   subresource integrity before production. That also removes an external dependency for
-   in-country deployments.
+1. **Outdated file-reading libraries.** The bundled versions match the prototype. Two have
+   published advisories that matter because they read client files in the browser:
+   SheetJS 0.18.5 (prototype pollution, CVE-2023-30533; regular-expression denial of service,
+   CVE-2024-22363; fixed in 0.20.2, distributed from SheetJS's own site, not npm) and pdf.js
+   3.11.174 (code execution through crafted fonts, CVE-2024-4367; fixed in 4.2.67, and mitigated
+   here by `isEvalSupported: false` and the CSP). Upgrade both and re-test imports and exports.
 2. **Single sign-on and MFA.** Add OIDC/SAML (Microsoft Entra ID first) and TOTP for password accounts.
 3. **Rate limiting is per process.** Use a shared store (or the load balancer's limits) when running several instances.
 4. **No email.** Temporary passwords are shown to the admin. Add invitation emails with one-time links.

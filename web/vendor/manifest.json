@@ -1,0 +1,139 @@
+{
+  "note": "Third-party files served by the app instead of a CDN. Run `npm run verify-vendor` in server/ to check them; see README.md in this folder to update.",
+  "packages": {
+    "docx": {
+      "version": "8.5.0",
+      "npmIntegrity": "sha512-4SbcbedPXTciySXiSnNNLuJXpvxFe5nqivbiEHXyL8P/w0wx2uW7YXNjnYgjW0e2e6vy+L/tMISU/oAiXCl57Q==",
+      "license": "MIT",
+      "licenseFile": "licenses/docx-8.5.0.txt"
+    },
+    "xlsx": {
+      "version": "0.18.5",
+      "npmIntegrity": "sha512-dmg3LCjBPHZnQp5/F/+nnTa+miPJxUXB6vtk42YjBBKayDNagxGEeIdWApkYPOf3Z3pm3k62Knjzp7lMeTEtFQ==",
+      "license": "Apache-2.0",
+      "licenseFile": "licenses/xlsx-0.18.5.txt"
+    },
+    "jspdf": {
+      "version": "2.5.1",
+      "npmIntegrity": "sha512-hXObxz7ZqoyhxET78+XR34Xu2qFGrJJ2I2bE5w4SM8eFaFEkW2xcGRVUss360fYelwRSid/jT078kbNvmoW0QA==",
+      "license": "MIT",
+      "licenseFile": "licenses/jspdf-2.5.1.txt"
+    },
+    "jspdf-autotable": {
+      "version": "3.8.2",
+      "npmIntegrity": "sha512-zW1ix99/mtR4MbIni7IqvrpfHmuTaICl6iv6wqjRN86Nxtwaw/QtOeDbpXqYSzHIJK9JvgtLM283sc5x+ipkJg==",
+      "license": "MIT",
+      "licenseFile": "licenses/jspdf-autotable-3.8.2.txt"
+    },
+    "jszip": {
+      "version": "3.10.1",
+      "npmIntegrity": "sha512-xXDvecyTpGLrqFrvkrUSoxxfJI5AH7U8zxxtVclpsUtMCq4JQ290LY8AW5c7Ggnr/Y/oK+bQMbqK2qmtk3pN4g==",
+      "license": "MIT or GPL-3.0 (used under MIT)",
+      "licenseFile": "licenses/jszip-3.10.1.txt"
+    },
+    "pdfjs-dist": {
+      "version": "3.11.174",
+      "npmIntegrity": "sha512-TdTZPf1trZ8/UFu5Cx/GXB7GZM30LT+wWUNfsi6Bq8ePLnb+woNKtDymI2mxZYBpMbonNFqKmiz684DIfnd8dA==",
+      "license": "Apache-2.0",
+      "licenseFile": "licenses/pdfjs-dist-3.11.174.txt"
+    },
+    "@fontsource/plus-jakarta-sans": {
+      "version": "5.2.8",
+      "npmIntegrity": "sha512-P5qE49fqdeD+7DXH1KBxmMPlB17LTz1zvBhFH0tFzfnYTKVJVyb0pR6plh0ZGXxcB+Oayb54FZZw3V42/DawTw==",
+      "license": "OFL-1.1",
+      "licenseFile": "licenses/fontsource-plus-jakarta-sans-5.2.8.txt"
+    }
+  },
+  "files": {
+    "docx-8.5.0.umd.js": {
+      "package": "docx",
+      "from": "build/index.umd.js",
+      "sha384": "sha384-4xaIisuLEy2lo2HkB2C4rEf7v8jbTb2kuogX6TkuEt9feTWKBSFSOzsqNNbV+sKh"
+    },
+    "xlsx-0.18.5.full.min.js": {
+      "package": "xlsx",
+      "from": "dist/xlsx.full.min.js",
+      "sha384": "sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw"
+    },
+    "jspdf-2.5.1.umd.min.js": {
+      "package": "jspdf",
+      "from": "dist/jspdf.umd.min.js",
+      "sha384": "sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk"
+    },
+    "jspdf-autotable-3.8.2.min.js": {
+      "package": "jspdf-autotable",
+      "from": "dist/jspdf.plugin.autotable.min.js",
+      "sha384": "sha384-fCAW/rDWORTbQXSiB7mOg0QtQ5c+r0f544y6XoKjuVva0nMBlCpNUjiFeG5iMdS3"
+    },
+    "jszip-3.10.1.min.js": {
+      "package": "jszip",
+      "from": "dist/jszip.min.js",
+      "sha384": "sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG"
+    },
+    "pdfjs-3.11.174.min.js": {
+      "package": "pdfjs-dist",
+      "from": "build/pdf.min.js",
+      "sha384": "sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e"
+    },
+    "pdfjs-3.11.174.worker.min.js": {
+      "package": "pdfjs-dist",
+      "from": "build/pdf.worker.min.js",
+      "sha384": "sha384-SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2"
+    },
+    "fonts/plus-jakarta-sans-latin-400-normal.woff2": {
+      "package": "@fontsource/plus-jakarta-sans",
+      "from": "files/plus-jakarta-sans-latin-400-normal.woff2",
+      "sha384": "sha384-MarQsr7boDyR7aachvTIPqzUwHWZqgXeqhqlWSVyKlyCTvwqhv/Omz61j4dgWeOa"
+    },
+    "fonts/plus-jakarta-sans-latin-500-normal.woff2": {
+      "package": "@fontsource/plus-jakarta-sans",
+      "from": "files/plus-jakarta-sans-latin-500-normal.woff2",
+      "sha384": "sha384-jI8oSjh1JKQcC3A/gqXDQ7mCSyAxXUZRruqIii8ftqwXxjp8YmVx2UG5WxiwioG9"
+    },
+    "fonts/plus-jakarta-sans-latin-600-normal.woff2": {
+      "package": "@fontsource/plus-jakarta-sans",
+      "from": "files/plus-jakarta-sans-latin-600-normal.woff2",
+      "sha384": "sha384-T4QMa2pA/wruUoyf8kvNsBYxKECjcboLNeUaRiMSEzAuS0RSEQbWoGkvP2+/V4j0"
+    },
+    "fonts/plus-jakarta-sans-latin-700-normal.woff2": {
+      "package": "@fontsource/plus-jakarta-sans",
+      "from": "files/plus-jakarta-sans-latin-700-normal.woff2",
+      "sha384": "sha384-nVfx9z3F9zsw+yd+iN3irBW9F1zBZRst99sFQfjFU8AB71NjsQH5FsCmT+qGcvPJ"
+    },
+    "fonts/plus-jakarta-sans-latin-800-normal.woff2": {
+      "package": "@fontsource/plus-jakarta-sans",
+      "from": "files/plus-jakarta-sans-latin-800-normal.woff2",
+      "sha384": "sha384-6e2KzutM6xhk0Ej6CO3ZeMxK11xczlxEADI5xal669XdycHQhqgE6PIRNF1jqFi9"
+    },
+    "fonts/plus-jakarta-sans-latin-ext-400-normal.woff2": {
+      "package": "@fontsource/plus-jakarta-sans",
+      "from": "files/plus-jakarta-sans-latin-ext-400-normal.woff2",
+      "sha384": "sha384-UAF9bAsWjtIPFGW3vHnWX/qOfwRZFD/ypNyDq8pAgb1hNqI+Dr2pKcsxrrcW1920"
+    },
+    "fonts/plus-jakarta-sans-latin-ext-500-normal.woff2": {
+      "package": "@fontsource/plus-jakarta-sans",
+      "from": "files/plus-jakarta-sans-latin-ext-500-normal.woff2",
+      "sha384": "sha384-00JmAMMoASNZnFhLRxRdUeeTmfMrDOGhJly0E4WVhc1o+FI55qpmzZCiRJQGJxyL"
+    },
+    "fonts/plus-jakarta-sans-latin-ext-600-normal.woff2": {
+      "package": "@fontsource/plus-jakarta-sans",
+      "from": "files/plus-jakarta-sans-latin-ext-600-normal.woff2",
+      "sha384": "sha384-pN7X0TnEsFmDoKF1pWzRZduR4jjSTCMo0rIT2t/DkAmZ8d13Ntu0kLUuzHB3Y4dO"
+    },
+    "fonts/plus-jakarta-sans-latin-ext-700-normal.woff2": {
+      "package": "@fontsource/plus-jakarta-sans",
+      "from": "files/plus-jakarta-sans-latin-ext-700-normal.woff2",
+      "sha384": "sha384-3IBVqPJL2XSV1FxwmOfIpUIJSQO/GhV5oAmZH47pDZKWCQoSOar7U2/9Dw9X8quj"
+    },
+    "fonts/plus-jakarta-sans-latin-ext-800-normal.woff2": {
+      "package": "@fontsource/plus-jakarta-sans",
+      "from": "files/plus-jakarta-sans-latin-ext-800-normal.woff2",
+      "sha384": "sha384-Xro1o2KRam+ZmyVtygVpH3MtC0b+c3foV5rIKNqofPAomihabQGdRMaBTspHDnSu"
+    },
+    "fonts.css": {
+      "package": "@fontsource/plus-jakarta-sans",
+      "from": "generated from 400.css to 800.css (latin and latin-ext, woff2)",
+      "sha384": "sha384-+9Agr6mEVxAzlXJxdfjxGpBLsQhYPSmHqdhbtdcwXHoQth985AkCjrpSKOH1Y/Qk"
+    }
+  }
+}
