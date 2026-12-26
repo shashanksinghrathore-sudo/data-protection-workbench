@@ -25,7 +25,7 @@
 
   window.DPW_READY = (async function () {
     const me = await api("GET", "/api/auth/me");
-    H.me = me.user; H.region = me.region; H.aiConfigured = me.ai;
+    H.me = me.user; H.region = me.region; H.aiConfigured = me.ai; H.evidenceOn = !!me.evidence;
     H.orgs = (await api("GET", "/api/orgs")).orgs;
     H.orgId = (H.me.org && H.me.org.id) || (sessionStorage.getItem("dpw.org") || "") || (H.orgs[0] && H.orgs[0].id) || null;
     if (!H.orgs.some((o) => o.id === H.orgId)) H.orgId = H.orgs[0] ? H.orgs[0].id : null;
@@ -107,6 +107,19 @@
       } };
     }
 
+
+    // After every render, add the hosted-only panels (evidence, remediation tracker).
+    const r0 = window.render;
+    window.render = function () { r0(); try { afterRender(); } catch (e) { console.error(e); } };
+    // Bulk upload in step 1.2: optionally keep the files as evidence as well.
+    const i0 = window.ingest;
+    if (i0) window.ingest = function (list) {
+      const files = [...list];
+      const keep = document.getElementById("dpw-keep");
+      if (keep && keep.checked && H.evidenceOn) uploadFiles(files, []);
+      return i0(files);
+    };
+
     // Assessments list replaces the browser "Saved" panel.
     window.renderSaved = renderSavedHosted;
     const w0 = window.wire;
@@ -138,13 +151,25 @@
     try {
       const list = (await api("GET", "/api/assessments" + (H.orgId ? "?org=" + H.orgId : ""))).assessments;
       const canDelete = ["platform_admin", "consultant", "client_admin"].includes(H.me.role);
-      el.innerHTML = list.length ? list.map((x) => `<div class="srow"><div><b>${esc(x.name)}</b>${x.id === H.id ? " (open)" : ""}<br><span>${x.gaps} gaps · ${esc(x.orgName || "")} · updated ${new Date(x.updatedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}${x.updatedBy ? " by " + esc(x.updatedBy) : ""}</span></div><div class="acts"><button class="btn sm" data-act="open" data-id="${x.id}" type="button">Open</button>${canDelete ? `<button class="btn sm" data-act="del" data-id="${x.id}" type="button">Archive</button>` : ""}</div></div>`).join("") : '<p class="sub">No assessments for this organisation yet. Start one with New assessment.</p>';
+      el.innerHTML = list.length ? list.map((x) => `<div class="srow"><div><b>${esc(x.name)}</b>${x.id === H.id ? " (open)" : ""}<br><span>${x.gaps} gaps · ${esc(x.orgName || "")} · updated ${new Date(x.updatedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}${x.updatedBy ? " by " + esc(x.updatedBy) : ""}</span></div><div class="acts"><button class="btn sm" data-act="open" data-id="${x.id}" type="button">Open</button><button class="btn sm" data-act="copy" data-id="${x.id}" type="button" title="Start a new assessment from a copy of this one, for a reassessment">Copy for reassessment</button>${canDelete ? `<button class="btn sm" data-act="del" data-id="${x.id}" type="button">Archive</button>` : ""}</div></div>`).join("") : '<p class="sub">No assessments for this organisation yet. Start one with New assessment.</p>';
     } catch (e) { el.innerHTML = `<p class="sub">${esc(e.message)}</p>`; }
   }
 
   async function onSavedClick(e) {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.act === "open") { await flush(); await openAssessment(b.dataset.id, true); document.querySelector("#saved-panel").hidden = true; return; }
+    if (b.dataset.act === "copy") {
+      try {
+        await flush();
+        const src = (await api("GET", "/api/assessments/" + b.dataset.id)).assessment;
+        const name = (src.name + " (reassessment " + new Date().toLocaleDateString("en-GB", { month: "short", year: "numeric" }) + ")").slice(0, 200);
+        const st = src.state;
+        const a = (await api("POST", "/api/assessments", { orgId: src.orgId, name, state: st, gaps: src.gaps })).assessment;
+        await openAssessment(a.id, true); document.querySelector("#saved-panel").hidden = true;
+        toast("Reassessment started from a copy. Update the ratings, then send the initiatives to the tracker again.", 7000);
+      } catch (err) { toast(err.message); }
+      return;
+    }
     if (b.dataset.act === "del") {
       if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = "Confirm archive"; return; }
       try { await api("DELETE", "/api/assessments/" + b.dataset.id); if (b.dataset.id === H.id) { H.id = null; H.version = 0; } renderSavedHosted(); toast("Archived"); }
@@ -167,7 +192,7 @@
     const admin = ["platform_admin", "consultant", "client_admin"].includes(H.me.role);
     bar.innerHTML = `${staff && H.orgs.length ? `<label>Client <select id="dpw-org">${H.orgs.map((o) => `<option value="${o.id}" ${o.id === H.orgId ? "selected" : ""}>${esc(o.name)}</option>`).join("")}</select></label>` : `<span>${esc((H.me.org && H.me.org.name) || "")}</span>`}
       <span>Data region: ${esc(H.region)}</span><span id="dpw-status">${H.conflict ? "Not saved: changed elsewhere" : H.id ? "Saved" : ""}</span>
-      <span>${esc(H.me.name || H.me.email)}</span>${admin ? '<a href="/admin.html">Admin</a>' : ""}<button type="button" id="dpw-logout">Sign out</button>`;
+      <span>${esc(H.me.name || H.me.email)}</span><a href="/tracker.html${H.orgId ? "?org=" + H.orgId : ""}">Remediation tracker</a>${admin ? '<a href="/admin.html">Admin</a>' : ""}<button type="button" id="dpw-logout">Sign out</button>`;
     const sel = document.getElementById("dpw-org");
     if (sel) sel.onchange = async () => {
       await flush(); sessionStorage.setItem("dpw.org", sel.value);
@@ -175,6 +200,112 @@
     };
     document.getElementById("dpw-logout").onclick = async () => { await flush(); await api("POST", "/api/auth/logout", {}); location.href = "/login.html"; };
   }
+
+
+  /* ---------- Evidence files inside the workbench ---------- */
+  H.ev = null; // cached evidence list for the organisation
+  async function loadEvidence(force) {
+    if (!H.evidenceOn || !H.orgId) return [];
+    if (!H.ev || force) { try { H.ev = await DPWEvidence.list(H.orgId); } catch (_) { H.ev = []; } }
+    return H.ev;
+  }
+  async function uploadFiles(files, links) {
+    if (!H.id) await flush();
+    if (!H.id) { toast("Make a change first so the assessment is saved, then upload evidence."); return; }
+    let n = 0;
+    for (const f of files) {
+      try { await DPWEvidence.upload(f, { org: H.orgId, assessment: H.id, links }); n++; }
+      catch (e) { toast(e.message, 6000); }
+    }
+    if (n) toast(`Kept ${n} file${n > 1 ? "s" : ""} as evidence`);
+    await loadEvidence(true);
+    injectEvidence();
+  }
+  function evWidget(kind, ref) {
+    const files = (H.ev || []).filter((f) => f.links.some((l) => l.kind === kind && l.ref === String(ref)));
+    const chips = files.map((f) => `<a class="dpw-chip" href="/api/evidence/${f.id}/download" title="${esc(f.filename)} · ${DPWEvidence.size(f.size)} · ${esc(f.uploadedBy || "")}">${esc(f.filename)}</a>`).join("");
+    return `<div class="dpw-ev">${chips}<label class="dpw-up"><input type="file" multiple hidden accept="${DPWEvidence.ACCEPT}" data-dpwev="${kind}:${esc(String(ref))}">${files.length ? "Add file" : "Attach evidence file"}</label></div>`;
+  }
+  function injectEvidence() {
+    if (!H.evidenceOn || (S && S.example)) return;
+    if (!H.ev) { loadEvidence().then(() => { if (H.ev) injectEvidence(); }); return; }
+    document.querySelectorAll(".dpw-ev").forEach((el) => el.remove());
+    // Step 2.1: one evidence slot per law area, under "Evidence reviewed".
+    document.querySelectorAll("input[data-pe]").forEach((inp) => inp.closest(".f").insertAdjacentHTML("beforeend", evWidget("area", inp.dataset.pe)));
+    // Step 1.2: one evidence slot per information request.
+    document.querySelectorAll('input[data-rfi][data-k="doc"]').forEach((inp) => inp.parentElement.insertAdjacentHTML("beforeend", evWidget("rfi", +inp.dataset.rfi + 1)));
+  }
+  document.addEventListener("change", (e) => {
+    const t = e.target;
+    if (!t.dataset || !t.dataset.dpwev || !t.files || !t.files.length) return;
+    const i = t.dataset.dpwev.indexOf(":");
+    uploadFiles([...t.files], [{ kind: t.dataset.dpwev.slice(0, i), ref: t.dataset.dpwev.slice(i + 1) }]);
+  });
+
+  /* ---------- Remediation tracker hand-off (steps 3.2 and 3.3) ---------- */
+  function trackerItems() {
+    return X.inits.map((x) => {
+      const gaps = [...new Set(x.recs.flatMap((r) => r.gaps || []))];
+      return {
+        ref: x.id, title: x.title, priority: x.pri, gapRefs: gaps.slice(0, 500), ownerName: (x.owner || "").slice(0, 200),
+        description: x.recs.map((r) => "• " + (r.code ? r.code + " " : "") + r.title).join("\n").slice(0, 5000),
+      };
+    });
+  }
+  async function sendToTracker(btn) {
+    if (S.example) { toast("Start a real assessment first: the example client is not tracked."); return; }
+    await flush();
+    if (!H.id) { toast("The assessment is not saved yet."); return; }
+    btn.disabled = true;
+    try {
+      const r = await api("POST", "/api/actions/sync", { assessmentId: H.id, items: trackerItems() });
+      const parts = [`${r.created} new`, `${r.updated} updated`];
+      if (r.reopened) parts.push(`${r.reopened} reopened because gaps remain`);
+      if (r.noLongerListed) parts.push(`${r.noLongerListed} no longer needed`);
+      toast("Remediation tracker: " + parts.join(", "), 7000);
+      injectTracker(true);
+    } catch (e) { toast(e.message, 6000); }
+    btn.disabled = false;
+  }
+  async function injectTracker(refresh) {
+    if (!["3.2", "3.3"].includes(ui.step)) return;
+    const main = document.getElementById("main");
+    let box = document.getElementById("dpw-track");
+    if (!box) {
+      box = document.createElement("div"); box.id = "dpw-track"; box.className = "panel";
+      const first = main.querySelector(".panel"); if (first) main.insertBefore(box, first); else main.appendChild(box);
+    }
+    const n = X.inits.length;
+    let stats = "";
+    if (H.orgId && !S.example) {
+      try {
+        const A = (await api("GET", "/api/actions?org=" + H.orgId)).actions.filter((a) => a.status !== "cancelled");
+        if (A.length) {
+          const closed = A.filter((a) => a.status === "done" || a.status === "verified").length;
+          stats = ` The tracker has ${A.length} action${A.length > 1 ? "s" : ""}: ${closed} done or verified, ${A.filter((a) => a.overdue).length} overdue.`;
+        }
+      } catch (_) { /* tracker unavailable */ }
+    }
+    if (!document.body.contains(box)) return;
+    box.innerHTML = `<div class="ph2"><div><h3>Remediation tracker</h3><p class="sub">Send the ${n} initiative${n === 1 ? "" : "s"} to the tracker, where owners, due dates, progress and evidence are recorded. Sending again after a reassessment updates the list without losing progress, reopens finished actions whose gaps remain, and flags actions whose gaps have closed.${esc(stats)}</p></div><div class="acts"><button class="btn sm primary" id="dpw-sync" type="button" ${n ? "" : "disabled"}>Send to the remediation tracker</button><a class="btn sm" href="/tracker.html?org=${H.orgId || ""}">Open the tracker</a></div></div>`;
+    document.getElementById("dpw-sync").onclick = (e) => sendToTracker(e.currentTarget);
+    if (refresh) { /* stats refreshed above */ }
+  }
+
+  function afterRender() {
+    injectEvidence();
+    injectTracker();
+    const drop = document.getElementById("up-drop");
+    if (drop && H.evidenceOn && !document.getElementById("dpw-keep") && !S.example)
+      drop.insertAdjacentHTML("afterend", '<label class="dpw-keep"><input type="checkbox" id="dpw-keep"> Also keep the uploaded files as evidence (encrypted on the server)</label>');
+  }
+
+  // Styles for the hosted-only elements.
+  domReady.then(() => {
+    const st = document.createElement("style");
+    st.textContent = ".dpw-ev{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}.dpw-chip{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--accent-soft,#ecfdf5);color:var(--accent-strong,#047857);text-decoration:none;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dpw-up{font-size:12px;color:var(--accent-strong,#047857);text-decoration:underline;cursor:pointer}.dpw-keep{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--ink-2);margin:8px 0}.dpw-keep input{width:auto}";
+    document.head.appendChild(st);
+  });
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 })();

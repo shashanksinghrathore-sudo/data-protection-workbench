@@ -9,6 +9,8 @@ RUN cd server && npm ci --omit=dev && npm cache clean --force
 
 COPY server/ ./server/
 COPY web/ ./web/
+# Evidence files are written here: mount a persistent in-country volume (see docs/DEPLOYMENT.md).
+RUN mkdir -p /data/evidence && chown node:node /data/evidence
 
 USER node
 EXPOSE 8080

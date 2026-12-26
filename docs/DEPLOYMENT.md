@@ -13,6 +13,7 @@ A deployment consists of:
 |---|---|---|
 | App containers (this image) | Yes | Stateless; run two or more behind a load balancer |
 | PostgreSQL 16 | Yes | Managed service preferred; encryption at rest; automated backups |
+| Evidence volume (`EVIDENCE_DIR`) | Yes | Persistent, shared by all instances, encrypted by the app and ideally also by the provider; include in backups |
 | Backups and snapshots | Yes | Check the provider keeps backup copies in the same country |
 | Logs | Yes | The app logs errors only, never assessment content |
 | TLS termination / load balancer | Yes | Forward to port 8080; set `TRUST_PROXY` accordingly |
@@ -52,12 +53,24 @@ templates, which are read without AI. `ANTHROPIC_BASE_URL` lets you point at a d
 The server never stores or logs document text or prompts. The audit trail records only who used
 AI reading, for which organisation, the document size and token counts.
 
+## Evidence storage
+
+Set `EVIDENCE_DIR` to a persistent volume in the same country (for example a managed network file
+system), mounted on every instance, and `EVIDENCE_KEY` to 32 random bytes from your secret
+manager (`openssl rand -base64 32`). The app encrypts each file before writing it.
+
+- **Back up the key separately from the files.** Without it, the files cannot be read; with only the
+  files, nobody can read them.
+- **Back up the volume and the database together**, so file rows and files match after a restore.
+- Leave both variables unset to run without evidence storage: the upload buttons are then hidden.
+
 ## Going live checklist
 
 - [ ] Hosting confirmed by legal for the country; data processing agreement with the provider
 - [ ] HTTPS only; `COOKIE_SECURE=true` (the default)
 - [ ] Database: private network, encryption at rest, backups tested by restoring
-- [ ] Secrets in a secret manager (database URL, API key), not in files or images
+- [ ] Secrets in a secret manager (database URL, evidence key, API key), not in files or images
+- [ ] Evidence volume in-country, persistent, backed up; evidence key backed up separately
 - [ ] First platform admin created with `create-admin`, temporary password changed
 - [ ] Monitoring on `/healthz`; alert on errors and on 5xx rate
 - [ ] Rate limits behind the load balancer checked (`TRUST_PROXY` set so client IPs are seen)

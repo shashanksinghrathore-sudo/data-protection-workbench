@@ -25,3 +25,25 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 .top a,.link{color:var(--accent-strong);background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;padding:0}
 .tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-strong)}
 [hidden]{display:none!important}
+/* Remediation tracker */
+.wrap.wide{max-width:1240px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile b{display:block;font-size:24px;line-height:1.2}.tile span{font-size:12px;color:var(--ink-3)}
+.tile.warn b{color:var(--crit)}
+.bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--accent)}
+.filters{margin:4px 0 10px}.filters>div{flex:1 1 160px}
+table.actions td{vertical-align:middle}table.actions select,table.actions input{padding:5px 7px;font-size:12.5px}
+table.actions tr.sel td{background:var(--accent-soft)}
+.at{cursor:pointer;color:var(--ink);background:none;border:0;padding:0;font:inherit;font-weight:600;text-align:left}
+.at:hover{text-decoration:underline}
+.flag{display:inline-block;font-size:11px;padding:0 7px;border-radius:999px;margin:2px 4px 0 0;background:var(--line);color:var(--ink-2)}
+.flag.crit{background:var(--crit-soft);color:var(--crit)}.flag.ok{background:var(--accent-soft);color:var(--accent-strong)}
+.pri-High{color:var(--crit);font-weight:700}.pri-Medium{color:#b45309;font-weight:700}.pri-Low{color:var(--ink-3);font-weight:700}
+.log{list-style:none;margin:0;padding:0;font-size:13px}.log li{padding:8px 0;border-bottom:1px solid var(--line)}.log small{color:var(--ink-3)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;z-index:50}
+.btn{display:inline-block;text-decoration:none}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}

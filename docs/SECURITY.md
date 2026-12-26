@@ -21,6 +21,17 @@
 - Missing and forbidden records both return 404.
 - Integration tests cover cross-organisation reads, writes and creation, consultant assignment, and role escalation attempts.
 
+**Evidence files**
+- Encrypted with AES-256-GCM before writing; a random key per file, wrapped with the deployment's master key.
+- Allowed types only (PDF, Office, CSV, text, PNG, JPEG), checked by extension and by content; 25 MB limit.
+- Downloads are attachments with `nosniff` and a sandboxing CSP, so a file cannot run in the app's origin.
+- Only the uploader, a client admin or intellect& can delete a file; deletion removes it from storage at once.
+- Uploads, downloads and deletions are audited without file names.
+
+**Remediation**
+- Only client admins and intellect& can mark an action verified, and only once it is done.
+- Owners must be people who can work on that organisation. Tracker CSV exports neutralise spreadsheet formulas.
+
 **Audit**
 - Sign-ins (including failures), account and organisation changes, consultant assignments, assessment creation, saved versions, archiving and AI use are logged with user, organisation, time and IP.
 - Assessment content and AI prompts are never logged.
@@ -36,10 +47,14 @@
 4. **No email.** Temporary passwords are shown to the admin. Add invitation emails with one-time links.
 5. **Field-level encryption.** The database should be encrypted at rest by the provider; consider
    encrypting `assessments.state` with a per-organisation key for defence in depth.
-6. **AI prompt built in the browser.** `/api/ai/json` forwards the prompt the workbench builds, so
+6. **No malware scanning of uploads.** Add a scanner (for example ClamAV, run in-country) before
+   files are stored, and quarantine anything flagged.
+7. **Evidence key rotation.** Files are wrapped with one master key. Add key versioning so the key
+   can be rotated by re-wrapping file keys without re-encrypting files.
+8. **AI prompt built in the browser.** `/api/ai/json` forwards the prompt the workbench builds, so
    any signed-in user of an AI-enabled organisation can send their own text (limited to 60 calls an
    hour). Move prompt building to the server, so the browser only sends the document text.
-7. **External review.** Commission a penetration test and threat model before the first client goes live.
+9. **External review.** Commission a penetration test and threat model before the first client goes live.
 
 ## Reporting a problem
 
