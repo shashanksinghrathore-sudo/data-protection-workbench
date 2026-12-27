@@ -1,0 +1,666 @@
+Data Protection Workbench|منصة حماية البيانات
+intellect& · Data compliance assessment|intellect& · تقييم الامتثال لحماية البيانات
+New assessment|تقييم جديد
+Saved|المحفوظات
+Save|حفظ
+Close|إغلاق
+Edit|تعديل
+Remove|إزالة
+Search|بحث
+Show|عرض
+Example client.|عميل تجريبي.
+Start a real assessment|بدء تقييم فعلي
+Saved assessments|التقييمات المحفوظة
+Stored in this browser only.|محفوظة في هذا المتصفح فقط.
+RoPA activities|أنشطة سجل المعالجة
+How it works|كيف تعمل المنصة
+How the assessment works|كيف يسير التقييم
+Start with step 1.1|ابدأ بالخطوة 1.1
+Phase 1|المرحلة 1
+Phase 2|المرحلة 2
+Phase 3|المرحلة 3
+Step 1.1|الخطوة 1.1
+Step 1.2|الخطوة 1.2
+Step 1.3|الخطوة 1.3
+Step 2.1|الخطوة 2.1
+Step 2.2|الخطوة 2.2
+Step 2.3|الخطوة 2.3
+Step 3.1|الخطوة 3.1
+Step 3.2|الخطوة 3.2
+Step 3.3|الخطوة 3.3
+Toolkit|الأدوات
+Transfer checklist|قائمة التحقق من نقل البيانات
+Cross-border transfer checklist|قائمة التحقق من نقل البيانات عبر الحدود
+Breach notification pack|حزمة الإشعار بتسرب البيانات
+Regulator self-assessments|التقييمات الذاتية للجهات التنظيمية
+AI assessment|تقييم الذكاء الاصطناعي
+Law changes|تغييرات الأنظمة
+Library and approvals|المكتبة والاعتمادات
+Obligations library and approvals|مكتبة الالتزامات والاعتمادات
+From laws to roadmap|من الأنظمة إلى خارطة الطريق
+Applicable laws|الأنظمة المنطبقة
+Applicable laws and instruments|الأنظمة والأدوات التنظيمية المنطبقة
+Current state and RoPA|الوضع الراهن وسجل المعالجة
+Observations and gaps|الملاحظات والفجوات
+Prioritisation|تحديد الأولويات
+What gets assessed|ما الذي يشمله التقييم
+Data protection laws|أنظمة حماية البيانات
+Sector rules and standards|القواعد القطاعية والمعايير
+Sector rules|القواعد القطاعية
+Regulator and audit observations|ملاحظات الجهات التنظيمية والمراجعة
+Four programmes|البرامج الأربعة
+Initiatives roll up into programmes for delivery.|تُجمَّع المبادرات في برامج للتنفيذ.
+Observations and recommendations are grouped by pillar.|تُصنَّف الملاحظات والتوصيات حسب الركائز.
+What you do|ما الذي تقوم به
+What you produce|ما الذي تُنتجه
+How to run this step|كيفية تنفيذ هذه الخطوة
+Data collection and analysis|جمع البيانات وتحليلها
+Compliance and gap analysis|تحليل الامتثال والفجوات
+Recommendations and roadmap|التوصيات وخارطة الطريق
+Compliance baseline report|تقرير خط الأساس للامتثال
+Compliance gap analysis report|تقرير تحليل فجوات الامتثال
+Recommendations, initiatives and roadmap report|تقرير التوصيات والمبادرات وخارطة الطريق
+Scope and applicable regulations|النطاق واللوائح المنطبقة
+Current-state collection|جمع معلومات الوضع الراهن
+Records of processing (RoPA)|سجل أنشطة المعالجة (RoPA)
+Law, sector rule and regulator compliance|الامتثال للأنظمة والقواعد القطاعية والجهات التنظيمية
+Data management standards|معايير إدارة البيانات
+Gap analysis report|تقرير تحليل الفجوات
+Recommendations|التوصيات
+Initiatives and prioritisation|المبادرات وتحديد الأولويات
+Implementation roadmap|خارطة طريق التنفيذ
+Scope|النطاق
+Current state|الوضع الراهن
+RoPA|سجل المعالجة
+Compliance|الامتثال
+Data management|إدارة البيانات
+Gap report|تقرير الفجوات
+Initiatives|المبادرات
+Roadmap|خارطة الطريق
+Profile the entity: where it is established, whose data it processes, its sector and licences. Identify every law, sector rule and standard that applies, and choose which to assess.|حدِّد ملف الجهة: مكان تأسيسها، وأصحاب البيانات التي تعالجها، وقطاعها وتراخيصها. ثم حدِّد كل نظام وقاعدة قطاعية ومعيار ينطبق عليها، واختر ما سيُقيَّم منها.
+Register of applicable instruments by jurisdiction and tier, each with the reason it applies.|سجل بالأدوات التنظيمية المنطبقة حسب الدولة والمستوى، مع سبب انطباق كل منها.
+Send the request for information and the current-state questionnaire. When they come back, upload the workbook, the RoPA and the entity's documents together: the workbench reads them, files each data point and rates what the evidence shows.|أرسل طلب المعلومات واستبيان الوضع الراهن. وعند استلامهما، ارفع ملف العمل وسجل المعالجة ووثائق الجهة معًا، لتقرأها المنصة وتصنِّف كل معلومة وتقيِّم ما تُظهره الأدلة.
+RFI tracker, completed questionnaire with evidence, and first compliance ratings with the gaps they reveal.|متابعة طلبات المعلومات، واستبيان مكتمل مدعوم بالأدلة، وتقييمات أولية للامتثال مع الفجوات التي تكشفها.
+Build the RoPA with every department: activities, purposes, legal bases, data, systems, transfers, security measures and high-risk triggers.|أعِدّ سجل المعالجة مع كل إدارة: الأنشطة والأغراض والمسوغات النظامية والبيانات والأنظمة وعمليات النقل والتدابير الأمنية ومؤشرات الخطورة العالية.
+RoPA reviewed by each department, and RoPA findings.|سجل معالجة راجعته كل إدارة، ونتائج مراجعة السجل.
+Rate the entity against the common data protection areas (each shows what every in-scope law requires), the sector laws and standards you selected, and any regulator or audit observations.|قيِّم الجهة وفق مجالات حماية البيانات المشتركة (يعرض كل مجال ما يتطلبه كل نظام منطبق)، والأنظمة والمعايير القطاعية المختارة، وأي ملاحظات من الجهات التنظيمية أو المراجعة.
+Status and observation for each area and instrument; observation register by pillar.|حالة وملاحظة لكل مجال وأداة تنظيمية، وسجل ملاحظات حسب الركيزة.
+Optional. Rate data management practices by domain (NDMO standards in Saudi Arabia, DAMA-DMBOK domains elsewhere), starting from the questionnaire answers.|اختياري. قيِّم ممارسات إدارة البيانات حسب المجال (معايير مكتب إدارة البيانات الوطنية في السعودية، ومجالات DAMA-DMBOK في غيرها) انطلاقًا من إجابات الاستبيان.
+Data management compliance status by domain.|حالة الامتثال لإدارة البيانات حسب المجال.
+Review the consolidated gaps across laws, sector rules, standards and observations, and issue the report.|راجع الفجوات المجمَّعة من الأنظمة والقواعد القطاعية والمعايير والملاحظات، ثم أصدر التقرير.
+D2 Compliance gap analysis report.|D2 تقرير تحليل فجوات الامتثال.
+Turn each gap into one or more recommendations, each linked to the gap it closes.|حوِّل كل فجوة إلى توصية أو أكثر، مع ربط كل توصية بالفجوة التي تعالجها.
+Recommendation register by pillar, and the key documents to adopt.|سجل التوصيات حسب الركيزة، والوثائق الرئيسية الواجب اعتمادها.
+Group recommendations into initiatives and programmes, then prioritise each by impact and ease of implementation.|اجمع التوصيات في مبادرات وبرامج، ثم رتِّبها حسب الأثر وسهولة التنفيذ.
+Initiative portfolio with priority and in-house or outsourced delivery.|محفظة مبادرات مع الأولوية وأسلوب التنفيذ داخليًا أو خارجيًا.
+Schedule initiatives by priority and dependency, assign owners and track progress.|جدوِل المبادرات حسب الأولوية والاعتماد المتبادل، وعيِّن المسؤولين وتابع التقدم.
+D3 Recommendations, initiatives and roadmap report.|D3 تقرير التوصيات والمبادرات وخارطة الطريق.
+Organization and Governance|التنظيم والحوكمة
+Regulatory Framework|الإطار التنظيمي
+Data Compliance Program|برنامج الامتثال للبيانات
+Technology and Systems|التقنية والأنظمة
+Knowledge Management and Trainings|إدارة المعرفة والتدريب
+Operating model|النموذج التشغيلي
+Data compliance enhancements|تحسينات الامتثال للبيانات
+Platform and systems update|تحديث المنصة والأنظمة
+Knowledge management and trainings|إدارة المعرفة والتدريب
+Legal bases for processing|المسوغات النظامية للمعالجة
+Transparency and privacy notices|الشفافية وإشعارات الخصوصية
+Rights of data subjects|حقوق أصحاب البيانات
+Controllers and processors|جهات التحكم وجهات المعالجة
+Data minimisation and purpose limitation|الحد الأدنى من البيانات وتقييد الغرض
+Retention and destruction|الاحتفاظ والإتلاف
+Data accuracy|دقة البيانات
+Security of personal data|أمن البيانات الشخصية
+Personal data breach response|الاستجابة لتسرب البيانات الشخصية
+Impact assessments (DPIA)|تقييمات الأثر (DPIA)
+Sensitive and health data|البيانات الحساسة والصحية
+Children's data|بيانات الأطفال
+Direct marketing|التسويق المباشر
+Automated decisions and AI|القرارات الآلية والذكاء الاصطناعي
+Cross-border transfers and localisation|النقل عبر الحدود وتوطين البيانات
+Data Protection Officer and accountability|مسؤول حماية البيانات والمساءلة
+Registration and regulator notifications|التسجيل وإشعارات الجهات التنظيمية
+Official identity documents|وثائق الهوية الرسمية
+A legal basis is identified for every processing activity in the RoPA|تحديد مسوغ نظامي لكل نشاط معالجة في السجل
+Consent, where used, is specific, recorded, separate from terms and conditions, and as easy to withdraw as to give|الموافقة، عند استخدامها، محددة وموثقة ومنفصلة عن الشروط والأحكام، والعدول عنها بسهولة تقديمها
+A balancing (legitimate interest) assessment is documented for each activity relying on legitimate interest|توثيق تقييم الموازنة لكل نشاط يستند إلى المصلحة المشروعة
+Disclosures to other entities follow each law's disclosure rules, set out in an internal policy|يلتزم الإفصاح للجهات الأخرى بقواعد الإفصاح في كل نظام، وفق سياسة داخلية
+Privacy notices give the information each law requires (identity, purposes, legal basis, recipients, transfers, retention, rights, contact)|تتضمن إشعارات الخصوصية المعلومات التي يتطلبها كل نظام (الهوية والأغراض والمسوغ والمتلقون والنقل والاحتفاظ والحقوق ووسائل التواصل)
+Privacy notices exist for every category of data subject in the RoPA|توجد إشعارات خصوصية لكل فئة من أصحاب البيانات في السجل
+Contact details for privacy requests are published, correct and working|بيانات التواصل لطلبات الخصوصية منشورة وصحيحة وفعّالة
+A step-by-step workflow covers every right, with department responsibilities and the statutory response time|يغطي إجراء تفصيلي كل حق، مع مسؤوليات الإدارات والمدة النظامية للرد
+Request channels (email, customer care, web or app) are operational, tested and consistent across documents|قنوات الطلبات (البريد وخدمة العملاء والموقع أو التطبيق) عاملة ومختبرة ومتسقة في جميع الوثائق
+Requests are logged in a data subject request register|تُسجَّل الطلبات في سجل طلبات أصحاب البيانات
+A secure method is defined for giving data subjects a copy of their data|توجد طريقة آمنة محددة لتزويد أصحاب البيانات بنسخة من بياناتهم
+Processor agreements contain the terms each law requires (instructions, security, sub-processors, breach notice, deletion, audit)|تتضمن اتفاقيات المعالجة الشروط التي يتطلبها كل نظام (التعليمات والأمن والمعالجون من الباطن والإشعار بالتسرب والحذف والتدقيق)
+A third-party policy covers processor onboarding, monitoring and exit|تغطي سياسة الأطراف الثالثة التعاقد مع جهات المعالجة ومتابعتها وإنهاء العلاقة معها
+Processors complete due diligence before contracting|تخضع جهات المعالجة للعناية الواجبة قبل التعاقد
+Documented rules decide which data is necessary for each purpose, with review of forms, fields, reports and integrations|قواعد موثقة تحدد البيانات اللازمة لكل غرض، مع مراجعة النماذج والحقول والتقارير وعمليات التكامل
+Use is limited to the purposes recorded in the RoPA unless a new legal basis applies|يقتصر الاستخدام على الأغراض المسجلة ما لم ينطبق مسوغ نظامي جديد
+Retention periods are recorded in the RoPA for every activity|مدد الاحتفاظ مسجلة لكل نشاط في السجل
+An approved retention policy sets responsibilities, how periods are set, destruction triggers and disposal methods|تحدد سياسة احتفاظ معتمدة المسؤوليات وكيفية تحديد المدد وموجبات الإتلاف وطرق التخلص
+Rules define when and how data is anonymised|قواعد تحدد متى وكيف تُجعل البيانات مجهولة الهوية
+A procedure sets who keeps data accurate, how often it is reviewed, and how processors are told of corrections|إجراء يحدد المسؤول عن دقة البيانات ودورية مراجعتها وكيفية إبلاغ جهات المعالجة بالتصحيحات
+Security measures are recorded in the RoPA for each activity|التدابير الأمنية مسجلة لكل نشاط في السجل
+Controls are documented and operating: encryption or masking, access review and leaver deprovisioning, audit logging, email and data loss controls|الضوابط موثقة ومطبقة: التشفير أو الحجب، ومراجعة الصلاحيات وإلغاؤها عند المغادرة، وسجلات التدقيق، وضوابط البريد ومنع فقدان البيانات
+Privacy policies are approved, version-controlled, owned and reviewed|سياسات الخصوصية معتمدة ومضبوطة الإصدارات ولها مالك وتُراجَع
+The data protection operating model sets who is responsible centrally and in each department|يحدد النموذج التشغيلي لحماية البيانات المسؤول مركزيًا وفي كل إدارة
+Staff complete data protection training, with records|يكمل الموظفون التدريب على حماية البيانات مع توثيقه
+KPIs and periodic control testing evidence that controls operate|مؤشرات الأداء والاختبارات الدورية تثبت عمل الضوابط
+A breach procedure covers identification, containment, investigation and documentation|يغطي إجراء التسرب الاكتشاف والاحتواء والتحقيق والتوثيق
+A decision process covers notifying each regulator and affected individuals within each law's deadline|آلية قرار لإشعار كل جهة تنظيمية والأفراد المتأثرين ضمن مهلة كل نظام
+Roles, response times and escalation between privacy, security and legal are defined and tested|الأدوار وأزمنة الاستجابة والتصعيد بين الخصوصية والأمن والشؤون القانونية محددة ومختبرة
+Activities requiring an impact assessment are identified in the RoPA|الأنشطة التي تتطلب تقييم أثر محددة في السجل
+Impact assessments are completed for every high-risk activity|تقييمات الأثر مكتملة لكل نشاط عالي الخطورة
+An impact assessment procedure, template and register exist|يوجد إجراء ونموذج وسجل لتقييمات الأثر
+Each sensitive data category has an explicit condition (usually explicit consent or a legal duty)|لكل فئة من البيانات الحساسة مسوغ صريح (غالبًا الموافقة الصريحة أو التزام نظامي)
+Access to sensitive and health data is restricted and logged|الوصول إلى البيانات الحساسة والصحية مقيَّد ومسجَّل
+Age is checked and parental or guardian consent obtained where required|يُتحقق من العمر وتُؤخذ موافقة ولي الأمر عند الاقتضاء
+Services used by children default to high privacy, with no profiling for advertising|الخدمات التي يستخدمها الأطفال عالية الخصوصية افتراضيًا ودون تنميط للإعلانات
+Marketing uses personal data only on the basis each law requires (usually consent)|يستند التسويق إلى المسوغ الذي يتطلبه كل نظام (غالبًا الموافقة)
+Opting out is possible at any time and no harder than opting in|يمكن إلغاء الاشتراك في أي وقت وبسهولة الاشتراك نفسها
+Automated decisions with significant effects offer notice, explanation and human review|القرارات الآلية ذات الأثر الجوهري تتضمن إشعارًا وتفسيرًا ومراجعة بشرية
+AI systems are inventoried, risk-classified and governed|أنظمة الذكاء الاصطناعي محصورة ومصنفة حسب المخاطر وخاضعة للحوكمة
+All activities that transfer data abroad, including remote access, are identified in the RoPA|جميع الأنشطة التي تنقل البيانات خارج الدولة، بما فيها الوصول عن بُعد، محددة في السجل
+Each transfer uses a mechanism the origin country allows (adequacy, standard clauses, binding rules, certification or exemption)|كل عملية نقل تستخدم آلية يجيزها بلد المصدر (الكفاية أو البنود القياسية أو القواعد الملزمة أو الشهادة أو الاستثناء)
+A transfer risk assessment is documented where required|تقييم مخاطر النقل موثق عند الاقتضاء
+Data localisation and sovereignty requirements are checked for each data category|متطلبات توطين البيانات وسيادتها مفحوصة لكل فئة بيانات
+A DPO or privacy lead is formally appointed with scope, authority, reporting line and independence|مسؤول حماية بيانات أو قائد خصوصية معيَّن رسميًا بنطاق وصلاحية وتبعية واستقلالية
+The DPO has the resources and job description to perform all required duties|لدى مسؤول حماية البيانات الموارد والوصف الوظيفي لأداء جميع مهامه
+A RoPA maintenance procedure requires completion by all departments, includes processors, and links sources, systems, purposes, legal bases, disclosures, transfers and retention|إجراء لتحديث السجل يلزم جميع الإدارات بإكماله ويشمل جهات المعالجة ويربط المصادر والأنظمة والأغراض والمسوغات والإفصاح والنقل والاحتفاظ
+Registration, fee or notification duties are identified for each jurisdiction and filed|واجبات التسجيل أو الرسوم أو الإشعار محددة لكل دولة ومستوفاة
+Copies of official documents with personal data are kept only where a law or competent authority requires|لا يُحتفظ بنسخ الوثائق الرسمية إلا إذا تطلب ذلك نظام أو جهة مختصة
+An inventory of stored official documents exists and unnecessary copies are disposed of|يوجد حصر للوثائق الرسمية المحفوظة ويُتخلص من النسخ غير اللازمة
+RoPA completion|استكمال سجل المعالجة
+Consent management|إدارة الموافقات
+Legitimate interest|المصلحة المشروعة
+Disclosure controls|ضوابط الإفصاح
+Privacy notice content|محتوى إشعار الخصوصية
+Privacy notice coverage|شمول إشعارات الخصوصية
+Rights workflow|إجراء الحقوق
+Rights channels|قنوات الحقوق
+Request register|سجل الطلبات
+Processor contracts|عقود جهات المعالجة
+Third-party governance|حوكمة الأطراف الثالثة
+Processor due diligence|العناية الواجبة لجهات المعالجة
+Data minimisation|الحد الأدنى من البيانات
+Purpose limitation|تقييد الغرض
+Retention mapping|تحديد مدد الاحتفاظ
+Retention policy|سياسة الاحتفاظ
+Anonymisation|إخفاء الهوية
+Data accuracy procedure|إجراء دقة البيانات
+RoPA security measures|التدابير الأمنية في السجل
+Security controls|الضوابط الأمنية
+Policy governance|حوكمة السياسات
+Training|التدريب
+KPIs and control assurance|مؤشرات الأداء وضمان الضوابط
+Breach response|الاستجابة للتسرب
+DPIA identification|تحديد الحاجة إلى تقييم الأثر
+DPIA execution|تنفيذ تقييمات الأثر
+DPIA procedure|إجراء تقييم الأثر
+Sensitive data rules|قواعد البيانات الحساسة
+Marketing rules|قواعد التسويق
+Automated decisions|القرارات الآلية
+AI governance|حوكمة الذكاء الاصطناعي
+Transfers identification|حصر عمليات النقل
+Transfer policy|سياسة النقل
+Transfer documentation|توثيق النقل
+DPO appointment|تعيين مسؤول حماية البيانات
+DPO resources|موارد مسؤول حماية البيانات
+RoPA procedure|إجراء سجل المعالجة
+Regulator registrations|التسجيل لدى الجهات التنظيمية
+Document storage limits|حدود حفظ الوثائق
+Document inventory|حصر الوثائق
+Establish the data strategy, operating model and DPO|وضع استراتيجية البيانات والنموذج التشغيلي وتعيين مسؤول حماية البيانات
+Establish policy governance and document control|إرساء حوكمة السياسات وضبط الوثائق
+Establish compliance monitoring, KPIs, SLAs and management reporting|إرساء مراقبة الامتثال ومؤشرات الأداء واتفاقيات الخدمة وتقارير الإدارة
+Complete regulator registrations and notifications|استكمال التسجيل والإشعارات لدى الجهات التنظيمية
+Develop data operations and storage processes, monitoring and KPIs|تطوير إجراءات عمليات البيانات وتخزينها ومراقبتها ومؤشراتها
+Develop the data sharing and interoperability framework|تطوير إطار مشاركة البيانات والتشغيل البيني
+Develop the data monetisation framework|تطوير إطار تحقيق القيمة من البيانات
+Close sector-specific regulatory gaps|معالجة الفجوات التنظيمية القطاعية
+Establish RoPA governance and complete the RoPA|إرساء حوكمة سجل المعالجة واستكماله
+Establish the DPIA framework and conduct DPIAs|إرساء إطار تقييم الأثر وإجراء التقييمات
+Develop the data classification framework|تطوير إطار تصنيف البيانات
+Develop the retention, destruction, anonymisation and minimisation framework|تطوير إطار الاحتفاظ والإتلاف وإخفاء الهوية والحد الأدنى من البيانات
+Establish the personal data breach response framework|إرساء إطار الاستجابة لتسرب البيانات الشخصية
+Develop data collection, use and special processing rules|تطوير قواعد جمع البيانات واستخدامها والمعالجات الخاصة
+Update privacy notices and contact transparency|تحديث إشعارات الخصوصية ووسائل التواصل
+Operationalise the lawful basis, consent and disclosure framework|تفعيل إطار المسوغات النظامية والموافقة والإفصاح
+Review and update technical measures on the platform|مراجعة التدابير التقنية على المنصة وتحديثها
+Formalise personal data security controls|تقنين ضوابط أمن البيانات الشخصية
+Address cross-border transfer compliance gaps|معالجة فجوات الامتثال للنقل عبر الحدود
+Address processor and third-party compliance gaps|معالجة فجوات الامتثال لدى جهات المعالجة والأطراف الثالثة
+Design data architecture and models|تصميم معمارية البيانات ونماذجها
+Implement analytics use cases and monitor KPIs|تنفيذ حالات استخدام التحليلات ومتابعة مؤشراتها
+Implement the data catalogue|تنفيذ فهرس البيانات
+Implement data quality tooling, processes and workflows|تنفيذ أدوات جودة البيانات وإجراءاتها
+Develop the master data plan, hub and KPIs|تطوير خطة البيانات الرئيسية ومركزها ومؤشراتها
+Establish AI governance and automated decision controls|إرساء حوكمة الذكاء الاصطناعي وضوابط القرارات الآلية
+Update call centre scripts|تحديث نصوص مركز الاتصال
+Operationalise data subject rights handling|تفعيل معالجة حقوق أصحاب البيانات
+Perform official document inventory and disposal|حصر الوثائق الرسمية والتخلص منها
+Develop the document management plan and policy|تطوير خطة إدارة الوثائق وسياستها
+Deliver data management and data protection training|تقديم التدريب على إدارة البيانات وحمايتها
+Governance and accountability|الحوكمة والمساءلة
+AI inventory|حصر أنظمة الذكاء الاصطناعي
+Prohibited practices check|فحص الممارسات المحظورة
+Risk and impact assessment|تقييم المخاطر والأثر
+Lawful data for training and use|مشروعية بيانات التدريب والاستخدام
+Data quality and bias testing|اختبار جودة البيانات والتحيز
+Transparency to people|الشفافية تجاه الأفراد
+Human oversight and contestability|الإشراف البشري وإمكانية الاعتراض
+Accuracy, robustness and security|الدقة والمتانة والأمن
+Documentation and logs|التوثيق والسجلات
+Suppliers and models|الموردون والنماذج
+Monitoring, incidents and retirement|المراقبة والحوادث والإيقاف
+AI literacy|الإلمام بالذكاء الاصطناعي
+An accountable owner, an AI policy and a decision body exist, and the board sees AI risk reports.|يوجد مسؤول محدد وسياسة للذكاء الاصطناعي وجهة لاتخاذ القرار، ويطلع مجلس الإدارة على تقارير المخاطر.
+Every AI system is registered with owner, purpose, data, provider and risk class.|كل نظام ذكاء اصطناعي مسجل بمالكه وغرضه وبياناته ومورده وفئة خطورته.
+Each use is screened against prohibited practices before purchase or launch.|يُفحص كل استخدام مقابل الممارسات المحظورة قبل الشراء أو الإطلاق.
+A risk assessment covers rights, safety and fairness, joined with the DPIA where personal data is used.|يغطي تقييم المخاطر الحقوق والسلامة والعدالة، ويُدمج مع تقييم الأثر عند استخدام بيانات شخصية.
+The legal basis, source and permitted use of training and input data are documented.|المسوغ النظامي ومصدر بيانات التدريب والإدخال واستخدامها المسموح موثقة.
+Data and outputs are tested for representativeness and unfair bias, and the results are acted on.|تُختبر البيانات والمخرجات من حيث التمثيل والتحيز غير العادل ويُتخذ إجراء بشأن النتائج.
+People are told when they deal with AI or see AI-generated content, and how it affects them.|يُبلَّغ الأفراد عند تعاملهم مع الذكاء الاصطناعي أو محتواه المولَّد وبأثره عليهم.
+Trained people can review, override and stop the system, and people affected can contest decisions.|يستطيع أشخاص مدربون مراجعة النظام وتجاوزه وإيقافه، ويمكن للمتأثرين الاعتراض على القرارات.
+Performance limits, testing, protection against attacks and fallback are set and monitored.|حدود الأداء والاختبار والحماية من الهجمات والبدائل محددة ومراقبة.
+Technical documentation, instructions and automatic logs are kept (deployers keep logs for at least six months).|يُحتفظ بالوثائق التقنية والتعليمات والسجلات الآلية (ستة أشهر على الأقل لدى المستخدمين).
+Contracts with AI providers cover data use, training on your data, location, security, changes and support.|تغطي العقود مع موردي الذكاء الاصطناعي استخدام البيانات والتدريب عليها وموقعها والأمن والتغييرات والدعم.
+Systems are monitored after launch, serious incidents are reported and systems are retired safely.|تُراقب الأنظمة بعد الإطلاق ويُبلَّغ عن الحوادث الجسيمة وتُوقف بأمان.
+Staff who build, buy or use AI are trained for their role.|يُدرَّب الموظفون الذين يطورون الذكاء الاصطناعي أو يشترونه أو يستخدمونه بحسب أدوارهم.
+Data Governance|حوكمة البيانات
+Data Catalog and Metadata|فهرس البيانات والبيانات الوصفية
+Data Quality|جودة البيانات
+Data Operations|عمليات البيانات
+Document and Content Management|إدارة الوثائق والمحتوى
+Data Architecture and Modelling|معمارية البيانات ونمذجتها
+Data Sharing and Interoperability|مشاركة البيانات والتشغيل البيني
+Reference and Master Data|البيانات المرجعية والرئيسية
+Business Intelligence and Analytics|ذكاء الأعمال والتحليلات
+Data Value Realization|تحقيق القيمة من البيانات
+Open Data|البيانات المفتوحة
+Data Classification|تصنيف البيانات
+Consent|الموافقة
+Explicit consent|الموافقة الصريحة
+Performance of an agreement|تنفيذ اتفاق
+Legal obligation|التزام نظامي
+Vital interest|مصلحة حيوية
+Public interest|المصلحة العامة
+Processing activity|نشاط المعالجة
+Purpose of the processing activity|غرض نشاط المعالجة
+Legal basis of processing activity|المسوغ النظامي لنشاط المعالجة
+Categories of personal data|فئات البيانات الشخصية
+Categories of data subjects|فئات أصحاب البيانات
+Source of personal data|مصدر البيانات الشخصية
+Retention period of personal data|مدة الاحتفاظ بالبيانات الشخصية
+Technical and organisational measures|التدابير التقنية والتنظيمية
+Comments or questions|تعليقات أو أسئلة
+Compliant|ممتثل
+Partial|ممتثل جزئيًا
+Partially compliant|ممتثل جزئيًا
+Non-compliant|غير ممتثل
+Not compliant|غير ممتثل
+Not applicable|غير منطبق
+N/A|غير منطبق
+Not rated|غير مقيَّم
+Not assessed|غير مقيَّم
+Not answered|دون إجابة
+Not started|لم يبدأ
+In progress|قيد التنفيذ
+Done|مكتمل
+Not covered|غير مغطى
+Not available|غير متاح
+Incomplete|غير مكتمل
+None|لا يوجد
+None yet|لا يوجد بعد
+Yes|نعم
+No|لا
+Both|كلاهما
+High|مرتفع
+Medium|متوسط
+Low|منخفض
+High impact|أثر مرتفع
+Medium impact|أثر متوسط
+Low impact|أثر منخفض
+High ease|سهولة عالية
+Medium ease|سهولة متوسطة
+Low ease|سهولة منخفضة
+High risk|عالي الخطورة
+High severity|خطورة مرتفعة
+In-house|داخلي
+Outsource|خارجي
+Tier 1|المستوى 1
+Tier 2|المستوى 2
+Tier 3|المستوى 3
+Entity|الجهة
+Entity name|اسم الجهة
+Sector|القطاع
+Size|الحجم
+Licence or regulator|الترخيص أو الجهة التنظيمية
+Jurisdiction|الدولة
+All jurisdictions|جميع الدول
+All departments|جميع الإدارات
+Find a jurisdiction|ابحث عن دولة
+Type a country name|اكتب اسم الدولة
+Established|مؤسَّسة
+Residents only|المقيمون فقط
+Activities that change what applies|أنشطة تغيّر ما ينطبق
+Processors and vendors|جهات المعالجة والموردون
+Cross-border transfers|النقل عبر الحدود
+AI or automated decisions|الذكاء الاصطناعي أو القرارات الآلية
+Children or people lacking legal capacity|الأطفال أو فاقدو الأهلية
+Special category or sensitive data|البيانات الحساسة أو ذات الطبيعة الخاصة
+Standards, controls and guidance|المعايير والضوابط والإرشادات
+Drafts and proposals|المسودات والمقترحات
+Official source|المصدر الرسمي
+Binding data protection law|نظام ملزم لحماية البيانات
+Assessed in the common areas|يُقيَّم ضمن المجالات المشتركة
+Draft or proposal; monitor for changes.|مسودة أو مقترح؛ يُتابَع لرصد التغييرات.
+Request for information|طلب المعلومات
+Questionnaire|الاستبيان
+Current-state questionnaire|استبيان الوضع الراهن
+Upload client files and analyse|رفع ملفات العميل وتحليلها
+Upload files and analyse|رفع الملفات وتحليلها
+Choose files or drop them here|اختر الملفات أو أفلتها هنا
+Excel, CSV, Word, PDF or text. Several at once.|ملفات Excel أو CSV أو Word أو PDF أو نص، ويمكن رفع عدة ملفات معًا.
+Download workbook (Excel)|تنزيل ملف العمل (Excel)
+Download the questionnaire workbook|تنزيل ملف الاستبيان
+Download the blank RoPA|تنزيل سجل معالجة فارغ
+Blank template|نموذج فارغ
+Import RoPA (.xlsx)|استيراد سجل المعالجة (.xlsx)
+Import answers|استيراد الإجابات
+Add activity|إضافة نشاط
+Add observation|إضافة ملاحظة
+Add a common observation|إضافة ملاحظة شائعة
+Add AI system|إضافة نظام ذكاء اصطناعي
+Remove system|إزالة النظام
+Requested|مطلوب
+Received|مُستلَم
+Sent on|تاريخ الإرسال
+Due back|تاريخ الاستلام المتوقع
+Coordinator (name and role)|المنسق (الاسم والدور)
+Coordinator email|بريد المنسق
+Department|الإدارة
+Activity|النشاط
+Purpose|الغرض
+Purposes|الأغراض
+Purposes of the processing|أغراض المعالجة
+Flags|مؤشرات
+DPIA required|تقييم الأثر مطلوب
+DPIA required.|تقييم الأثر مطلوب.
+A DPIA is required.|تقييم الأثر مطلوب.
+DPIA needed|تقييم الأثر مطلوب
+DPIA required or likely|تقييم الأثر مطلوب أو مرجح
+LIA needed|تقييم المصلحة المشروعة مطلوب
+No retention|دون مدة احتفاظ
+Area|المجال
+Domain|النطاق
+Checks|المتطلبات
+Status|الحالة
+Law or standard|النظام أو المعيار
+Requirement|المتطلب
+Observation|الملاحظة
+Observations|الملاحظات
+Recommendation|التوصية
+Recs|التوصيات
+Gap|الفجوة
+Gaps|الفجوات
+Pillar|الركيزة
+Reference|المرجع
+Severity|الخطورة
+Initiative|المبادرة
+Programme|البرنامج
+Priority|الأولوية
+Impact|الأثر
+Ease|السهولة
+Complexity|التعقيد
+Delivery|التنفيذ
+Dependency|الاعتماد
+Owner|المسؤول
+Start|البداية
+Start month|شهر البدء
+Months|الأشهر
+Month|الشهر
+Progress|التقدم
+Owners and progress|المسؤولون والتقدم
+Evidence|الأدلة
+Evidence reviewed|الأدلة المراجَعة
+Documents and walkthroughs that support the rating|الوثائق والجولات التي تدعم التقييم
+What is missing or partly in place|ما هو ناقص أو مطبق جزئيًا
+What each law requires|ما يتطلبه كل نظام
+Data protection law areas|مجالات أنظمة حماية البيانات
+Sector rule or standard|قاعدة قطاعية أو معيار
+Sector requirement|متطلب قطاعي
+Consolidated gap register|سجل الفجوات الموحد
+Status by area|الحالة حسب المجال
+Data management status by domain|حالة إدارة البيانات حسب المجال
+By framework|حسب الإطار
+Key documents to adopt|الوثائق الرئيسية الواجب اعتمادها
+Prioritisation matrix|مصفوفة الأولويات
+Rows: impact. Columns: ease of implementation.|الصفوف: الأثر. الأعمدة: سهولة التنفيذ.
+Accept all suggestions|قبول جميع الاقتراحات
+Accept suggestions for this domain|قبول اقتراحات هذا النطاق
+Accept suggestions from the law areas|قبول الاقتراحات من مجالات الأنظمة
+Pending changes to plan for|تغييرات مرتقبة يجب الاستعداد لها
+Approval|الاعتماد
+Not yet approved|لم يُعتمد بعد
+Approvals are recorded in the hosted version, where reviewers sign in.|تُسجَّل الاعتمادات في النسخة المستضافة حيث يسجل المراجعون دخولهم.
+Entries for this assessment's jurisdictions|مدخلات الدول المشمولة بهذا التقييم
+Mark as reviewed|تأكيد المراجعة
+Added|أُضيف
+Renamed|أُعيدت تسميته
+Removed|أُزيل
+Summary updated|حُدِّث الملخص
+Status changed|تغيرت الحالة
+Areas to re-check|مجالات تتطلب إعادة فحص
+Initiatives affected|المبادرات المتأثرة
+Regulator's site|موقع الجهة التنظيمية
+Criterion|المعيار
+Answer|الإجابة
+Practice statement and evidence|بيان الممارسة والأدلة
+Use the regulator's real questions|استخدام أسئلة الجهة التنظيمية الفعلية
+Questions, one per line|الأسئلة، سؤال في كل سطر
+Map these questions|ربط هذه الأسئلة
+System name|اسم النظام
+Provider or model|المورد أو النموذج
+Is it used for any of these? (high risk)|هل يُستخدم في أي مما يلي؟ (عالي الخطورة)
+Does it do any of these? (banned in the EU)|هل يقوم بأي مما يلي؟ (محظور في الاتحاد الأوروبي)
+Does it do any of these? (transparency duties)|هل يقوم بأي مما يلي؟ (التزامات الشفافية)
+AI rules and guidance in scope|قواعد الذكاء الاصطناعي وإرشاداته المشمولة
+Risk to individuals|المخاطر على الأفراد
+Likelihood|الاحتمالية
+Residual risk|المخاطر المتبقية
+Measures to address the risk|تدابير معالجة المخاطر
+Every notification deadline for this breach|جميع مهل الإشعار بهذا التسرب
+Date and time the entity became aware of the breach|تاريخ ووقت علم الجهة بالتسرب
+When the entity became aware|وقت علم الجهة
+Enter when the entity became aware|أدخل وقت علم الجهة
+Enter the awareness time|أدخل وقت العلم
+Regulator notification|إشعار الجهة التنظيمية
+Notice to individuals|إشعار الأفراد
+Notification form|نموذج الإشعار
+Required content|المحتوى المطلوب
+Prepare the notification for|إعداد الإشعار إلى
+Origin|بلد المصدر
+Destination|بلد الوجهة
+Data leaves from|تنتقل البيانات من
+Mechanism|الآلية
+Field check|فحص الحقول
+International benchmarks|المعايير الدولية المرجعية
+Digital Regulation Atlas|أطلس التنظيم الرقمي
+General (no specific sector)|عام (دون قطاع محدد)
+Business operations|عمليات الأعمال
+Product|المنتجات
+Customer care|خدمة العملاء
+Cybersecurity|الأمن السيبراني
+IT|تقنية المعلومات
+Finance|المالية
+Risk|المخاطر
+Legal|الشؤون القانونية
+Internal audit|المراجعة الداخلية
+CEO office|مكتب الرئيس التنفيذي
+HR and admin|الموارد البشرية والشؤون الإدارية
+Marketing|التسويق
+Sales|المبيعات
+About this file|حول هذا الملف
+Reviewed by|راجعه
+[Name, qualification, date]|[الاسم والمؤهل والتاريخ]
+intellect& · Confidential|intellect& · سري
+Preparing file…|جارٍ إعداد الملف…
+Untitled entity|جهة دون اسم
+No jurisdiction selected|لم تُحدَّد دولة
+(residents)|(مقيمون)
+applicable instruments|أداة تنظيمية منطبقة
+gaps|فجوات
+Assessments|التقييمات
+Remediation tracker|متابعة المعالجة
+Admin|الإدارة
+Sign out|تسجيل الخروج
+Privacy|الخصوصية
+Terms|الشروط
+My account data|بيانات حسابي
+Two-step sign-in|التحقق بخطوتين
+Attach evidence file|إرفاق ملف دليل
+Add file|إضافة ملف
+A step-by-step data compliance assessment: collect the current state, identify every law and standard that applies to the entity in any jurisdiction, analyse the gaps, and turn them into recommendations, initiatives and a roadmap. Client data stays in this browser.|تقييم امتثال للبيانات خطوة بخطوة: جمع الوضع الراهن، وتحديد كل نظام ومعيار ينطبق على الجهة في أي دولة، وتحليل الفجوات، ثم تحويلها إلى توصيات ومبادرات وخارطة طريق. تبقى بيانات العميل في هذا المتصفح.
+A step-by-step data compliance assessment: collect the current state, identify every law and standard that applies to the entity in any jurisdiction, analyse the gaps, and turn them into recommendations, initiatives and a roadmap. Assessments and evidence are stored on this deployment's in-country server.|تقييم امتثال للبيانات خطوة بخطوة: جمع الوضع الراهن، وتحديد كل نظام ومعيار ينطبق على الجهة في أي دولة، وتحليل الفجوات، ثم تحويلها إلى توصيات ومبادرات وخارطة طريق. تُحفظ التقييمات والأدلة على خادم هذه المنصة داخل الدولة.
+Meridian Pay is a fictional fintech established in Saudi Arabia and the UAE and serving UK residents, loaded so you can see every step filled in. Its answers are illustrative.|شركة Meridian Pay شركة تقنية مالية خيالية مؤسسة في السعودية والإمارات وتخدم مقيمين في المملكة المتحدة، حُمِّلت لتوضيح كل خطوة. إجاباتها توضيحية فقط.
+Every gap is traceable to the law or standard behind it, the recommendation that closes it, the initiative that delivers it and the month it is scheduled.|يمكن تتبع كل فجوة إلى النظام أو المعيار الذي تستند إليه، والتوصية التي تعالجها، والمبادرة التي تنفذها، والشهر المجدول لها.
+Role in processing|الدور في المعالجة
+Controller|جهة تحكم
+Processor|جهة معالجة
+Controller and processor|جهة تحكم ومعالجة
+Jurisdictions|الدول
+None or not listed|لا يوجد أو غير مدرج
+Bank licence|ترخيص بنكي
+Payment services / fintech licence|ترخيص خدمات مدفوعات أو تقنية مالية
+Open banking|المصرفية المفتوحة
+Finance company|شركة تمويل
+Insurance|تأمين
+Public sector entity|جهة حكومية
+Critical national infrastructure|بنية تحتية وطنية حساسة
+Processes government data|تعالج بيانات حكومية
+established|مؤسَّسة
+residents|مقيمون
+Assessment modules|وحدات التقييم
+Data protection law|نظام حماية البيانات
+Data protection law is always assessed for every selected jurisdiction. Switch on the other modules the engagement needs.|يُقيَّم نظام حماية البيانات دائمًا لكل دولة مختارة. فعِّل الوحدات الأخرى التي يحتاجها المشروع.
+This step gathers evidence of the entity's current practices. The workbench does not send email; you send the workbook yourself and import it when it comes back.|تجمع هذه الخطوة أدلة ممارسات الجهة الحالية. لا ترسل المنصة بريدًا إلكترونيًا؛ أرسل الملف بنفسك واستورده عند عودته.
+Send the workbook.|أرسل ملف العمل.
+Upload what comes back.|ارفع ما يصلك.
+Use the results.|استفد من النتائج.
+Name a coordinator at the entity.|عيِّن منسقًا لدى الجهة.
+Interview while you wait.|أجرِ المقابلات أثناء الانتظار.
+Record answers directly in the questionnaire tab during workshops.|سجِّل الإجابات مباشرة في تبويب الاستبيان أثناء ورش العمل.
+Documents are the evidence for step 2.1; questionnaire answers suggest ratings in step 2.2.|الوثائق هي أدلة الخطوة 2.1، وإجابات الاستبيان تقترح التقييمات في الخطوة 2.2.
+Documents to request at kick-off. Track what arrives: mark each item Yes, Partial or No, record the document names, and set the status.|الوثائق المطلوبة عند البدء. تابع ما يصل: حدِّد نعم أو جزئي أو لا لكل بند، وسجِّل أسماء الوثائق، واضبط الحالة.
+Available|متاح
+Documents received|الوثائق المستلمة
+What the RoPA must contain|ما يجب أن يتضمنه سجل المعالجة
+RoPA findings|نتائج سجل المعالجة
+Checked automatically. These feed the law assessment in step 2.1.|تُفحص آليًا وتغذي تقييم الأنظمة في الخطوة 2.1.
+No trigger|لا يوجد مؤشر
+Check screening|راجع الفرز
+Data looks sensitive|تبدو البيانات حساسة
+One rating per requirement covers every jurisdiction in scope. Each area lists what each law requires, with the article where the library has it and the headline rule (deadline, threshold) where it differs. Rate C compliant, P partially compliant, N non-compliant or N/A.|تقييم واحد لكل متطلب يغطي جميع الدول المشمولة. يعرض كل مجال ما يتطلبه كل نظام مع المادة عند توفرها في المكتبة والقاعدة الرئيسية (المهلة أو الحد) عند اختلافها. قيِّم: C ممتثل، P ممتثل جزئيًا، N غير ممتثل، أو N/A غير منطبق.
+The Tier 2 and Tier 3 instruments ticked for assessment in step 1.1. Instruments with a requirement list are rated requirement by requirement: each gap gets its own recommendation, initiative and link to the law areas. A green underline is a suggestion from your law-area ratings. Rate the others overall.|أدوات المستويين 2 و3 المختارة للتقييم في الخطوة 1.1. تُقيَّم الأدوات ذات قائمة المتطلبات متطلبًا تلو الآخر، ولكل فجوة توصيتها ومبادرتها وارتباطها بمجالات الأنظمة. الخط الأخضر اقتراح مستند إلى تقييمات المجالات. قيِّم البقية إجمالًا.
+Observations from a regulator inspection (for example SAMA, the ICO or a DPA), internal audit or an external review. Log each under its pillar, from the common observations or in your own words; each carries the recommendation that addresses it.|ملاحظات من تفتيش جهة تنظيمية (مثل البنك المركزي السعودي) أو المراجعة الداخلية أو مراجعة خارجية. سجِّل كل ملاحظة تحت ركيزتها، من الملاحظات الشائعة أو بصياغتك، ومعها التوصية التي تعالجها.
+Initiative that addresses it|المبادرة التي تعالجها
+Domain observation|ملاحظة النطاق
+NDMO data management domains|مجالات إدارة البيانات لمكتب إدارة البيانات الوطنية
+Data management domains|مجالات إدارة البيانات
+Each requirement shows the entity's questionnaire answer. A green underline marks the status suggested from that answer; click to confirm or choose another. Personal data protection is assessed in step 2.1.|يعرض كل متطلب إجابة الجهة في الاستبيان. يشير الخط الأخضر إلى الحالة المقترحة منها؛ انقر للتأكيد أو اختر غيرها. تُقيَّم حماية البيانات الشخصية في الخطوة 2.1.
+Recommendation register|سجل التوصيات
+Closes|تعالج
+Initiative portfolio|محفظة المبادرات
+No owner|دون مسؤول
+The personal data protection document set recommended alongside the law recommendations, adapted to each jurisdiction in scope.|مجموعة وثائق حماية البيانات الشخصية الموصى بها مع توصيات الأنظمة، مكيَّفة لكل دولة مشمولة.
+Framework Personal Data Protection Policy|السياسة الإطارية لحماية البيانات الشخصية
+Data Subject Rights Policy|سياسة حقوق أصحاب البيانات
+Third-Party Policy and processor due diligence questionnaire|سياسة الأطراف الثالثة واستبيان العناية الواجبة لجهات المعالجة
+Data Retention Policy|سياسة الاحتفاظ بالبيانات
+Personal Data Breach Response Procedure|إجراء الاستجابة لتسرب البيانات الشخصية
+Privacy Notices|إشعارات الخصوصية
+Start months default from priority (high from month 1, medium from month 4, low from month 7), one or two months later for initiatives that depend on others. Adjust starts for dependencies, assign an owner, and update status as work progresses.|تُحدَّد أشهر البدء تلقائيًا حسب الأولوية (المرتفعة من الشهر 1 والمتوسطة من 4 والمنخفضة من 7)، وتتأخر شهرًا أو شهرين للمبادرات المعتمدة على غيرها. عدِّل البدايات وعيِّن المسؤول وحدِّث الحالة مع تقدم العمل.
+Template follows|النموذج وفق
+Outcome notes|ملاحظات النتيجة
+Next review|المراجعة القادمة
+Signed off|تم الاعتماد
+Prepared|تاريخ الإعداد
+Any criterion met means a DPIA is required.|استيفاء أي معيار يعني أن تقييم الأثر مطلوب.
+Any item met means a DPIA is required before the processing starts.|استيفاء أي بند يعني أن تقييم الأثر مطلوب قبل بدء المعالجة.
+From awareness|من وقت العلم
+Working days skip Saturdays and Sundays only; public holidays and other weekends are not counted. Some clocks start later than awareness (see the notes).|تستثني أيام العمل السبت والأحد فقط، ولا تراعي العطل الرسمية أو عطلات الأسبوع الأخرى. بعض المهل تبدأ بعد وقت العلم (انظر الملاحظات).
+Every RoPA activity that transfers data abroad. Choose the country the data leaves from: the mechanisms and checks follow that country's law.|كل نشاط في السجل ينقل البيانات خارج الدولة. اختر البلد الذي تغادره البيانات: تتبع الآليات والفحوص نظام ذلك البلد.
+Localisation|التوطين
+Your ratings, rearranged into the regulator's own self-assessment, so you can copy the answers into its portal or form. Nothing is sent to the regulator.|تقييماتك مرتبة وفق التقييم الذاتي للجهة التنظيمية لتنسخ الإجابات إلى بوابتها أو نموذجها. لا يُرسل شيء إلى الجهة التنظيمية.
+Self-assessment|التقييم الذاتي
+Register each AI system, screen its risk class, then rate the governance requirements. Gaps flow into the gap register, recommendations and roadmap with the rest.|سجِّل كل نظام ذكاء اصطناعي، وافرز فئة خطورته، ثم قيِّم متطلبات الحوكمة. تنتقل الفجوات إلى سجل الفجوات والتوصيات وخارطة الطريق.
+The list follows the highest risk class above.|تتبع القائمة أعلى فئة خطورة أعلاه.
+Compares the Digital Regulation Atlas version in use with the one this assessment was last reviewed against, and shows the areas and initiatives each change touches.|تقارن نسخة أطلس التنظيم الرقمي المستخدمة بالنسخة التي روجع هذا التقييم وفقها آخر مرة، وتُظهر المجالات والمبادرات التي يمسها كل تغيير.
+Instrument|الأداة التنظيمية
+Citation|الاستشهاد
+Every citation and requirement the assessment relies on, with who approved it and when. An approval lapses if the text changes.|كل استشهاد ومتطلب يعتمد عليه التقييم، مع من اعتمده ومتى. يسقط الاعتماد إذا تغيّر النص.
+Breach notification|الإشعار بالتسرب
+DPIA|تقييم الأثر (DPIA)
+Data Protection Impact Assessment|تقييم الأثر على حماية البيانات
+Residual|المتبقي
+Not a priority|ليست أولوية
+Summary|الملخص
+Law|النظام
+Kind|النوع
+Text|النص
+Ref|المرجع
+Framework|الإطار
+Detail|التفاصيل
+Included|مشمولة
+End|النهاية
+Why it applies|سبب الانطباق
+Source|المصدر
+Tier|المستوى
+Legal reference|المرجع النظامي
+Practice statement|بيان الممارسة
+Basis|الأساس
+D1 Compliance baseline report|D1 تقرير خط الأساس للامتثال
+Record retention periods for every activity in the RoPA.|تسجيل مدد الاحتفاظ لكل نشاط في سجل المعالجة.
+Record the key technical and organisational measures for each activity in the RoPA.|تسجيل أهم التدابير التقنية والتنظيمية لكل نشاط في السجل.
+Identify in the RoPA every activity meeting a high-risk criterion.|تحديد كل نشاط يستوفي معيار خطورة عالية في السجل.
+Perform impact assessments for all high-risk activities.|إجراء تقييمات الأثر لجميع الأنشطة عالية الخطورة.
+Complete the RoPA and record every processing activity, its purpose and legal basis, with the other information each law requires.|استكمال السجل وتوثيق كل نشاط معالجة وغرضه ومسوغه النظامي وبقية المعلومات التي يتطلبها كل نظام.
+Update privacy notices with all the information each applicable law requires.|تحديث إشعارات الخصوصية بجميع المعلومات التي يتطلبها كل نظام منطبق.
+Identify processors in the RoPA and update every agreement with the terms each applicable law requires.|تحديد جهات المعالجة في السجل وتحديث كل اتفاقية بالشروط التي يتطلبها كل نظام منطبق.
+Adopt a third-party policy covering onboarding, monitoring (for example audits) and termination of processors.|اعتماد سياسة أطراف ثالثة تغطي التعاقد مع جهات المعالجة ومتابعتها (مثل التدقيق) وإنهاء العلاقة معها.
+Document minimisation rules based on the RoPA and require review of forms, fields, reports and integrations against them.|توثيق قواعد الحد الأدنى من البيانات استنادًا إلى السجل ومراجعة النماذج والحقول والتقارير وعمليات التكامل وفقها.
+State in policy that data is used only for the purposes recorded in the RoPA, and for other purposes only with a new legal basis.|النص في السياسة على استخدام البيانات للأغراض المسجلة فقط، ولغيرها بمسوغ نظامي جديد.
+Set out when data is anonymised, the method and who is responsible.|تحديد متى تُجعل البيانات مجهولة الهوية والطريقة والمسؤول.
+Adopt a correction and accuracy procedure with responsibilities, review frequency and how corrections reach processors.|اعتماد إجراء للتصحيح والدقة يحدد المسؤوليات ودورية المراجعة وكيفية إيصال التصحيحات إلى جهات المعالجة.
+Approve, version-control, assign an owner to and review every privacy policy and procedure.|اعتماد كل سياسة وإجراء للخصوصية وضبط إصداراتها وتعيين مالك لها ومراجعتها.
+Document the data protection operating model: the DPO or responsible person, responsibility in each department, and management oversight.|توثيق النموذج التشغيلي لحماية البيانات: مسؤول حماية البيانات والمسؤولية في كل إدارة وإشراف الإدارة العليا.
+Run a role-based data protection training and awareness programme and keep completion records.|تنفيذ برنامج تدريب وتوعية حسب الأدوار مع الاحتفاظ بسجلات الإكمال.
+Define KPIs for key privacy processes and evidence control operation through periodic testing and management reporting.|تحديد مؤشرات أداء لأهم عمليات الخصوصية وإثبات عمل الضوابط بالاختبار الدوري وتقارير الإدارة.
+Adopt a DPIA procedure, template and register of outcomes, approvals, mitigations and review dates; consult the regulator where required.|اعتماد إجراء ونموذج وسجل لتقييمات الأثر يشمل النتائج والاعتمادات والمعالجات ومواعيد المراجعة، واستشارة الجهة التنظيمية عند الاقتضاء.
+Map every sensitive data field to an explicit condition and set rules restricting access to it, including health data.|ربط كل حقل بيانات حساسة بمسوغ صريح ووضع قواعد تقيد الوصول إليه، بما فيه البيانات الصحية.
+Perform and document a legitimate interest (balancing) assessment for each activity relying on it, and set out the rules in policy.|إجراء وتوثيق تقييم موازنة لكل نشاط يستند إلى المصلحة المشروعة، والنص على القواعد في السياسة.
+Set out in policy when personal data may be disclosed to other entities, and apply it to every disclosure that is not to a processor.|النص في السياسة على حالات الإفصاح للجهات الأخرى وتطبيقها على كل إفصاح لغير جهات المعالجة.
+Keep a register of every request with dates, verification, systems searched and outcome; report on-time rates.|الاحتفاظ بسجل لكل طلب بتواريخه والتحقق منه والأنظمة المبحوثة ونتيجته، والإبلاغ عن نسب الالتزام بالمهلة.
+List solely automated decisions, give notice and an explanation, provide human review and a way to contest, and test models for bias.|حصر القرارات الآلية بالكامل، وتقديم إشعار وتفسير، وإتاحة مراجعة بشرية واعتراض، واختبار النماذج من حيث التحيز.
+Identify in the RoPA every activity that transfers personal data abroad, including remote access.|تحديد كل نشاط ينقل البيانات الشخصية خارج الدولة في السجل، بما في ذلك الوصول عن بُعد.
+Set out the transfer and localisation approach in policy and name a person responsible.|تحديد نهج النقل والتوطين في السياسة وتسمية المسؤول.
+Give the DPO the authority, access, staff and budget to perform all required duties, with a job description covering them.|منح مسؤول حماية البيانات الصلاحية والوصول والموظفين والميزانية لأداء مهامه مع وصف وظيفي يغطيها.
+Confirm and file registration, fee or notification duties in each jurisdiction and keep a renewal calendar.|التحقق من واجبات التسجيل أو الرسوم أو الإشعار في كل دولة واستيفاؤها والاحتفاظ بجدول للتجديد.
+Set out that official documents are stored only where required, and name a person responsible.|النص على حفظ الوثائق الرسمية عند الاقتضاء فقط وتسمية المسؤول.
+Inventory the official documents held, dispose of those not required, and keep a single list of documents that may be stored.|حصر الوثائق الرسمية المحفوظة والتخلص من غير اللازم منها والاحتفاظ بقائمة موحدة للوثائق المسموح بحفظها.
+Set out in policy which purposes need consent, whether it must be explicit, the collection point and the withdrawal method; collect consent separately from terms and conditions and record it.|تحديد الأغراض التي تحتاج إلى موافقة في السياسة، ومتى يجب أن تكون صريحة، ونقطة جمعها وطريقة العدول عنها، وجمعها منفصلة عن الشروط والأحكام وتوثيقها.
+Prepare and deliver notices for every category of data subject in the RoPA: candidates, employees, customers and users, client representatives, website and app users.|إعداد إشعارات لكل فئة من أصحاب البيانات في السجل وتقديمها: المرشحون والموظفون والعملاء والمستخدمون وممثلو العملاء ومستخدمو الموقع والتطبيق.
+Adopt a right-by-right workflow with department duties, step timelines and the shortest statutory deadline across jurisdictions; document and communicate any extension.|اعتماد إجراء لكل حق يحدد واجبات الإدارات ومدد الخطوات وأقصر مهلة نظامية بين الدول، مع توثيق أي تمديد والإبلاغ به.
+Verify, test and evidence every request channel; align policies, scripts and registers to the same channels; define a secure way to provide copies.|التحقق من كل قناة طلبات واختبارها وإثبات عملها، ومواءمة السياسات والنصوص والسجلات معها، وتحديد طريقة آمنة لتقديم النسخ.
+Introduce a due diligence questionnaire for new and existing processors covering security, breach notification, sub-processors, foreign law exposure, retention and ability to follow instructions.|اعتماد استبيان عناية واجبة لجهات المعالجة الجديدة والحالية يغطي الأمن والإشعار بالتسرب والمعالجين من الباطن والخضوع لأنظمة أجنبية والاحتفاظ والقدرة على اتباع التعليمات.
+Adopt a retention policy covering responsibilities, how periods are set, destruction triggers (requests, consent withdrawal, end of purpose) and disposal methods.|اعتماد سياسة احتفاظ تغطي المسؤوليات وكيفية تحديد المدد وموجبات الإتلاف (الطلبات والعدول عن الموافقة وانتهاء الغرض) وطرق التخلص.
+Document and implement security controls for personal data, including encryption or masking, access reviews and leaver deprovisioning, database activity logging with SIEM, and email and data loss controls, aligned to the national cybersecurity baseline.|توثيق الضوابط الأمنية للبيانات الشخصية وتنفيذها، بما فيها التشفير أو الحجب ومراجعة الصلاحيات وإلغاؤها عند المغادرة وتسجيل نشاط قواعد البيانات مع نظام SIEM وضوابط البريد ومنع فقدان البيانات، بما يتوافق مع الحد الأدنى الوطني للأمن السيبراني.
+Adopt a breach response procedure covering identification, containment, investigation, documentation, notification decisions per jurisdiction, notice content, and coordination between privacy, security and legal. Plan to the shortest deadline in scope.|اعتماد إجراء للاستجابة للتسرب يغطي الاكتشاف والاحتواء والتحقيق والتوثيق وقرارات الإشعار في كل دولة ومحتوى الإشعار والتنسيق بين الخصوصية والأمن والشؤون القانونية، مع التخطيط لأقصر مهلة منطبقة.
+Set out in policy that marketing relies on the required consent and that people can opt out at any time as easily as they opted in; keep suppression lists.|النص في السياسة على استناد التسويق إلى الموافقة المطلوبة وإمكانية إلغاء الاشتراك في أي وقت بسهولة الاشتراك نفسها، والاحتفاظ بقوائم الاستبعاد.
+Keep an AI system register with risk classification and govern models under an ISO/IEC 42001-aligned system, meeting any national AI rules in scope.|الاحتفاظ بسجل لأنظمة الذكاء الاصطناعي مع تصنيف المخاطر، وحوكمة النماذج وفق نظام متوافق مع ISO/IEC 42001 وأي قواعد وطنية منطبقة.
+For each transfer, put the required mechanism in place (adequacy, standard contractual clauses, binding rules or certification) and document a transfer risk assessment where required.|تطبيق الآلية المطلوبة لكل عملية نقل (الكفاية أو البنود التعاقدية القياسية أو القواعد الملزمة أو الشهادة) وتوثيق تقييم مخاطر النقل عند الاقتضاء.
+Appoint the DPO with a formal document setting scope, effective date, authority, reporting line and independence; publish contact details and notify regulators where required.|تعيين مسؤول حماية البيانات بوثيقة رسمية تحدد النطاق وتاريخ السريان والصلاحية والتبعية والاستقلالية، ونشر بيانات التواصل وإشعار الجهات التنظيمية عند الاقتضاء.
+Adopt a RoPA maintenance procedure requiring completion by all departments, inclusion of processors, and linkage of sources, systems, purposes, legal bases, disclosures, transfers and retention.|اعتماد إجراء لتحديث السجل يلزم جميع الإدارات بإكماله ويشمل جهات المعالجة ويربط المصادر والأنظمة والأغراض والمسوغات والإفصاح والنقل والاحتفاظ.
