@@ -5,6 +5,7 @@ import http from "node:http";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { FIRMS, LAW, MIXES } from "./oracle.mjs";
+import { QUESTIONS } from "./questions.mjs";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const root = new URL("../..", import.meta.url).pathname, TYPES = { html: "text/html", json: "application/json", js: "text/javascript", mjs: "text/javascript" };
 const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split("?")[0]); const f = path.join(root, "prototype", path.normalize(u === "/" ? "index.html" : u)); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { "content-type": TYPES[f.split(".").pop()] || "text/plain" }); r.end(fs.readFileSync(f)); }).listen(0);
@@ -114,10 +115,14 @@ await Promise.all([0, 1, 2, 3].map(async () => {
     errs.forEach((e) => r.F.push(["bug", "browser error: " + e])); out.push({ id: j.id, ...r });
   }
 }));
+// Portal questions pasted into a self-assessment must land on the right law area.
+const qp = await br.newPage(); await qp.goto("http://localhost:" + srv.address().port); await qp.waitForFunction(() => { try { return !!X && !!AL; } catch { return false; } });
+const wrong = (await qp.evaluate((q) => q.map(([t, n]) => [t, n, mapQuestion(t)]), QUESTIONS)).filter(([, n, r]) => r[0] !== n);
+console.log(`${QUESTIONS.length - wrong.length} of ${QUESTIONS.length} regulator questions mapped to the right area`); wrong.forEach((w) => console.log("  ", JSON.stringify(w)));
 await br.close(); srv.close();
 out.sort((a, b) => jobs.findIndex((j) => j.id === a.id) - jobs.findIndex((j) => j.id === b.id));
 const by = {}; out.forEach((o) => o.F.forEach(([k, m]) => ((by[k + ": " + m] ||= []).push(o.id))));
 console.log(`${out.filter((o) => !o.F.length).length} of ${out.length} tests passed`);
 Object.entries(by).sort((a, b) => b[1].length - a[1].length).slice(0, 60).forEach(([m, l]) => console.log(String(l.length).padStart(4), m.slice(0, 260), l.length < 3 ? "[" + l.join("; ") + "]" : ""));
 if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify(out, null, 1));
-process.exit(out.every((o) => !o.F.length) ? 0 : 1);
+process.exit(out.every((o) => !o.F.length) && !wrong.length ? 0 : 1);

@@ -8,8 +8,8 @@ Each script is loaded with a subresource integrity hash, so a changed file is re
 |---|---|---|
 | `docx-8.5.0.umd.js` | docx 8.5.0 | MIT |
 | `xlsx-0.20.3.full.min.js` | xlsx (SheetJS) 0.20.3, from cdn.sheetjs.com | Apache-2.0 |
-| `jspdf-2.5.1.umd.min.js` | jspdf 2.5.1 | MIT |
-| `jspdf-autotable-3.8.2.min.js` | jspdf-autotable 3.8.2 | MIT |
+| `jspdf-4.2.1.umd.min.js` | jspdf 4.2.1 | MIT |
+| `jspdf-autotable-5.0.9.min.js` | jspdf-autotable 5.0.9 | MIT |
 | `jszip-3.10.1.min.js` | jszip 3.10.1 | MIT (dual MIT/GPL-3.0) |
 | `pdfjs-6.5.438.legacy.min.mjs`, `pdfjs-6.5.438.legacy.worker.min.mjs` | pdfjs-dist 6.5.438 (legacy build, ES modules) | Apache-2.0 |
 | `fonts.css`, `fonts/*.woff2` | @fontsource/plus-jakarta-sans 5.2.8 (Latin, Latin Extended) | SIL OFL 1.1 |

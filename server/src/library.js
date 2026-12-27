@@ -14,6 +14,7 @@ export const atlas = read("regs.json");
 export const changes = read("changes.json");
 export const alignment = read("alignment.json");
 const items = globalThis.DPW_LIB.items(methodology, read("obligations.json"), alignment);
-export const entries = new Map(items.map((i) => [i.key, sha256(i.ref + "\n" + i.text)]));
+export const wording = (ref, text) => sha256(ref + "\n" + text);
+export const entries = new Map(items.map((i) => [i.key, wording(i.ref, i.text)]));
 export const lawChangesFor = (state) => globalThis.DPW_LIB.changes(state, atlas, changes, alignment);
 export const prompts = globalThis.DPW_PROMPTS;

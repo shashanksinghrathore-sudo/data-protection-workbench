@@ -1,5 +1,7 @@
 // Two-step sign-in, single sign-on, malware scanning, key rotation, library approvals and law changes.
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import http from "node:http";
@@ -200,6 +202,9 @@ describe("malware scanning and key rotation", () => {
 
 describe("library approvals and law changes", () => {
   const KEYA = "CITE|1|SA";
+  const web = (f) => JSON.parse(readFileSync(new URL("../../web/" + f, import.meta.url), "utf8"));
+  const found = globalThis.DPW_LIB.items(web("methodology.json"), web("obligations.json"), web("alignment.json")).find((i) => i.key === KEYA);
+  const ITEMA = { key: KEYA, ref: found.ref, text: found.text };
   test("only a named reviewer can approve, and the record says who, what and when", async () => {
     const a = ids.a;
     assert.ok(entries.has(KEYA));
@@ -210,9 +215,10 @@ describe("library approvals and law changes", () => {
     await pool.query("UPDATE users SET mfa_enabled_at = now() WHERE id = $1", [ids.cons]);
     await pool.query("INSERT INTO sessions (token_hash, user_id, expires_at) VALUES ($1,$2, now() + interval '1 hour')", [crypto.createHash("sha256").update("t").digest("hex"), ids.cons]);
     const c = client(); c.jar.dpw_sid = "t"; ids.c = c;
-    assert.equal((await c.post("/api/library/approvals", { key: KEYA, action: "approve" })).status, 400, "a qualification is needed");
+    assert.equal((await c.post("/api/library/approvals", { ...ITEMA, action: "approve" })).status, 400, "a qualification is needed");
     assert.equal((await c.post("/api/library/approvals", { key: "nope", action: "approve", qualification: "Counsel" })).status, 404);
-    assert.equal((await c.post("/api/library/approvals", { key: KEYA, action: "approve", qualification: "Counsel" })).status, 200);
+    assert.equal((await c.post("/api/library/approvals", { ...ITEMA, text: "Older wording", action: "approve", qualification: "Counsel" })).status, 409, "only the wording on screen can be approved");
+    assert.equal((await c.post("/api/library/approvals", { ...ITEMA, action: "approve", qualification: "Counsel" })).status, 200);
     const l = (await c.get("/api/library/approvals")).body; assert.equal(l.approvals.length, 1);
     assert.equal(l.approvals[0].name, "cons@x.test"); assert.equal(l.approvals[0].current, true); assert.ok(l.approvals[0].at);
     await pool.query("UPDATE library_approvals SET text_hash = 'old'");
@@ -231,6 +237,10 @@ describe("library approvals and law changes", () => {
     assert.equal((await ids.c.post("/api/actions/law-flags", { orgId: orgB, items: [{ ref: "C01", note: "n" }] })).status, 403);
     assert.equal((await ids.c.post("/api/actions/law-flags", { orgId: orgA, items: [{ ref: "C01", note: "New rule" }] })).body.flagged, 1);
     const act = (await ids.c.get("/api/actions?org=" + orgA)).body.actions[0]; assert.equal(act.lawFlag, "New rule");
+    await ids.c.post("/api/actions/law-flags", { orgId: orgA, items: [{ ref: "C01", note: "Second rule" }] });
+    await ids.c.post("/api/actions/law-flags", { orgId: orgA, items: [{ ref: "C01", note: "Second rule" }] });
+    assert.equal((await ids.c.get("/api/actions?org=" + orgA)).body.actions[0].lawFlag, "New rule; Second rule", "an unchecked flag is kept");
+    assert.equal((await ids.c.post("/api/actions/law-flags", { orgId: orgA, items: [{ ref: "C01", note: "" }] })).status, 400);
     assert.equal((await ids.c.patch("/api/actions/" + act.id, { clearLawFlag: true })).body.action.lawFlag, "");
   });
   test("the rate limit is shared between app instances", async () => {
@@ -238,5 +248,34 @@ describe("library approvals and law changes", () => {
     const s2 = createApp({ pool, cfg, storage }).listen(0); let last;
     for (let i = 0; i < 41; i++) last = await client().call("POST", (i % 2 ? base : `http://localhost:${s2.address().port}`) + "/api/auth/login", { email: "no@x.test", password: "x" });
     s2.close(); assert.equal(last.status, 429); assert.ok(last.headers.get("retry-after"));
+  });
+});
+
+describe("first sign-in and recovery", () => {
+  test("a brand-new staff member can set up two-step sign-in, then accept the terms, then work", async () => {
+    await pool.query("DELETE FROM rate_limits");
+    const id = await addUser("new.staff@x.test", "consultant");
+    await pool.query("UPDATE users SET terms_version = NULL WHERE id = $1", [id]);
+    const c = await login("new.staff@x.test");
+    assert.equal((await c.get("/api/orgs")).body.error, "mfa_setup_required");
+    const s = await c.post("/api/auth/mfa/setup", { password: PW }); assert.equal(s.status, 200, s.text);
+    assert.equal((await c.post("/api/auth/mfa/enable", { code: code(s.body.secret, stepNow()) })).status, 200);
+    assert.equal((await c.get("/api/orgs")).body.error, "terms_required");
+    assert.equal((await c.post("/api/auth/terms", { version: cfg.termsVersion, accept: true })).status, 200);
+    assert.equal((await c.get("/api/orgs")).status, 200);
+  });
+  test("create-admin lets back in an admin who lost the second step", async () => {
+    const id = await addUser("lost@x.test", "platform_admin");
+    await pool.query("UPDATE users SET mfa_enabled_at = now(), mfa_secret = 'x', mfa_recovery = '{a}' WHERE id = $1", [id]);
+    execFileSync(process.execPath, ["scripts/create-admin.js", "lost@x.test"], { env: { ...process.env, DATABASE_URL: DB } });
+    const u = (await pool.query("SELECT mfa_enabled_at, mfa_secret, mfa_recovery FROM users WHERE id = $1", [id])).rows[0];
+    assert.deepEqual([u.mfa_enabled_at, u.mfa_secret, u.mfa_recovery], [null, null, []]);
+  });
+  test("erasing a reviewer removes their name and ends their approvals", async () => {
+    const id = await addUser("rev@x.test", "consultant");
+    await pool.query("INSERT INTO library_approvals (entry_key, text_hash, approver_id, approver_name, qualification) VALUES ('AI|AI-1','h',$1,'Rev Name','Counsel')", [id]);
+    assert.equal((await ids.a.call("DELETE", "/api/users/" + id)).status, 200);
+    const a = (await pool.query("SELECT approver_name, withdrawn_at FROM library_approvals WHERE approver_id = $1", [id])).rows[0];
+    assert.equal(a.approver_name, "Erased user"); assert.ok(a.withdrawn_at);
   });
 });

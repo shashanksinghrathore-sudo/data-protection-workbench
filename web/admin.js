@@ -109,7 +109,7 @@
         $("#law").innerHTML = r.assessments.map((a) => `<tr><td><b>${esc(a.orgName)}</b></td><td><a href="/?a=${a.id}#sT-watch">${esc(a.name)}</a></td><td>${a.changes ? `<b>${a.changes}</b> to review<br><span class="sub">${a.items.slice(0, 5).map((i) => esc(i.name + " (" + i.type + ")")).join("; ")}${a.changes > 5 ? "; …" : ""}</span>` : "None"}</td></tr>`).join("") || '<tr><td colspan="3">No assessments yet.</td></tr>';
       }
       if (t.dataset.erase) {
-        if (!t.dataset.armed) { t.dataset.armed = 1; t.textContent = "Confirm erase"; return; }
+        if (!t.dataset.armed) { t.dataset.armed = 1; t.textContent = S.users.find((x) => x.id === t.dataset.erase)?.canApprove ? "Confirm erase (their library approvals lapse)" : "Confirm erase"; return; }
         const u = S.users.find((x) => x.id === t.dataset.erase);
         await api("DELETE", "/api/users/" + t.dataset.erase);
         msg(`Account erased: the name and email of ${esc(u ? u.email : "the user")} are removed and the account can no longer sign in. Its anonymised activity stays in the audit trail.`, true, true);

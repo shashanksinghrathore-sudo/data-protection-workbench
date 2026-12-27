@@ -2,7 +2,7 @@
 import { Router } from "express";
 import { z } from "zod";
 import { tx } from "../db.js";
-import { atlas, entries, lawChangesFor } from "../library.js";
+import { atlas, entries, lawChangesFor, wording } from "../library.js";
 import { STAFF, audit, canAccessOrg, visibleOrgIds } from "../security.js";
 
 export function libraryRoutes(pool) {
@@ -19,10 +19,14 @@ export function libraryRoutes(pool) {
     : res.status(403).json({ error: "forbidden", message: "Only a reviewer named by a platform administrator can approve library entries." });
 
   r.post("/library/approvals", reviewer, async (req, res) => {
-    const body = z.object({ key: z.string().max(200), action: z.enum(["approve", "revoke"]), qualification: z.string().trim().max(200).default(""), note: z.string().trim().max(1000).default("") }).safeParse(req.body);
+    const body = z.object({ key: z.string().max(200), action: z.enum(["approve", "revoke"]), qualification: z.string().trim().max(200).default(""), note: z.string().trim().max(1000).default(""),
+      ref: z.string().max(2000).default(""), text: z.string().max(10000).default("") }).safeParse(req.body);
     if (!body.success) return res.status(400).json({ error: "invalid", message: "Invalid request." });
     const b = body.data;
     if (!entries.has(b.key)) return res.status(404).json({ error: "not_found", message: "No such library entry." });
+    // The reviewer approves what was on their screen, which an update may have replaced since.
+    if (b.action === "approve" && wording(b.ref, b.text) !== entries.get(b.key))
+      return res.status(409).json({ error: "wording_changed", message: "The wording has changed since you opened this page. Reload and read it again before approving." });
     if (b.action === "approve" && b.qualification.length < 2) return res.status(400).json({ error: "invalid", message: "Enter your qualification first." });
     if (b.action === "approve" && !req.user.name) return res.status(400).json({ error: "invalid", message: "Your account needs a name before you can approve entries." });
     await tx(pool, async (c) => {
@@ -50,13 +54,14 @@ export function libraryRoutes(pool) {
 
   // Flags the remediation actions a law change touches, when a reviewer works through the changes.
   r.post("/actions/law-flags", async (req, res) => {
-    const body = z.object({ orgId: z.string().uuid(), items: z.array(z.object({ ref: z.string().max(40), note: z.string().max(1000) })).max(200) }).safeParse(req.body);
+    const body = z.object({ orgId: z.string().uuid(), items: z.array(z.object({ ref: z.string().max(40), note: z.string().trim().min(1).max(1000) })).max(200) }).safeParse(req.body);
     if (!body.success) return res.status(400).json({ error: "invalid", message: "Invalid request." });
     if (!(await canAccessOrg(pool, req.user, body.data.orgId))) return res.status(403).json({ error: "forbidden", message: "You do not have access to this organisation." });
     let flagged = 0;
     await tx(pool, async (c) => {
       for (const it of body.data.items) {
-        const { rows } = await c.query("UPDATE remediation_actions SET law_flag = $3, updated_at = now() WHERE org_id = $1 AND source_ref = $2 RETURNING id", [body.data.orgId, it.ref, it.note]);
+        const { rows } = await c.query(// Added to a flag nobody has checked yet, so an earlier change is not lost.
+          `UPDATE remediation_actions SET law_flag = CASE WHEN law_flag = '' THEN $3 WHEN position($3 in law_flag) > 0 THEN law_flag ELSE left(law_flag || '; ' || $3, 4000) END, updated_at = now() WHERE org_id = $1 AND source_ref = $2 RETURNING id`, [body.data.orgId, it.ref, it.note]);
         for (const a of rows) { flagged++; await c.query("INSERT INTO remediation_updates (action_id, user_id, note) VALUES ($1,$2,$3)", [a.id, req.user.id, "Law change to check: " + it.note]); }
       }
     });

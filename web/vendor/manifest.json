@@ -15,16 +15,16 @@
       "licenseFile": "licenses/xlsx-0.20.3.txt"
     },
     "jspdf": {
-      "version": "2.5.1",
-      "npmIntegrity": "sha512-hXObxz7ZqoyhxET78+XR34Xu2qFGrJJ2I2bE5w4SM8eFaFEkW2xcGRVUss360fYelwRSid/jT078kbNvmoW0QA==",
+      "version": "4.2.1",
+      "npmIntegrity": "sha512-YyAXyvnmjTbR4bHQRLzex3CuINCDlQnBqoSYyjJwTP2x9jDLuKDzy7aKUl0hgx3uhcl7xzg32agn5vlie6HIlQ==",
       "license": "MIT",
-      "licenseFile": "licenses/jspdf-2.5.1.txt"
+      "licenseFile": "licenses/jspdf-4.2.1.txt"
     },
     "jspdf-autotable": {
-      "version": "3.8.2",
-      "npmIntegrity": "sha512-zW1ix99/mtR4MbIni7IqvrpfHmuTaICl6iv6wqjRN86Nxtwaw/QtOeDbpXqYSzHIJK9JvgtLM283sc5x+ipkJg==",
+      "version": "5.0.9",
+      "npmIntegrity": "sha512-wIOG2ggjG6Y7qvqjgFACZZeu+oHxoxrhwCn1lTMxjPhojLVVvu2U2yS2srVCYl0CXe6pqiG/jQMIIS0CFn1ssw==",
       "license": "MIT",
-      "licenseFile": "licenses/jspdf-autotable-3.8.2.txt"
+      "licenseFile": "licenses/jspdf-autotable-5.0.9.txt"
     },
     "jszip": {
       "version": "3.10.1",
@@ -56,16 +56,6 @@
       "package": "docx",
       "from": "build/index.umd.js",
       "sha384": "sha384-4xaIisuLEy2lo2HkB2C4rEf7v8jbTb2kuogX6TkuEt9feTWKBSFSOzsqNNbV+sKh"
-    },
-    "jspdf-2.5.1.umd.min.js": {
-      "package": "jspdf",
-      "from": "dist/jspdf.umd.min.js",
-      "sha384": "sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk"
-    },
-    "jspdf-autotable-3.8.2.min.js": {
-      "package": "jspdf-autotable",
-      "from": "dist/jspdf.plugin.autotable.min.js",
-      "sha384": "sha384-fCAW/rDWORTbQXSiB7mOg0QtQ5c+r0f544y6XoKjuVva0nMBlCpNUjiFeG5iMdS3"
     },
     "jszip-3.10.1.min.js": {
       "package": "jszip",
@@ -146,6 +136,16 @@
       "package": "qrcode-generator",
       "from": "qrcode.js",
       "sha384": "sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k"
+    },
+    "jspdf-4.2.1.umd.min.js": {
+      "package": "jspdf",
+      "from": "dist/jspdf.umd.min.js",
+      "sha384": "sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3"
+    },
+    "jspdf-autotable-5.0.9.min.js": {
+      "package": "jspdf-autotable",
+      "from": "dist/jspdf.plugin.autotable.min.js",
+      "sha384": "sha384-A77YsHWitrPuAj8E0AuB033EXzymUxIajnWKPzrrzqFoYYSCEpFennDUjMG2R1L3"
     }
   }
 }

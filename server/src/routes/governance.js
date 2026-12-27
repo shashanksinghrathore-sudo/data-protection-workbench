@@ -102,6 +102,8 @@ export function governanceRoutes(pool, cfg, storage) {
       // Keep the row so the audit trail and remediation history still hold together, but remove who it was.
       await c.query(`UPDATE users SET email = $2, name = '', password_hash = $3, disabled = true, must_change_password = true,
                        failed_logins = 0, locked_until = NULL, last_login_at = NULL, mfa_secret = NULL, mfa_enabled_at = NULL, mfa_recovery = '{}', sso_subject = NULL, can_approve = false WHERE id = $1`, [t.id, `erased-${t.id}@erased.invalid`, hash]);
+      // An approval needs a named reviewer: remove the name and let their approvals lapse, to be given again.
+      await c.query("UPDATE library_approvals SET approver_name = 'Erased user', qualification = '', note = '', withdrawn_at = COALESCE(withdrawn_at, now()) WHERE approver_id = $1", [t.id]);
       await c.query("DELETE FROM sessions WHERE user_id = $1", [t.id]);
       await c.query("DELETE FROM consultant_access WHERE user_id = $1", [t.id]);
       await c.query("UPDATE remediation_actions SET owner_name = '' WHERE owner_user_id = $1", [t.id]);

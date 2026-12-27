@@ -28,8 +28,8 @@
     const r = await api("GET", "/api/library/approvals");
     APPR = Object.fromEntries(r.approvals.map((a) => [a.key, Object.assign(a, { date: new Date(a.at).toLocaleDateString("en-GB", { dateStyle: "medium" }) })]));
   };
-  H.approve = async (key, action, qualification, note) => { await api("POST", "/api/library/approvals", { key, action, qualification, note }); await H.loadApprovals(); toast(action === "approve" ? "Approval recorded" : "Approval withdrawn"); };
-  H.flagActions = async (items) => { if (H.orgId && items.length && !S.example) try { await api("POST", "/api/actions/law-flags", { orgId: H.orgId, items }); } catch (e) { toast(e.message); } };
+  H.approve = async (item, action, qualification, note) => { await api("POST", "/api/library/approvals", { key: item.key, ref: item.ref, text: item.text, action, qualification, note }); await H.loadApprovals(); toast(action === "approve" ? "Approval recorded" : "Approval withdrawn"); };
+  H.flagActions = async (items) => { if (H.orgId && items.length && !S.example) await api("POST", "/api/actions/law-flags", { orgId: H.orgId, items }); };
   const domReady = new Promise((r) => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", r) : r()));
 
   window.DPW_READY = (async function () {

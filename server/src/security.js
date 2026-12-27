@@ -103,7 +103,7 @@ export function requireUser(req, res, next) {
   if (req.user.mfa_missing && !/^\/api\/auth\/(password|logout|me|mfa\/(setup|enable))$/.test(req.originalUrl.split("?")[0]))
     return res.status(403).json({ error: "mfa_setup_required", message: "Set up two-step sign-in first." });
   // Until the current terms of use and privacy notice are accepted, only the sign-in routes work.
-  if (!req.user.terms_ok && !/^\/api\/auth\/(password|logout|me|terms)$/.test(req.originalUrl.split("?")[0]))
+  if (!req.user.terms_ok && !/^\/api\/auth\/(password|logout|me|terms|mfa\/(setup|enable))$/.test(req.originalUrl.split("?")[0]))
     return res.status(403).json({ error: "terms_required", message: "Accept the terms of use and privacy notice first." });
   next();
 }
