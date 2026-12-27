@@ -17,6 +17,14 @@
 - Export and file-reading libraries and the font served from the app (`web/vendor/`), with
   subresource integrity, a manifest, licences and a verification check; CSP limited to the app's own origin
 
+## 0.2.2: legal controls
+- Breach notification pack for any jurisdiction: a deadline and a form for each regulator in scope
+- Terms of use and privacy notice pages, accepted (with version) before first use
+- Organisation export and deletion with certificate; user erasure; own-data download
+- AI reading needs the client's recorded written authorisation
+- Audit trail retention; stronger not-legal-advice statement and reviewer line on every export
+- Draft DPA, sub-processor list, retention schedule, incident runbook, AI authorisation and the Workbench's own RoPA and DPIA (`docs/legal/`)
+
 ## 0.3: ready for a pilot client
 - Upgrade SheetJS and pdf.js past their published advisories (SECURITY.md, gap 1)
 - Invitation emails with one-time links; password reset by email; due-date reminders by email

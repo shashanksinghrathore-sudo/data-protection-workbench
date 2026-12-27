@@ -39,7 +39,7 @@ function client() {
   };
 }
 async function addUser(email, role, orgId = null) {
-  const { rows } = await pool.query("INSERT INTO users (email, name, role, org_id, password_hash, must_change_password) VALUES ($1,$1,$2,$3,$4,false) RETURNING id", [email, role, orgId, await hashPassword(PW)]);
+  const { rows } = await pool.query("INSERT INTO users (email, name, role, org_id, password_hash, must_change_password, terms_version) VALUES ($1,$1,$2,$3,$4,false,$5) RETURNING id", [email, role, orgId, await hashPassword(PW), loadConfig().termsVersion]);
   return rows[0].id;
 }
 async function signedIn(email) { const c = client(); const r = await c.post("/api/auth/login", { email, password: PW }); assert.equal(r.status, 200, r.text); return c; }

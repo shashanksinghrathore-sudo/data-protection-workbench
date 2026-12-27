@@ -2,6 +2,7 @@ import { createApp } from "./app.js";
 import { loadConfig } from "./config.js";
 import { createPool } from "./db.js";
 import { migrate } from "./migrate.js";
+import { pruneRetention } from "./retention.js";
 import { createStorage } from "./storage.js";
 
 const cfg = loadConfig();
@@ -17,6 +18,11 @@ if (cfg.evidence.dir || cfg.evidence.key) storage = createStorage({ dir: cfg.evi
 const server = createApp({ pool, cfg, storage }).listen(cfg.port, () => {
   console.log(`Data Protection Workbench listening on :${cfg.port} (data region ${cfg.dataRegion}, AI ${cfg.ai.enabled ? "on" : "off"}, evidence ${storage ? "on" : "off"})`);
 });
+
+// Retention: prune old audit entries and expired sessions at start-up and then daily.
+const prune = () => pruneRetention(pool, cfg).then((r) => { if (r.auditDeleted || r.sessionsDeleted) console.log("Retention:", r); }).catch((e) => console.error("Retention failed:", e.message));
+prune();
+setInterval(prune, 24 * 3600 * 1000).unref();
 
 const stop = () => server.close(() => pool.end().then(() => process.exit(0)));
 process.on("SIGTERM", stop);

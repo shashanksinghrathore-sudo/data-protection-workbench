@@ -63,7 +63,18 @@ export function authRoutes(pool, cfg) {
   });
 
   r.get("/me", requireUser, (req, res) => {
-    res.json({ user: publicUser(req.user), region: cfg.dataRegion, ai: cfg.ai.enabled, evidence: !!cfg.evidenceOn });
+    res.json({ user: publicUser(req.user), region: cfg.dataRegion, ai: cfg.ai.enabled, evidence: !!cfg.evidenceOn,
+      termsVersion: cfg.termsVersion, termsAccepted: !!req.user.terms_ok });
+  });
+
+  // Acceptance of the terms of use and privacy notice, recorded with the version accepted.
+  r.post("/terms", requireUser, async (req, res) => {
+    const body = z.object({ version: z.string().max(40), accept: z.literal(true) }).safeParse(req.body);
+    if (!body.success || body.data.version !== cfg.termsVersion)
+      return res.status(400).json({ error: "invalid", message: "Accept the current version of the terms of use and privacy notice." });
+    await pool.query("UPDATE users SET terms_version = $2, terms_accepted_at = now() WHERE id = $1", [req.user.id, cfg.termsVersion]);
+    await audit(pool, req, "terms_accepted", { orgId: req.user.org_id, target: req.user.id, detail: { version: cfg.termsVersion } });
+    res.json({ ok: true });
   });
 
   r.post("/password", requireUser, async (req, res) => {

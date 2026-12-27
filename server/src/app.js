@@ -7,6 +7,7 @@ import { aiRoutes } from "./routes/ai.js";
 import { assessmentRoutes } from "./routes/assessments.js";
 import { authRoutes } from "./routes/auth.js";
 import { evidenceRoutes } from "./routes/evidence.js";
+import { governanceRoutes } from "./routes/governance.js";
 import { remediationRoutes } from "./routes/remediation.js";
 import { csrfGuard, requireUser, sessionMiddleware } from "./security.js";
 
@@ -54,6 +55,7 @@ export function createApp({ pool, cfg, aiClient, storage } = {}) {
   api.use("/ai", aiRoutes(pool, cfg, { client: aiClient }));
   api.use("/", evidenceRoutes(pool, storage));
   api.use("/", remediationRoutes(pool));
+  api.use("/", governanceRoutes(pool, cfg, storage));
   api.use("/", adminRoutes(pool, cfg));
   api.use((_req, res) => res.status(404).json({ error: "not_found", message: "Unknown API route." }));
   // eslint-disable-next-line no-unused-vars

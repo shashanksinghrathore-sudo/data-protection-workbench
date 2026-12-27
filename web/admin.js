@@ -11,6 +11,7 @@
     const data = await res.json().catch(() => ({}));
     if (res.status === 401) { location.href = "/login.html?next=/admin.html"; throw new Error("Sign in first."); }
     if (res.status === 403 && data.error === "password_change_required") { location.href = "/login.html?change=1"; throw new Error(data.message); }
+    if (res.status === 403 && data.error === "terms_required") { location.href = "/login.html?terms=1&next=" + encodeURIComponent(location.pathname + location.search); throw new Error(data.message); }
     if (!res.ok) throw new Error(data.message || "Request failed.");
     return data;
   }
@@ -37,7 +38,8 @@
       : "Organisations you have access to.";
     const consultants = S.users.filter((u) => u.role === "consultant");
     $("#orgs").innerHTML = S.orgs.map((o) => `<tr><td><b>${esc(o.name)}</b>${pa && consultants.length ? `<br><span class="sub">Consultants: ${consultants.map((c) => `<label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-assign="${o.id}" data-user="${c.id}" ${c.assignedOrgs.includes(o.id) ? "checked" : ""}> ${esc(c.name || c.email)}</label>`).join(" ")}</span>` : ""}</td>
-      <td>${esc(o.dataRegion)}</td><td>${pa ? `<label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-ai="${o.id}" ${o.aiEnabled ? "checked" : ""}> Allowed</label>` : (o.aiEnabled ? "Allowed" : "Off")}</td><td></td></tr>`).join("") || '<tr><td colspan="4">No organisations yet.</td></tr>';
+      <td>${esc(o.dataRegion)}</td><td>${pa ? `<label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-ai="${o.id}" ${o.aiEnabled ? "checked" : ""}> Allowed</label>` : (o.aiEnabled ? "Allowed" : "Off")}${o.aiEnabled && o.aiAuthorisation ? `<br><span class="sub">Authorisation: ${esc(o.aiAuthorisation)}${o.aiAuthorisedAt ? ", " + new Date(o.aiAuthorisedAt).toLocaleDateString("en-GB", { dateStyle: "medium" }) : ""}</span>` : ""}</td>
+      <td>${pa || S.me.role === "client_admin" ? `<a class="btn sm" href="/api/orgs/${o.id}/export" download>Export data</a>` : ""}${pa ? ` <button class="btn sm" type="button" data-delorg="${o.id}">Delete…</button>` : ""}</td></tr>`).join("") || '<tr><td colspan="4">No organisations yet.</td></tr>';
     // User form
     $("#u-role").innerHTML = MANAGES[S.me.role].map((r) => `<option value="${r}">${esc(ROLE[r])}</option>`).join("");
     $("#u-org").innerHTML = S.orgs.map((o) => `<option value="${o.id}">${esc(o.name)}</option>`).join("");
@@ -48,7 +50,7 @@
       return `<tr><td><b>${esc(u.name || u.email)}</b><br><span class="sub">${esc(u.email)}</span>${u.disabled ? ' <span class="tag">Disabled</span>' : ""}${u.mustChangePassword ? ' <span class="tag">Temporary password</span>' : ""}</td>
         <td>${esc(ROLE[u.role])}</td><td>${esc(u.orgId ? orgName(u.orgId) : u.role === "consultant" ? u.assignedOrgs.map(orgName).join(", ") || "None assigned" : "All")}</td>
         <td>${u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "Never"}</td>
-        <td>${can ? `<button class="btn sm" data-reset="${u.id}" type="button">Reset password</button> <button class="btn sm" data-disable="${u.id}" data-v="${u.disabled ? "0" : "1"}" type="button">${u.disabled ? "Enable" : "Disable"}</button>` : ""}</td></tr>`;
+        <td>${can ? `<button class="btn sm" data-reset="${u.id}" type="button">Reset password</button> <button class="btn sm" data-disable="${u.id}" data-v="${u.disabled ? "0" : "1"}" type="button">${u.disabled ? "Enable" : "Disable"}</button> <button class="btn sm" data-erase="${u.id}" type="button">Erase</button>` : ""}</td></tr>`;
     }).join("");
     $("#a-org").innerHTML = (pa ? '<option value="">All organisations</option>' : "") + S.orgs.map((o) => `<option value="${o.id}">${esc(o.name)}</option>`).join("");
   }
@@ -73,7 +75,16 @@
   document.addEventListener("change", async (e) => {
     const t = e.target;
     try {
-      if (t.dataset.ai) { await api("PATCH", "/api/orgs/" + t.dataset.ai, { aiEnabled: t.checked }); }
+      if (t.dataset.ai) {
+        // AI reading sends document text outside the deployment: record the client's written authorisation.
+        let aiAuthorisation;
+        if (t.checked) {
+          aiAuthorisation = prompt("AI reading sends document text to the AI provider, outside this deployment's country. Enter the reference of the client's written authorisation (for example the signed letter or contract clause):", "");
+          if (!aiAuthorisation || aiAuthorisation.trim().length < 3) { t.checked = false; return; }
+        }
+        await api("PATCH", "/api/orgs/" + t.dataset.ai, t.checked ? { aiEnabled: true, aiAuthorisation: aiAuthorisation.trim() } : { aiEnabled: false });
+        S.orgs = (await api("GET", "/api/orgs")).orgs; render();
+      }
       if (t.dataset.assign) { await api(t.checked ? "PUT" : "DELETE", `/api/orgs/${t.dataset.assign}/consultants/${t.dataset.user}`); S.users = (await api("GET", "/api/users")).users; render(); }
     } catch (err) { alert(err.message); t.checked = !t.checked; }
   });
@@ -85,6 +96,22 @@
         const r = await api("PATCH", "/api/users/" + t.dataset.reset, { resetPassword: true });
         msg(`Password reset for ${esc(r.user.email)}. Temporary password (shown once): <code>${esc(r.temporaryPassword)}</code>`, true, true);
         S.users = (await api("GET", "/api/users")).users; render();
+      }
+      if (t.dataset.erase) {
+        if (!t.dataset.armed) { t.dataset.armed = 1; t.textContent = "Confirm erase"; return; }
+        const u = S.users.find((x) => x.id === t.dataset.erase);
+        await api("DELETE", "/api/users/" + t.dataset.erase);
+        msg(`Account erased: the name and email of ${esc(u ? u.email : "the user")} are removed and the account can no longer sign in. Its anonymised activity stays in the audit trail.`, true, true);
+        S.users = (await api("GET", "/api/users")).users; render();
+      }
+      if (t.dataset.delorg) {
+        const o = S.orgs.find((x) => x.id === t.dataset.delorg);
+        const typed = prompt(`This permanently deletes ${o.name}: its users, assessments, evidence files and remediation records. Export the data first if the client wants it returned.\n\nType the organisation's name to confirm:`, "");
+        if (typed === null) return;
+        const r = await api("DELETE", "/api/orgs/" + o.id, { confirm: typed });
+        const c = r.certificate;
+        msg(`Deleted ${esc(o.name)} on ${esc(new Date(c.deletedAt).toLocaleString("en-GB"))}: ${c.users} users, ${c.assessments} assessments, ${c.evidenceFiles} evidence files, ${c.remediationActions} remediation actions. <a href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(c, null, 1))}" download="deletion_certificate.json">Download the deletion certificate</a>`, true, true);
+        S.orgs = (await api("GET", "/api/orgs")).orgs; S.users = (await api("GET", "/api/users")).users; render();
       }
       if (t.dataset.disable) { await api("PATCH", "/api/users/" + t.dataset.disable, { disabled: t.dataset.v === "1" }); S.users = (await api("GET", "/api/users")).users; render(); }
       if (t.id === "b-audit") {

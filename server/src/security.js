@@ -64,7 +64,7 @@ export function sessionMiddleware(pool, cfg) {
     if (!token) return next();
     try {
       const { rows } = await pool.query(
-        `SELECT u.id, u.org_id, u.email, u.name, u.role, u.must_change_password, s.token_hash,
+        `SELECT u.id, u.org_id, u.email, u.name, u.role, u.must_change_password, u.terms_version, s.token_hash,
                 o.name AS org_name, o.data_region, o.ai_enabled
            FROM sessions s JOIN users u ON u.id = s.user_id
            LEFT JOIN organisations o ON o.id = u.org_id
@@ -73,6 +73,7 @@ export function sessionMiddleware(pool, cfg) {
       );
       if (rows[0]) {
         req.user = rows[0];
+        req.user.terms_ok = !cfg.termsVersion || rows[0].terms_version === cfg.termsVersion;
         pool.query("UPDATE sessions SET last_seen_at = now() WHERE token_hash = $1", [rows[0].token_hash]).catch(() => {});
       }
       next();
@@ -97,6 +98,9 @@ export function requireUser(req, res, next) {
   // A user with a temporary password may only change it or sign out.
   if (req.user.must_change_password && !/^\/api\/auth\/(password|logout|me)$/.test(req.originalUrl.split("?")[0]))
     return res.status(403).json({ error: "password_change_required", message: "Choose a new password first." });
+  // Until the current terms of use and privacy notice are accepted, only the sign-in routes work.
+  if (!req.user.terms_ok && !/^\/api\/auth\/(password|logout|me|terms)$/.test(req.originalUrl.split("?")[0]))
+    return res.status(403).json({ error: "terms_required", message: "Accept the terms of use and privacy notice first." });
   next();
 }
 

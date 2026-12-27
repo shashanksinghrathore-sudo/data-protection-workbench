@@ -37,6 +37,15 @@
 **Audit**
 - Sign-ins (including failures), account and organisation changes, consultant assignments, assessment creation, saved versions, archiving and AI use are logged with user, organisation, time and IP.
 - Assessment content and AI prompts are never logged.
+- Entries older than `AUDIT_RETENTION_DAYS` (default 730) are deleted daily, with expired sessions.
+
+**Data rights and the end of a contract**
+- Every user must accept the current terms of use and privacy notice (`TERMS_VERSION`) before using the API; the version and time are recorded.
+- A user can download their own account data (`/api/me/data`).
+- Admins can erase a user: name, email and IP addresses are removed, sign-in is disabled and sessions end; the anonymised activity record stays.
+- A platform admin or the client admin can export everything an organisation holds as a ZIP, evidence decrypted (`/api/orgs/:id/export`).
+- A platform admin can delete an organisation after typing its name: all its records and evidence files are removed, its audit entries keep only the action and time, and a deletion certificate is returned.
+- AI reading cannot be switched on without a recorded reference to the client's written authorisation.
 
 ## Known gaps, in priority order
 

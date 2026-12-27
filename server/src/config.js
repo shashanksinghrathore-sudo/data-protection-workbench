@@ -17,6 +17,11 @@ export function loadConfig(overrides = {}) {
     // Secure cookies need HTTPS. Leave on in production; turn off only for local http development.
     cookieSecure: env.COOKIE_SECURE !== "false",
     sessionHours: Number(env.SESSION_HOURS || 12),
+    // Version of the terms of use and privacy notice (web/terms.html, web/privacy.html). Change it when
+    // either text changes: every user is asked to accept the new version at their next sign-in.
+    termsVersion: env.TERMS_VERSION || "2026-12-27",
+    // Audit entries are kept this many days, then deleted (docs/legal/RETENTION_SCHEDULE.md).
+    auditRetentionDays: Number(env.AUDIT_RETENTION_DAYS || 730),
     trustProxy: env.TRUST_PROXY || "loopback",
     ai: {
       // AI document reading is off unless a provider key is configured AND the organisation allows it.

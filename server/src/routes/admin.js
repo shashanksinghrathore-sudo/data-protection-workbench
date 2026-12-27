@@ -26,7 +26,7 @@ export function adminRoutes(pool, cfg) {
     const { rows } = ids === null
       ? await pool.query("SELECT * FROM organisations ORDER BY name")
       : await pool.query("SELECT * FROM organisations WHERE id = ANY($1) ORDER BY name", [ids]);
-    res.json({ orgs: rows.map((o) => ({ id: o.id, name: o.name, dataRegion: o.data_region, aiEnabled: o.ai_enabled, createdAt: o.created_at })) });
+    res.json({ orgs: rows.map((o) => ({ id: o.id, name: o.name, dataRegion: o.data_region, aiEnabled: o.ai_enabled, aiAuthorisation: o.ai_authorisation, aiAuthorisedAt: o.ai_authorised_at, createdAt: o.created_at })) });
   });
 
   r.post("/orgs", requireRole("platform_admin"), async (req, res) => {
@@ -43,11 +43,20 @@ export function adminRoutes(pool, cfg) {
 
   r.patch("/orgs/:id", requireRole("platform_admin"), async (req, res) => {
     const id = uuid.safeParse(req.params.id);
-    const body = z.object({ name: z.string().trim().min(1).max(200).optional(), aiEnabled: z.boolean().optional() }).safeParse(req.body);
+    const body = z.object({ name: z.string().trim().min(1).max(200).optional(), aiEnabled: z.boolean().optional(), aiAuthorisation: z.string().trim().max(500).optional() }).safeParse(req.body);
     if (!id.success || !body.success) return res.status(400).json({ error: "invalid", message: "Invalid request." });
+    // AI reading sends document text to the model provider, outside the deployment: it needs the
+    // client's written authorisation, recorded here (a reference to the signed letter or contract clause).
+    const auth = body.data.aiEnabled ? (body.data.aiAuthorisation || "") : null;
+    if (body.data.aiEnabled && auth.length < 3)
+      return res.status(400).json({ error: "authorisation_required", message: "Record the client's written authorisation (for example the reference of the signed letter) before allowing AI reading." });
     const { rows } = await pool.query(
-      "UPDATE organisations SET name = COALESCE($2, name), ai_enabled = COALESCE($3, ai_enabled) WHERE id = $1 RETURNING *",
-      [id.data, body.data.name ?? null, body.data.aiEnabled ?? null]
+      `UPDATE organisations SET name = COALESCE($2, name), ai_enabled = COALESCE($3, ai_enabled),
+              ai_authorisation = CASE WHEN $3 IS TRUE THEN $4 WHEN $3 IS FALSE THEN '' ELSE ai_authorisation END,
+              ai_authorised_at = CASE WHEN $3 IS TRUE THEN now() WHEN $3 IS FALSE THEN NULL ELSE ai_authorised_at END,
+              ai_authorised_by = CASE WHEN $3 IS TRUE THEN $5::uuid WHEN $3 IS FALSE THEN NULL ELSE ai_authorised_by END
+        WHERE id = $1 RETURNING *`,
+      [id.data, body.data.name ?? null, body.data.aiEnabled ?? null, auth, req.user.id]
     );
     if (!rows[0]) return res.status(404).json({ error: "not_found", message: "No such organisation." });
     await audit(pool, req, "org_updated", { orgId: id.data, target: id.data, detail: body.data });
