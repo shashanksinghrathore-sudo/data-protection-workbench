@@ -17,6 +17,7 @@
     try { data = await res.json(); } catch (_) { /* empty */ }
     if (res.status === 401) { location.href = "/login.html?next=" + encodeURIComponent(location.pathname + location.hash); throw new Error("unauthenticated"); }
     if (res.status === 403 && data && data.error === "password_change_required") { location.href = "/login.html?change=1"; throw new Error("password"); }
+    if (res.status === 403 && data && data.error === "terms_required") { location.href = "/login.html?terms=1&next=" + encodeURIComponent(location.pathname + location.hash); throw new Error("terms"); }
     if (!res.ok) { const e = new Error((data && data.message) || "Request failed"); e.status = res.status; e.code = data && data.error; e.data = data; throw e; }
     return data;
   }
@@ -192,7 +193,7 @@
     const admin = ["platform_admin", "consultant", "client_admin"].includes(H.me.role);
     bar.innerHTML = `${staff && H.orgs.length ? `<label>Client <select id="dpw-org">${H.orgs.map((o) => `<option value="${o.id}" ${o.id === H.orgId ? "selected" : ""}>${esc(o.name)}</option>`).join("")}</select></label>` : `<span>${esc((H.me.org && H.me.org.name) || "")}</span>`}
       <span>Data region: ${esc(H.region)}</span><span id="dpw-status">${H.conflict ? "Not saved: changed elsewhere" : H.id ? "Saved" : ""}</span>
-      <span>${esc(H.me.name || H.me.email)}</span><a href="/tracker.html${H.orgId ? "?org=" + H.orgId : ""}">Remediation tracker</a>${admin ? '<a href="/admin.html">Admin</a>' : ""}<button type="button" id="dpw-logout">Sign out</button>`;
+      <span>${esc(H.me.name || H.me.email)}</span><a href="/tracker.html${H.orgId ? "?org=" + H.orgId : ""}">Remediation tracker</a>${admin ? '<a href="/admin.html">Admin</a>' : ""}<button type="button" id="dpw-logout">Sign out</button><a href="/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="/terms.html" target="_blank" rel="noopener">Terms</a><a href="/api/me/data" download>My account data</a>`;
     const sel = document.getElementById("dpw-org");
     if (sel) sel.onchange = async () => {
       await flush(); sessionStorage.setItem("dpw.org", sel.value);

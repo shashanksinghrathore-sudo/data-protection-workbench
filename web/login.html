@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sign in · Data Protection Workbench</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="/vendor/fonts.css">
 <link rel="stylesheet" href="hosted.css">
 </head>
 <body>
@@ -28,8 +28,15 @@
       <p><button class="btn primary" type="submit">Save password</button></p>
     </form>
 
+    <form id="f-terms" hidden>
+      <p class="sub">Before you continue, please read the <a href="/terms.html" target="_blank" rel="noopener">terms of use</a> and the <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a> (version <span id="t-ver"></span>). The Workbench supports a compliance assessment; it is not legal advice.</p>
+      <label class="check"><input type="checkbox" id="t-ok" required> I have read and accept the terms of use, and I have read the privacy notice.</label>
+      <p><button class="btn primary" type="submit">Continue</button></p>
+    </form>
+
     <div id="msg" class="msg" role="status" hidden></div>
   </div>
+  <p class="legal-links"><a href="/privacy.html">Privacy notice</a> · <a href="/terms.html">Terms of use</a></p>
 </main>
 <script src="login.js"></script>
 </body>

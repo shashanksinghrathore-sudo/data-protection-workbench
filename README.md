@@ -10,10 +10,11 @@ This repository holds:
 
 | Folder | What it is |
 |---|---|
-| `web/` | The workbench pages served by the hosted app: the workbench itself (`index.html`, `app.js`), sign-in, administration, and `hosted.js`, which connects the workbench to the server |
+| `web/` | The workbench pages served by the hosted app: the workbench itself (`index.html`, `app.js`), sign-in, administration, the remediation tracker, `hosted.js`, which connects the workbench to the server, and `vendor/`, the bundled third-party libraries and font |
 | `server/` | Node.js API: sign-in, client organisations, users and roles, assessment storage with version history, evidence files, remediation tracking, audit trail, and AI document reading on the server |
-| `prototype/` | The browser-only version published as a claude.ai artifact (version 10), kept unchanged as the reference and demo copy |
-| `docs/` | [Architecture](docs/ARCHITECTURE.md), [deployment and data residency](docs/DEPLOYMENT.md), [security](docs/SECURITY.md), [roadmap](docs/ROADMAP.md) |
+| `prototype/` | The browser-only version published as a claude.ai artifact (version 12), kept as the reference and demo copy; workbench changes are made in both |
+| `qa/uat/` | Scripted user acceptance tests (Playwright) behind the [legal review and UAT report](docs/LEGAL_REVIEW_AND_UAT.md) |
+| `docs/` | [Architecture](docs/ARCHITECTURE.md), [deployment and data residency](docs/DEPLOYMENT.md), [security](docs/SECURITY.md), [roadmap](docs/ROADMAP.md), [legal review and user acceptance test](docs/LEGAL_REVIEW_AND_UAT.md), [legal templates](docs/legal/README.md) |
 
 ## Run it locally
 

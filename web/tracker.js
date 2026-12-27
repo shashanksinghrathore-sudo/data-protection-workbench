@@ -14,6 +14,7 @@
     const data = await res.json().catch(() => ({}));
     if (res.status === 401) { location.href = "/login.html?next=" + encodeURIComponent("/tracker.html" + location.search); throw new Error("Sign in first."); }
     if (res.status === 403 && data.error === "password_change_required") { location.href = "/login.html?change=1"; throw new Error(data.message); }
+    if (res.status === 403 && data.error === "terms_required") { location.href = "/login.html?terms=1&next=" + encodeURIComponent(location.pathname + location.search); throw new Error(data.message); }
     if (!res.ok) throw new Error(data.message || "Request failed.");
     return data;
   }

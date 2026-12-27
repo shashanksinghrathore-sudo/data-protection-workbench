@@ -37,7 +37,7 @@ function client() {
 }
 
 async function addUser(email, role, orgId = null, mustChange = false) {
-  const { rows } = await pool.query("INSERT INTO users (email, role, org_id, password_hash, must_change_password) VALUES ($1,$2,$3,$4,$5) RETURNING id", [email, role, orgId, await hashPassword(PW), mustChange]);
+  const { rows } = await pool.query("INSERT INTO users (email, role, org_id, password_hash, must_change_password, terms_version) VALUES ($1,$2,$3,$4,$5,$6) RETURNING id", [email, role, orgId, await hashPassword(PW), mustChange, loadConfig().termsVersion]);
   return rows[0].id;
 }
 async function signedIn(email) { const c = client(); const r = await c.post("/api/auth/login", { email, password: PW }); assert.equal(r.status, 200, r.text); return c; }
@@ -190,7 +190,7 @@ describe("tenancy and data residency", () => {
     });
 
     test("works once allowed, and is limited to the user's organisations", async () => {
-      await admin.patch("/api/orgs/" + orgA, { aiEnabled: true });
+      await admin.patch("/api/orgs/" + orgA, { aiEnabled: true, aiAuthorisation: "Letter ref TEST-1" });
       const r = await userA.post("/api/ai/json", { orgId: orgA, prompt: "Read this policy" });
       assert.equal(r.status, 200, r.text);
       assert.equal(r.body.data.summary, "Policy");
@@ -209,9 +209,19 @@ describe("web pages", () => {
     assert.equal(r.status, 200);
     assert.match(r.text, /<script src="hosted.js"><\/script>/);
     const csp = r.headers.get("content-security-policy");
-    assert.match(csp, /script-src 'self' https:\/\/cdnjs.cloudflare.com/);
+    assert.match(csp, /script-src 'self';/);
+    assert.doesNotMatch(csp, /https?:/, "no third-party origins in the policy");
     assert.doesNotMatch(csp, /script-src[^;]*unsafe-inline/);
     assert.match(csp, /frame-ancestors 'none'/);
+  });
+
+  test("serve bundled libraries from the app, versioned files cached long-term", async () => {
+    const r = await client().get("/vendor/jszip-3.10.1.min.js");
+    assert.equal(r.status, 200);
+    assert.match(r.headers.get("cache-control"), /immutable/);
+    const css = await client().get("/vendor/fonts.css");
+    assert.equal(css.status, 200);
+    assert.doesNotMatch(css.headers.get("cache-control") || "", /immutable/);
   });
 
   test("health check reports the data region", async () => {

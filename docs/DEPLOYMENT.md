@@ -19,6 +19,10 @@ A deployment consists of:
 | TLS termination / load balancer | Yes | Forward to port 8080; set `TRUST_PROXY` accordingly |
 | AI inference | Depends | See below |
 
+The browser needs nothing outside the deployment: libraries and fonts are served by the app itself
+(`web/vendor/`). Outbound traffic from the app is only needed for the Claude API, and only when AI
+reading is switched on.
+
 ## Choosing hosting (to confirm with legal)
 
 Before choosing a provider for a country, confirm with intellect&'s legal team, against the current
@@ -42,7 +46,9 @@ AI reading sends the text of client documents to the Claude API. It is off by de
 two switches:
 
 1. `AI_ENABLED=true` and `ANTHROPIC_API_KEY` on the deployment (from your secret manager);
-2. **Allowed** for the organisation in Admin, once the client has agreed in writing.
+2. **Allowed** for the organisation in Admin. The admin page asks for the reference of the client's
+   written authorisation (template in [legal/AI_AUTHORISATION.md](legal/AI_AUTHORISATION.md)); the
+   server refuses to switch AI on without it, and stores the reference, date and approver.
 
 Where inference runs is a transfer question. Only enable it on a deployment where sending the
 document text to the inference location is lawful for that client. Options to discuss with legal and
@@ -76,4 +82,8 @@ manager (`openssl rand -base64 32`). The app encrypts each file before writing i
 - [ ] Rate limits behind the load balancer checked (`TRUST_PROXY` set so client IPs are seen)
 - [ ] Security review and penetration test completed (see [SECURITY.md](SECURITY.md))
 - [ ] Obligations library signed off by intellect& legal for the jurisdictions offered
-- [ ] Customer terms: tool supports decisions, is not legal advice; DPA with clients
+- [ ] Customer terms and DPA signed with each client ([legal/DPA_TEMPLATE.md](legal/DPA_TEMPLATE.md)); sub-processor list filled in ([legal/SUBPROCESSORS.md](legal/SUBPROCESSORS.md))
+- [ ] Bracketed details in `web/privacy.html` and `web/terms.html` replaced and approved; `TERMS_VERSION` set to the approved version
+- [ ] Retention periods approved ([legal/RETENTION_SCHEDULE.md](legal/RETENTION_SCHEDULE.md)); `AUDIT_RETENTION_DAYS` and backup expiry set to match
+- [ ] Incident runbook names and contacts filled in ([legal/INCIDENT_RESPONSE.md](legal/INCIDENT_RESPONSE.md))
+- [ ] intellect&'s own record of processing and DPIA for the Workbench signed off ([legal/WORKBENCH_ROPA_DPIA.md](legal/WORKBENCH_ROPA_DPIA.md))
