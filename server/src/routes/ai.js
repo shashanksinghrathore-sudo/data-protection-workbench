@@ -3,6 +3,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { Router } from "express";
 import { z } from "zod";
+import { methodology, prompts } from "../library.js";
 import { audit, canAccessOrg, rateLimit } from "../security.js";
 
 // Pull the first JSON object out of the model's reply (it may wrap it in a code fence).
@@ -16,13 +17,16 @@ export function parseJsonReply(text) {
 export function aiRoutes(pool, cfg, { client } = {}) {
   const r = Router();
   const anthropic = client || (cfg.ai.enabled ? new Anthropic({ baseURL: cfg.ai.baseUrl }) : null);
-  const limiter = rateLimit({ windowMs: 60 * 60 * 1000, max: 60, key: (req) => "ai:" + req.user.id });
+  const limiter = rateLimit(pool, { windowMs: 60 * 60 * 1000, max: 60, key: (req) => "ai:" + req.user.id });
 
   r.post("/json", limiter, async (req, res) => {
     if (!anthropic) return res.status(503).json({ error: "ai_unavailable", message: "AI document reading is not set up on this deployment." });
-    const body = z.object({ orgId: z.string().uuid(), prompt: z.string().min(1).max(cfg.ai.maxPromptChars) }).safeParse(req.body);
+    const body = z.object({ orgId: z.string().uuid(), kind: z.enum(["analyse", "ropa"]), name: z.string().trim().min(1).max(300), text: z.string().min(1).max(cfg.ai.maxPromptChars),
+      columns: z.array(z.tuple([z.string().regex(/^\w{1,30}$/), z.string().max(300)])).min(1).max(120) }).safeParse(req.body);
     if (!body.success) return res.status(400).json({ error: "invalid", message: "The document is empty or too long for AI reading." });
-    const { orgId, prompt } = body.data;
+    const { orgId, kind, name, text: doc, columns } = body.data;
+    // The prompt is built here from fixed wording: the browser supplies only the document and the column list.
+    const prompt = prompts[kind](methodology, { name, text: doc, columns });
     if (!(await canAccessOrg(pool, req.user, orgId))) return res.status(403).json({ error: "forbidden", message: "You do not have access to this organisation." });
     const org = (await pool.query("SELECT ai_enabled FROM organisations WHERE id = $1", [orgId])).rows[0];
     if (!org?.ai_enabled) return res.status(403).json({ error: "not_granted", message: "AI document reading is switched off for this organisation." });

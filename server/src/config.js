@@ -37,10 +37,29 @@ export function loadConfig(overrides = {}) {
     evidence: {
       dir: env.EVIDENCE_DIR || "",
       key: env.EVIDENCE_KEY || "",
+      previousKeys: (env.EVIDENCE_KEYS_PREVIOUS || "").split(",").map((k) => k.trim()).filter(Boolean),
     },
+    // Encrypts two-step sign-in keys in the database. Falls back to a key derived from EVIDENCE_KEY.
+    secretKeys: [env.SECRET_KEY, ...(env.SECRET_KEYS_PREVIOUS || "").split(","), env.EVIDENCE_KEY, ...(env.EVIDENCE_KEYS_PREVIOUS || "").split(",")].map((k) => (k || "").trim()).filter(Boolean),
+    // Who must use an authenticator app: "all", "staff" (intellect& accounts) or "off". Anyone may switch it on.
+    mfaRequired: env.MFA_REQUIRED || "staff",
+    // Single sign-on (OpenID Connect). Accounts are still created by an administrator; sign-in matches them.
+    oidc: {
+      issuer: env.OIDC_ISSUER || "", clientId: env.OIDC_CLIENT_ID || "", clientSecret: env.OIDC_CLIENT_SECRET || "",
+      redirectUri: (env.PUBLIC_URL || "").replace(/\/$/, "") + "/api/auth/sso/callback", label: env.OIDC_LABEL || "single sign-on",
+      // Accept the provider's email address without its email_verified claim. Only for a single-tenant provider you control.
+      trustEmail: env.OIDC_TRUST_EMAIL === "true",
+      // Only platform admins may still use a password (the emergency way in).
+      only: env.OIDC_ONLY === "true",
+    },
+    // Malware scanning of uploads: a ClamAV daemon in the same country.
+    scan: { host: env.CLAMD_HOST || "", port: Number(env.CLAMD_PORT || 3310) },
     ...overrides,
   };
   if (!cfg.databaseUrl) cfg.databaseUrl = required("DATABASE_URL");
+  if (!["all", "staff", "off"].includes(cfg.mfaRequired)) throw new Error("MFA_REQUIRED must be all, staff or off");
+  if (cfg.mfaRequired !== "off" && !cfg.secretKeys.length) throw new Error("Two-step sign-in needs SECRET_KEY (openssl rand -base64 32), or set MFA_REQUIRED=off");
+  if (cfg.oidc.issuer && (!cfg.oidc.clientId || !cfg.oidc.clientSecret || !/^https?:/.test(cfg.oidc.redirectUri))) throw new Error("Single sign-on needs OIDC_CLIENT_ID, OIDC_CLIENT_SECRET and PUBLIC_URL");
   if (!/^[A-Z]{2}$/.test(cfg.dataRegion)) throw new Error("DATA_REGION must be a two-letter country code, e.g. SA");
   return cfg;
 }

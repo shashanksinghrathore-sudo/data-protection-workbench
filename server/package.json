@@ -11,7 +11,8 @@
     "start": "node src/index.js",
     "migrate": "node src/migrate.js",
     "create-admin": "node scripts/create-admin.js",
-    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "test": "node scripts/run-tests.js",
+    "rotate-evidence-key": "node scripts/rotate-evidence-key.js",
     "verify-vendor": "node scripts/verify-vendor.js"
   },
   "dependencies": {

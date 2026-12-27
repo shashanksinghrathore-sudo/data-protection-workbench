@@ -1483,7 +1483,7 @@
 "AE": "UAE PDPL Art. 13-19",
 "DIFC": "DIFC DPL Art. 32-40",
 "QA": "PDPPL Art. 5-7",
-"BH": "Bahrain PDPL Art. 18-24",
+"BH": "Bahrain PDPL Art. 18-24; Resolution No. 48 of 2022",
 "OM": "Oman PDPL Art. 11; ER Art. 16-20",
 "KW": "CITRA DPPR Art. 4(8), 4(12)-(13)"
 },
@@ -1526,7 +1526,7 @@
 "AE": "UAE PDPL Art. 7, 8",
 "DIFC": "DIFC DPL Art. 23, 24",
 "QA": "PDPPL Art. 8, 11(2), 11(8), 12",
-"BH": "Bahrain PDPL Art. 8(3)",
+"BH": "Bahrain PDPL Art. 8(3); Resolution No. 43 of 2022 Art. 6, 7",
 "OM": "Oman ER Art. 3",
 "KW": "CITRA DPPR Art. 4(5)"
 }
@@ -1694,7 +1694,7 @@
 "AE": "UAE PDPL Art. 20",
 "DIFC": "DIFC DPL Art. 14(2)(b)",
 "QA": "PDPPL Art. 8, 13",
-"BH": "Bahrain PDPL Art. 8, 9",
+"BH": "Bahrain PDPL Art. 8, 9; Resolution No. 43 of 2022 Art. 2, 8",
 "OM": "Oman PDPL Art. 13, 21; ER Art. 26",
 "KW": "CITRA DPPR Art. 5(1)-(3)"
 }
@@ -1724,7 +1724,7 @@
 "AE": "UAE PDPL Art. 9",
 "DIFC": "DIFC DPL Art. 41, 42",
 "QA": "PDPPL Art. 13, 14",
-"BH": "2022 implementing resolutions (72 hours; confirm the resolution)",
+"BH": "Resolution No. 43 of 2022 Art. 4, 5",
 "OM": "Oman PDPL Art. 19; ER Art. 30-33",
 "KW": "CITRA DPPR Art. 6, 4(15)"
 },
@@ -1768,7 +1768,7 @@
 "DIFC": "DIFC DPL Art. 20, 21; Schedule 1 (High Risk Processing Activities)",
 "ADGM": "ADGM DPR 2021 s. 34",
 "QA": "PDPPL Art. 11(1); NCSA DPIA guidance",
-"BH": "Bahrain PDPL Art. 15 (prior authorisation)",
+"BH": "Resolution No. 43 of 2022 Art. 3; Bahrain PDPL Art. 15 (prior authorisation)",
 "OM": "Oman PDPL Art. 13(a)",
 "KW": "CITRA DPPR Art. 4(16), 5(6) (privacy by design)"
 },
@@ -1797,7 +1797,7 @@
 "AE": "UAE PDPL Art. 4, 21(2)(b) (sensitive personal data)",
 "DIFC": "DIFC DPL Art. 11",
 "QA": "PDPPL Art. 16",
-"BH": "Bahrain PDPL Art. 5, 15",
+"BH": "Bahrain PDPL Art. 5, 15; Resolution No. 45 of 2022",
 "OM": "Oman PDPL Art. 5, 5bis; ER Art. 5-10, 25"
 },
 "cond": "sensitive"
@@ -1966,7 +1966,7 @@
 "AE": "UAE PDPL Art. 10-12",
 "DIFC": "DIFC DPL Art. 16-19",
 "QA": "PDPPL Art. 11(2) (persons responsible for data protection)",
-"BH": "Bahrain PDPL Art. 10 (Data Protection Guardian)",
+"BH": "Bahrain PDPL Art. 10 (Data Protection Guardian); Resolution No. 46 of 2022",
 "OM": "Oman PDPL Art. 20; ER Art. 34-36",
 "KW": "CITRA DPPR Art. 5(4.1), 6(2.2)"
 },
@@ -2020,7 +2020,7 @@
 "SA": "IR (National Register of Controllers)",
 "DIFC": "DIFC DPL Art. 14(7) (notification to the Commissioner)",
 "QA": "PDPPL Art. 16 (permit for special-nature data)",
-"BH": "Bahrain PDPL Art. 14-16",
+"BH": "Bahrain PDPL Art. 14-16; Resolution No. 44 of 2022",
 "OM": "Oman PDPL Art. 5, 16 (sensitive-data permit; external auditor on request)"
 },
 "jf": "reg"

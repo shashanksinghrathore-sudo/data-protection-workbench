@@ -1,5 +1,5 @@
 {
-"version": "0.1",
+"version": "0.2",
 "updated": "27 November 2026",
 "reviewStatus": "Draft. Compiled from public summaries of the official texts; every obligation needs intellect& legal review before client use.",
 "method": {
@@ -44,7 +44,7 @@
 "tier": 1,
 "name": "Personal Data Protection Law (PDPL)",
 "ref": "Royal Decree M/19 of 9/2/1443H, amended by Royal Decree M/148 of 5/9/1444H",
-"atlas": "Personal Data Protection Law (PDPL)",
+"atlas": "Personal Data Protection Law, Royal Decree No. (M/19) dated 9/2/1443H",
 "url": "https://dgp.sdaia.gov.sa/",
 "applies": {
 "sa": true
@@ -306,7 +306,8 @@
 "why": {
 "est": "Applies to processing of personal data of natural persons in Oman, whether carried out inside or outside Oman (Art. 2).",
 "res": "Applies to processing of personal data of natural persons in Oman, even when carried out outside Oman (Art. 2)."
-}
+},
+"atlas": "Personal Data Protection Law (PDPL) (Royal Decree 6/2022)"
 },
 {
 "id": "OM-ER",
@@ -317,7 +318,8 @@
 "url": "https://www.mtcit.gov.om/library-3/legislations-policies-8/regulations-72/executive-regulations-of-the-personal-data-protection-law-1035",
 "why": {
 "any": "Sets the sensitive-data permit, children's data, rights, register of processing, breach, DPO and transfer procedures."
-}
+},
+"atlas": "Executive Regulation of the Personal Data Protection Law (Ministerial Decision 34/2024)"
 },
 {
 "id": "KW-DPPR",
@@ -328,7 +330,8 @@
 "url": "https://citra.gov.kw/sites/ar/LegalReferences/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA.pdf",
 "why": {
 "any": "Binds every CITRA-licensed service provider that collects, processes or stores users' personal data, inside or outside Kuwait (Art. 1). Kuwait has no general data protection law, so other entities can apply it as good practice."
-}
+},
+"atlas": "Data Privacy Protection Regulation (CITRA Resolution 26 of 2024)"
 },
 {
 "id": "KW-CITRA",
@@ -1095,20 +1098,6 @@
 "owner",
 "Process owner"
 ]
-]
-},
-"extraC": {
-"OM": [
-"Oman",
-"Middle East & Africa",
-"Binding core",
-"Personal Data Protection Law (Royal Decree 6/2022, amended by Royal Decree 68/2026) with its Executive Regulation (Ministerial Decision 34/2024), enforced by the Ministry of Transport, Communications and IT. Added from the obligations library; not yet in the Atlas."
-],
-"KW": [
-"Kuwait",
-"Middle East & Africa",
-"Sectoral (ICT licensees)",
-"No general data protection law. CITRA's Data Privacy Protection Regulation binds CITRA-licensed communications and IT service providers. Added from the obligations library; not yet in the Atlas."
 ]
 }
 }

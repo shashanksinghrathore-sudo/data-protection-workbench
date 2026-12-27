@@ -43,6 +43,12 @@
       "npmIntegrity": "sha512-P5qE49fqdeD+7DXH1KBxmMPlB17LTz1zvBhFH0tFzfnYTKVJVyb0pR6plh0ZGXxcB+Oayb54FZZw3V42/DawTw==",
       "license": "OFL-1.1",
       "licenseFile": "licenses/fontsource-plus-jakarta-sans-5.2.8.txt"
+    },
+    "qrcode-generator": {
+      "version": "1.4.4",
+      "npmIntegrity": "sha512-HM7yY8O2ilqhmULxGMpcHSF1EhJJ9yBj8gvDEuZ6M+KGJ0YY2hKpnXvRD+hZPLrDVck3ExIGhmPtSdcjC+guuw==",
+      "license": "MIT",
+      "licenseFile": "licenses/qrcode-generator-1.4.4.txt"
     }
   },
   "files": {
@@ -135,6 +141,11 @@
       "package": "pdfjs-dist",
       "from": "legacy/build/pdf.worker.min.mjs",
       "sha384": "sha384-h2OX4gf3I6e1sZFfB/7wpAKzqaygzUba1e7GWT5x1gZqWrNDRIrSERQHlEFPSfu+"
+    },
+    "qrcode-generator-1.4.4.js": {
+      "package": "qrcode-generator",
+      "from": "qrcode.js",
+      "sha384": "sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k"
     }
   }
 }

@@ -1,0 +1,80 @@
+// Headline rules for jurisdictions the first library did not cover, taken from the Digital Regulation Atlas.
+// Blank means the Atlas does not state it: the tool then says so instead of guessing.
+const p = (breach, dpo, reg, xfer, rights, dpia, fines, local = "", extra = {}) => ({ breach, dpo, reg, xfer, rights, dpia, fines, local, ...extra });
+const EUX = "Same as the GDPR";
+export const profiles = {
+DE:{eu:1,note:"The Federal Data Protection Act adds national rules, including on employee data and a lower DPO threshold (20 people constantly dealing with automated processing, BDSG s. 38)"},
+FR:{eu:1,note:"The CNIL supervises; the Data Protection Act sets the age of digital consent at 15"},
+IT:{eu:1,note:"The Garante supervises; the Privacy Code sets the age of digital consent at 14"},
+ES:{eu:1,note:"The AEPD supervises; LOPDGDD sets the age of digital consent at 14 and lists cases where a DPO is mandatory (Art. 34)"},
+IE:{eu:1,note:"The Data Protection Commission supervises; the digital age of consent is 16 (Data Protection Act 2018)"},
+NL:{eu:1,note:"The Autoriteit Persoonsgegevens supervises; the age of consent is 16 (UAVG)"},
+PL:{eu:1,note:"UODO supervises under the 2018 Act on the Protection of Personal Data"},
+SE:{eu:1,note:"IMY supervises; the age of consent is 13 and personal identity numbers have special rules (Act 2018:218)"},
+NO:{eu:1,note:"The GDPR applies through the EEA Agreement and the Personal Data Act; Datatilsynet supervises"},
+JO:p("Notification is required; confirm the period in Law No. 24 of 2023","","","Transfers abroad are restricted; confirm conditions","","",""),
+MA:p("","","Declaration to, or authorisation by, the CNDP before processing","CNDP authorisation unless the destination is adequate","","","","",{regq:1}),
+UA:p("","","","","","","","",{watch:"Draft Law No. 8153 would replace the 2010 law with GDPR-style rules"}),
+RS:p("72 hours to the Commissioner","","","","","",""),
+GE:p("Notification is required; confirm the period in the 2023 law","Data protection officers are provided for","","","","Impact assessments are provided for",""),
+AZ:p("","","","The Law on Personal Data regulates cross-border transfers","","",""),
+UZ:p("","","","","","","","Personal data of Uzbek citizens must be stored on servers in Uzbekistan (since 2021)"),
+BD:p("","","","","","","","",{watch:"2025 Ordinance: confirm commencement dates and any replacing Act"}),
+NP:p("","","","","","",""),
+MN:p("Notification is required; confirm the period in the 2021 law","","","","","",""),
+LB:p("","","Declaration to, or licence from, the Ministry of Economy and Trade","","","","","",{regq:1}),
+TN:p("","","Declaration or authorisation of processing with the INPDP","Transfers abroad are limited","","","","",{regq:1}),
+DZ:p("","","Declaration or authorisation of processing with the ANPDP","Conditions apply to transfers abroad","","","","",{regq:1}),
+ET:p("Notification is required; confirm the period in Proclamation No. 1321/2024","","Controller registration","Transfers abroad are restricted","","","","",{regq:1}),
+TZ:p("Notification is required; confirm the period","","Registration of controllers and processors","","","","","",{regq:1}),
+UG:p("Notification is required; confirm the period","","Registration with the Personal Data Protection Office","","","","","",{regq:1}),
+ZM:p("","","Registration and licensing of controllers and processors","","","","","Some data must stay in Zambia",{regq:1}),
+ZW:p("","A data protection officer must be appointed (SI 155 of 2024)","Controllers need a licence from POTRAZ (SI 155 of 2024)","Transfers are restricted","","","","",{regq:1,dpoq:1}),
+MU:p("72 hours to the Data Protection Office","Required","Registration of controllers","Appropriate safeguards or authorisation","","Impact assessments are required","Fines up to MUR 200,000 and imprisonment","",{regq:1,dpoq:1}),
+SN:p("","","Declaration and authorisation of processing with the CDP","Transfers are restricted","","","","",{regq:1}),
+CI:p("","","Prior authorisation or declaration with ARTCI","Transfers are restricted","","","","",{regq:1}),
+BW:p("Notification is required; confirm the period in the 2024 Act","Data protection officers are provided for","","","","Impact assessments are provided for",""),
+UY:p("72 hours to the URCDP","","Database registration with the URCDP","","","","","",{regq:1}),
+EC:p("5 days to the Superintendency","Data protection officers are provided for","","","","Impact assessments are provided for","Up to 1% of turnover"),
+CR:p("","","Database registration with PRODHAB","","","","","",{regq:1}),
+PA:p("Notification is required; confirm the period","","","","","",""),
+DO:p("","","","","","",""),
+JM:p("72 hours to the Information Commissioner","Data protection officers are provided for","Registration with the Information Commissioner","","","Impact assessments are provided for","","",{regq:1}),
+CM:p("","","","Cross-border transfer rules apply; the implementing decree is awaited","","",""),
+MW:p("Notification is required; confirm the period","","Registration of controllers and processors of significant importance with MACRA","Cross-border transfer rules apply","","","","",{regq:1}),
+TG:p("","","","Transfer rules apply; the authority is still being set up","","",""),
+MR:p("","","","Transfer rules apply; the authority is not fully operational","","",""),
+SZ:p("Notification is required; confirm the period","","","Transfer rules apply","","",""),
+AO:p("","","Notification to, or authorisation by, the APD","Transfer rules apply","","","","",{regq:1}),
+BJ:p("","","","","","",""),
+BF:p("Breach duties apply; confirm the period in Law 001-2021/AN","","","Transfer rules apply","","",""),
+BI:p("","","","Transfer rules apply; the authority is still to be established","","",""),
+CV:p("","","","","","",""),
+TD:p("","","","","","",""),
+CG:p("","","","","","",""),
+GA:p("","","Declaration to the APDPVP","","","","","",{regq:1}),
+LS:p("","","","","","",""),
+MG:p("","","Declarations to the CMIL","Transfer rules apply","","","","",{regq:1}),
+NE:p("","","","","","",""),
+SC:p("Notification is required; confirm the period in the 2023 Act","","","","","",""),
+};
+// Corrections to profiles already in the workbench.
+export const profileFixes = {
+CL:{breach:"Notify the new Personal Data Protection Agency (Law 21.719, from 15 October 2027)",watch:"Law 21.719 applies from 15 October 2027 (moved from 1 December 2026 by Law 21.855); Law 19.628 applies until then"},
+IN:{watch:"The main DPDP duties (notice, consent, security, breach reporting) apply from 13 May 2027"},
+AE:{watch:"The federal PDPL's Executive Regulations are awaited; the Emirates Data Office's functions are moving to the Federal Authority for Artificial Intelligence and Data (2026)"},
+BH:{breach:"72 hours from discovery to the Personal Data Protection Authority unless the breach is unlikely to put rights at risk; tell individuals too, subject to exemptions (Resolution No. 43 of 2022 Art. 4)",dpia:"Mandatory for automated decisions or extensive profiling with legal or similar effects, large-scale processing or high-risk or criminal-case data, large-scale monitoring of public areas, and visual recording or automated biometric processing (Resolution No. 43 of 2022 Art. 3(c)); prior authorisation is a separate duty (PDPL Art. 15)"},
+QA:{watch:"Executive Regulations No. 20 of 2026 add detail on explicit consent, safeguards, rights, sharing and penalties. Their articles are not yet in the library; check the official text on Al Meezan"},
+OM:{watch:"Royal Decree 68/2026 replaced Articles 2, 3, 7, 10, 14, 15, 22, 25 and 27 of the PDPL; the 2024 Executive Regulation has not been updated to match"},
+KW:{local:"The National Data Classification Framework (NCSC Decision No. 1 of 2025) sets handling rules by level; cloud providers must be licensed in Kuwait under the National Basic Cybersecurity Controls (NCSC Decision No. 2 of 2026)"},
+SA:{watch:"SDAIA's second-round draft amendments (consultation closed 5 November 2026) would make every breach notifiable, set storage in the Kingdom as the default and widen registration. Not in force"},
+EU:{watch:"The Digital Omnibus proposal (COM(2025) 837) would amend the GDPR and ePrivacy rules. Not adopted"},
+};
+// Breach clocks in the breach tool's format: [recipient, unit, amount, note]
+const nt = (who) => [[who, null, "The law requires notice; confirm the period in the official text"]];
+export const clocks = {
+RS:[["Commissioner","h",72]],MU:[["Data Protection Office","h",72]],UY:[["URCDP","h",72]],EC:[["Superintendency of Personal Data Protection","d",5,"Atlas: 5 days; confirm whether working days"]],JM:[["Information Commissioner","h",72]],
+JO:nt("Personal Data Protection Council"),GE:nt("Personal Data Protection Service"),MN:nt("National Human Rights Commission"),ET:nt("Ethiopian Communications Authority"),TZ:nt("Personal Data Protection Commission"),UG:nt("Personal Data Protection Office"),BW:nt("Information and Data Protection Commission"),PA:nt("ANTAI"),MW:nt("MACRA"),SZ:nt("ESCCOM"),BF:nt("CIL"),SC:nt("Information Commission"),
+};
+export const euMembers = ["DE","FR","IT","ES","IE","NL","PL","SE"];
+export const noLaw = { PK:"The Personal Data Protection Bill 2023 has not been enacted", KH:"A draft law was prepared in 2025", NA:"A Data Protection Bill awaits tabling", SL:"The Atlas lists no data protection law", GN:"The Atlas lists no binding data protection law; confirm locally", MZ:"The Atlas lists no binding data protection law; confirm locally" };

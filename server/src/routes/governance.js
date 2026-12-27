@@ -101,7 +101,7 @@ export function governanceRoutes(pool, cfg, storage) {
     await tx(pool, async (c) => {
       // Keep the row so the audit trail and remediation history still hold together, but remove who it was.
       await c.query(`UPDATE users SET email = $2, name = '', password_hash = $3, disabled = true, must_change_password = true,
-                       failed_logins = 0, locked_until = NULL, last_login_at = NULL WHERE id = $1`, [t.id, `erased-${t.id}@erased.invalid`, hash]);
+                       failed_logins = 0, locked_until = NULL, last_login_at = NULL, mfa_secret = NULL, mfa_enabled_at = NULL, mfa_recovery = '{}', sso_subject = NULL, can_approve = false WHERE id = $1`, [t.id, `erased-${t.id}@erased.invalid`, hash]);
       await c.query("DELETE FROM sessions WHERE user_id = $1", [t.id]);
       await c.query("DELETE FROM consultant_access WHERE user_id = $1", [t.id]);
       await c.query("UPDATE remediation_actions SET owner_name = '' WHERE owner_user_id = $1", [t.id]);
@@ -113,7 +113,7 @@ export function governanceRoutes(pool, cfg, storage) {
 
   /* ---------- A user's own account data ---------- */
   r.get("/me/data", async (req, res) => {
-    const u = (await pool.query("SELECT id, email, name, role, org_id, disabled, last_login_at, terms_version, terms_accepted_at, created_at FROM users WHERE id = $1", [req.user.id])).rows[0];
+    const u = (await pool.query("SELECT id, email, name, role, org_id, disabled, last_login_at, terms_version, terms_accepted_at, created_at, mfa_enabled_at, sso_subject, can_approve FROM users WHERE id = $1", [req.user.id])).rows[0];
     const sessions = (await pool.query("SELECT created_at, expires_at, last_seen_at, ip, user_agent FROM sessions WHERE user_id = $1 ORDER BY created_at", [req.user.id])).rows;
     const activity = (await pool.query("SELECT at, action, target, ip FROM audit_log WHERE user_id = $1 ORDER BY at", [req.user.id])).rows;
     await audit(pool, req, "own_data_exported", { orgId: req.user.org_id, target: req.user.id });
