@@ -1,5 +1,6 @@
 // The Atlas change log and the wording limits shared with the browser. No database needed.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { addToLog, changeItems } from "../../tools/change-log.mjs";
 import "../../web/prompts.js";
@@ -23,4 +24,8 @@ test("syncing the same date twice keeps the first entry's changes", () => {
 test("prompts never carry more of a document than the page says it reads", () => {
   const P = globalThis.DPW_PROMPTS;
   for (const [kind, max] of Object.entries(P.limits)) assert.ok(!P.doc({ name: "n", text: "a".repeat(max) + "ZZZ" }, max).includes("ZZZ"), kind);
+});
+test("every breach clock names the regulator first, since the form is addressed to it", () => {
+  const { clocks } = JSON.parse(readFileSync(new URL("../../web/alignment.json", import.meta.url), "utf8"));
+  for (const [j, rows] of Object.entries(clocks)) assert.ok(!/^(individuals|data subjects)/i.test(rows[0][0]), j + ": " + rows[0][0]);
 });

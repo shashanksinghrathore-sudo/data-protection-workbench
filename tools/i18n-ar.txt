@@ -664,3 +664,48 @@ Keep an AI system register with risk classification and govern models under an I
 For each transfer, put the required mechanism in place (adequacy, standard contractual clauses, binding rules or certification) and document a transfer risk assessment where required.|تطبيق الآلية المطلوبة لكل عملية نقل (الكفاية أو البنود التعاقدية القياسية أو القواعد الملزمة أو الشهادة) وتوثيق تقييم مخاطر النقل عند الاقتضاء.
 Appoint the DPO with a formal document setting scope, effective date, authority, reporting line and independence; publish contact details and notify regulators where required.|تعيين مسؤول حماية البيانات بوثيقة رسمية تحدد النطاق وتاريخ السريان والصلاحية والتبعية والاستقلالية، ونشر بيانات التواصل وإشعار الجهات التنظيمية عند الاقتضاء.
 Adopt a RoPA maintenance procedure requiring completion by all departments, inclusion of processors, and linkage of sources, systems, purposes, legal bases, disclosures, transfers and retention.|اعتماد إجراء لتحديث السجل يلزم جميع الإدارات بإكماله ويشمل جهات المعالجة ويربط المصادر والأنظمة والأغراض والمسوغات والإفصاح والنقل والاحتفاظ.
+Update the DPO's roles and responsibilities.|تحديث أدوار مسؤول حماية البيانات ومسؤولياته.
+Define department roles for data subject requests.|تحديد أدوار الإدارات في طلبات أصحاب البيانات.
+Develop an SLA for responding to data subject requests.|وضع اتفاقية مستوى خدمة للرد على طلبات أصحاب البيانات.
+Review the evidence request and data destruction processes.|مراجعة عمليات طلب الأدلة وإتلاف البيانات.
+Review and update the data subject rights policy.|مراجعة سياسة حقوق أصحاب البيانات وتحديثها.
+Conduct DPIAs for the processing activities that require them.|إجراء تقييمات أثر حماية البيانات لأنشطة المعالجة التي تتطلبها.
+Encrypt or mask personal data at rest.|تشفير البيانات الشخصية المخزنة أو حجبها.
+Mask or encrypt message content holding personal data.|حجب محتوى الرسائل الذي يتضمن بيانات شخصية أو تشفيره.
+Enable database activity logging and SIEM integration.|تفعيل تسجيل نشاط قواعد البيانات وربطه بنظام SIEM.
+Restrict external email at the gateway.|تقييد البريد الخارجي عند بوابة البريد.
+Define a secure channel for sharing personal data with data subjects.|تحديد قناة آمنة لمشاركة البيانات الشخصية مع أصحابها.
+Update the call centre script.|تحديث نص مركز الاتصال.
+Deliver data protection training.|تقديم التدريب على حماية البيانات.
+Draft a data management strategy with key initiatives, principles, resources, budget and a roadmap meeting NDMO requirements; approve and publish it.|إعداد استراتيجية لإدارة البيانات تشمل المبادرات الرئيسية والمبادئ والموارد والميزانية وخارطة طريق تستوفي متطلبات المكتب الوطني لإدارة البيانات؛ واعتمادها ونشرها.
+Design the data management office operating model and appoint data management roles (CDO, governance officer, DPO, stewards).|تصميم النموذج التشغيلي لمكتب إدارة البيانات وتعيين أدوار إدارة البيانات (رئيس البيانات ومسؤول الحوكمة ومسؤول حماية البيانات وأمناء البيانات).
+Design a compliance management framework, review practices periodically and report progress.|تصميم إطار لإدارة الامتثال ومراجعة الممارسات دوريًا ورفع تقارير التقدم.
+Implement a data catalogue and scale it across enterprise applications in phases, aligned to NDMO metadata requirements.|تطبيق دليل للبيانات والتوسع فيه على تطبيقات المؤسسة على مراحل بما يتوافق مع متطلبات البيانات الوصفية للمكتب الوطني لإدارة البيانات.
+Design workflows for dataset onboarding, updates, access and certification.|تصميم مسارات عمل لإضافة مجموعات البيانات وتحديثها والوصول إليها واعتمادها.
+Monitor metadata KPIs and catalogue adoption, and train users.|متابعة مؤشرات أداء البيانات الوصفية ومدى استخدام الدليل، وتدريب المستخدمين.
+Design a data quality framework and scoring method, identify critical data elements and build a rule inventory in a DQ tool.|تصميم إطار لجودة البيانات وطريقة لتقييمها، وتحديد عناصر البيانات الحرجة، وبناء قائمة بالقواعد في أداة لجودة البيانات.
+Operationalise rule management, monitoring and issue resolution.|تشغيل إدارة القواعد والمراقبة ومعالجة المشكلات.
+Build data quality into the development lifecycle and monitor scores periodically.|دمج جودة البيانات في دورة حياة التطوير ومتابعة النتائج دوريًا.
+Design data sharing policies, templates, channels and processes, with training.|تصميم سياسات مشاركة البيانات ونماذجها وقنواتها وعملياتها، مع التدريب.
+Plan the classification of data and documents across departments and record it in the catalogue.|التخطيط لتصنيف البيانات والوثائق في الإدارات وتسجيله في الدليل.
+Design and socialise classification processes and handling rules.|تصميم عمليات التصنيف وقواعد التعامل والتعريف بها.
+Monitor classification KPIs and keep a classification register.|متابعة مؤشرات أداء التصنيف والاحتفاظ بسجل للتصنيف.
+The workbench follows intellect&'s data compliance assessment method for any entity in any jurisdiction: three phases, nine steps and three deliverables. Step 1.1 identifies every law, sector rule and standard that applies to the entity; the rest of the method assesses against them. The rail shows your progress.|تتبع المنصة منهجية intellect& لتقييم الامتثال لحماية البيانات لأي جهة في أي ولاية قضائية: ثلاث مراحل وتسع خطوات وثلاثة مخرجات. تحدد الخطوة 1.1 كل قانون وقاعدة قطاعية ومعيار ينطبق على الجهة، ثم تقيّم بقية المنهجية الجهة وفقها. ويعرض الشريط الجانبي تقدمك.
+Click once where the entity is|انقر مرة واحدة على مكان
+, twice where it only|، ومرتين حيث تقتصر على أنها
+serves or monitors residents|تخدم المقيمين أو تراقبهم
+from abroad, three times to clear. Selecting an EU member state also brings in EU law.|من الخارج، وثلاث مرات للإلغاء. واختيار دولة عضو في الاتحاد الأوروبي يُدرج قانون الاتحاد أيضًا.
+Library depth: ★ article-level citations · ◐ headline rules (breach, registration, transfers) · ○ laws named, no rules in the library · – no data protection law in force.|عمق المكتبة: ★ إحالات على مستوى المواد · ◐ القواعد الرئيسية (التسرب والتسجيل والنقل) · ○ أسماء القوانين دون قواعد في المكتبة · – لا يوجد قانون نافذ لحماية البيانات.
+Some obligations apply only when the entity does certain things, for example processing special category or sensitive data or sending data abroad. Tick what the entity does, or let the RoPA detect it in step 1.3 (marked|تنطبق بعض الالتزامات فقط عندما تقوم الجهة بأمور معينة، مثل معالجة بيانات حساسة أو نقل البيانات إلى الخارج. حدد ما تقوم به الجهة، أو دع السجل يكتشفه في الخطوة 1.3 (بعلامة
+). Each item lists what it switches on, so areas that do not apply stay out of the assessment.|). ويبيّن كل بند ما يفعّله، فتبقى المجالات غير المنطبقة خارج التقييم.
+on the sector rules and standards to rate them too.|على القواعد القطاعية والمعايير لتقييمها أيضًا.
+Usually the DPO, head of compliance or head of data. They distribute questions to owners in IT, HR, legal, product and operations, and collect documents in one shared folder.|عادةً مسؤول حماية البيانات أو رئيس الامتثال أو رئيس البيانات. يوزع الأسئلة على المسؤولين في تقنية المعلومات والموارد البشرية والشؤون القانونية والمنتجات والعمليات، ويجمع الوثائق في مجلد مشترك واحد.
+Download it with the button above: one file with a "Request for Information" sheet (documents to provide) and an "Assessment Survey" sheet (questions to answer). Email it to the coordinator with a return date, typically two weeks.|نزّله من الزر أعلاه: ملف واحد يضم ورقة "Request for Information" (الوثائق المطلوبة) وورقة "Assessment Survey" (الأسئلة). أرسله بالبريد إلى المنسق مع تاريخ للإعادة، أسبوعان عادةً.
+Drop the returned workbook, the RoPA and every document into Upload client files and analyse below. The workbench reads them, files each answer in the right place and shows the gaps.|ضع الملف المعاد والسجل وكل وثيقة في قسم رفع ملفات العميل وتحليلها أدناه. تقرأ المنصة الملفات وتضع كل إجابة في مكانها وتعرض الفجوات.
+Upload everything the entity sent back at once: the returned workbook, the RoPA, policies, procedures, notices, contracts and interview notes. The workbench sorts each data point into the right step, shows it for review, then rates compliance and lists the gaps.|ارفع كل ما أعادته الجهة دفعة واحدة: الملف المعاد والسجل والسياسات والإجراءات والإشعارات والعقود وملاحظات المقابلات. تضع المنصة كل معلومة في الخطوة المناسبة وتعرضها للمراجعة، ثم تقيّم الامتثال وتسرد الفجوات.
+Read directly, no AI:|قراءة مباشرة دون ذكاء اصطناعي:
+Read with AI:|قراءة بالذكاء الاصطناعي:
+Derived automatically:|مستخلص تلقائيًا:
+the workbench's own workbook (information requests, questionnaire and the compliance checklist sheet), any RoPA with a "Processing activity" column, and the NDMO questionnaire.|ملف المنصة نفسه (طلبات المعلومات والاستبيان وورقة قائمة الامتثال)، وأي سجل يحتوي على عمود "Processing activity"، واستبيان المكتب الوطني لإدارة البيانات.
+any other file, such as policies, notices, contracts or notes. The text is sent to Claude, so use only material the client has cleared; every AI finding comes with a quote for you to check.|أي ملف آخر، مثل السياسات أو الإشعارات أو العقود أو الملاحظات. يُرسل النص إلى Claude، فلا تستخدم إلا ما وافق عليه العميل؛ ويأتي كل استنتاج مع اقتباس لتتحقق منه.
+RoPA completeness ratings (legal basis, retention, security measures, transfers) and ratings from the questionnaire's personal data protection answers.|تقييمات اكتمال السجل (الأساس النظامي والاحتفاظ والتدابير الأمنية والنقل)، وتقييمات من إجابات حماية البيانات الشخصية في الاستبيان.

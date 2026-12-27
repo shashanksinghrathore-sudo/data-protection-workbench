@@ -18,6 +18,8 @@
     if (L.lang !== "ar" || typeof t !== "string") return t;
     const k = t.replace(/\s+/g, " ").trim(); if (!/[A-Za-z]{2}/.test(k)) return t;
     const hit = has(k); if (hit) return hit;
+    // A sentence shortened for a list: translate the whole sentence, then shorten that.
+    if (k.length > 40 && k.endsWith("…")) { const full = Object.keys(L.D.s).find((x) => x.startsWith(k.slice(0, -1).trimEnd())); if (full) { const a = L.D.s[full]; return a.length > k.length ? a.slice(0, k.length - 1).trimEnd() + "…" : a; } }
     for (const [re, to] of pats) if (re.test(k)) return k.replace(re, to);
     if ((depth || 0) > 4) return t;
     const go = (x) => tr(x, (depth || 0) + 1);
@@ -80,5 +82,5 @@
   L.sheets = (s) => (L.lang !== "ar" ? s : s.map(deep));
   document.addEventListener("click", (e) => { if (e.target.id === "b-lang") set(L.lang === "ar" ? "en" : "ar"); });
   let want = "en"; try { want = localStorage.getItem(KEY) || "en"; } catch (_) { /* private window */ }
-  if (want === "ar") set("ar", true);
+  if (want === "ar") set("ar", true); else if (!document.documentElement.lang) document.documentElement.lang = "en";
 })();
