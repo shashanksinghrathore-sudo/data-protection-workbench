@@ -15,7 +15,8 @@
 - Input validated with zod on every route; JSON bodies limited to 12 MB, assessment state to 8 MB.
 - Content Security Policy: scripts, workers, styles and fonts only from the app itself (no third-party origins), no inline scripts, no framing (`frame-ancestors 'none'`), plus Helmet's other headers.
 - Third-party libraries and fonts are bundled in `web/vendor/`, each script loaded with a subresource integrity hash. `npm run verify-vendor` (also part of the tests) checks every file against `web/vendor/manifest.json` and fails if any page loads from another origin.
-- PDFs are read with pdf.js's font evaluation turned off (`isEvalSupported: false`), and the CSP blocks `eval` in any case.
+- Client spreadsheets are read with SheetJS 0.20.3 and PDFs with pdf.js 6.5.438. Both are past the published advisories (SheetJS CVE-2023-30533 and CVE-2024-22363; pdf.js CVE-2024-4367), and `npm audit` reports none for this pdf.js version.
+- PDFs are read with pdf.js's font evaluation turned off (`isEvalSupported: false`), and the CSP blocks `eval` in any case. pdf.js's worker module is loaded on the page as an integrity-checked script, so no unchecked worker script runs.
 - HTML pages are served `no-store`.
 
 **Tenancy**
@@ -49,25 +50,19 @@
 
 ## Known gaps, in priority order
 
-1. **Outdated file-reading libraries.** The bundled versions match the prototype. Two have
-   published advisories that matter because they read client files in the browser:
-   SheetJS 0.18.5 (prototype pollution, CVE-2023-30533; regular-expression denial of service,
-   CVE-2024-22363; fixed in 0.20.2, distributed from SheetJS's own site, not npm) and pdf.js
-   3.11.174 (code execution through crafted fonts, CVE-2024-4367; fixed in 4.2.67, and mitigated
-   here by `isEvalSupported: false` and the CSP). Upgrade both and re-test imports and exports.
-2. **Single sign-on and MFA.** Add OIDC/SAML (Microsoft Entra ID first) and TOTP for password accounts.
-3. **Rate limiting is per process.** Use a shared store (or the load balancer's limits) when running several instances.
-4. **No email.** Temporary passwords are shown to the admin. Add invitation emails with one-time links.
-5. **Field-level encryption.** The database should be encrypted at rest by the provider; consider
+1. **Single sign-on and MFA.** Add OIDC/SAML (Microsoft Entra ID first) and TOTP for password accounts.
+2. **Rate limiting is per process.** Use a shared store (or the load balancer's limits) when running several instances.
+3. **No email.** Temporary passwords are shown to the admin. Add invitation emails with one-time links.
+4. **Field-level encryption.** The database should be encrypted at rest by the provider; consider
    encrypting `assessments.state` with a per-organisation key for defence in depth.
-6. **No malware scanning of uploads.** Add a scanner (for example ClamAV, run in-country) before
+5. **No malware scanning of uploads.** Add a scanner (for example ClamAV, run in-country) before
    files are stored, and quarantine anything flagged.
-7. **Evidence key rotation.** Files are wrapped with one master key. Add key versioning so the key
+6. **Evidence key rotation.** Files are wrapped with one master key. Add key versioning so the key
    can be rotated by re-wrapping file keys without re-encrypting files.
-8. **AI prompt built in the browser.** `/api/ai/json` forwards the prompt the workbench builds, so
+7. **AI prompt built in the browser.** `/api/ai/json` forwards the prompt the workbench builds, so
    any signed-in user of an AI-enabled organisation can send their own text (limited to 60 calls an
    hour). Move prompt building to the server, so the browser only sends the document text.
-9. **External review.** Commission a penetration test and threat model before the first client goes live.
+8. **External review.** Commission a penetration test and threat model before the first client goes live.
 
 ## Reporting a problem
 

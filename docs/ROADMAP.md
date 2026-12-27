@@ -25,8 +25,10 @@
 - Audit trail retention; stronger not-legal-advice statement and reviewer line on every export
 - Draft DPA, sub-processor list, retention schedule, incident runbook, AI authorisation and the Workbench's own RoPA and DPIA (`docs/legal/`)
 
+## 0.2.3: file-reading libraries
+- SheetJS 0.20.3 and pdf.js 6.5.438 (legacy build), past their published advisories
+
 ## 0.3: ready for a pilot client
-- Upgrade SheetJS and pdf.js past their published advisories (SECURITY.md, gap 1)
 - Invitation emails with one-time links; password reset by email; due-date reminders by email
 - Single sign-on (Microsoft Entra ID) and MFA
 - Malware scanning of uploads; evidence key rotation; object-storage driver for evidence

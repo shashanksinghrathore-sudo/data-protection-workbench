@@ -8,10 +8,11 @@
       "licenseFile": "licenses/docx-8.5.0.txt"
     },
     "xlsx": {
-      "version": "0.18.5",
-      "npmIntegrity": "sha512-dmg3LCjBPHZnQp5/F/+nnTa+miPJxUXB6vtk42YjBBKayDNagxGEeIdWApkYPOf3Z3pm3k62Knjzp7lMeTEtFQ==",
+      "version": "0.20.3",
+      "source": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz (SheetJS no longer publishes to npm)",
+      "tarballSha512": "sha512-oLDq3jw7AcLqKWH2AhCpVTZl8mf6X2YReP+Neh0SJUzV/BdZYjth94tG5toiMB1PPrYtxOCfaoUCkvtuH+3AJA==",
       "license": "Apache-2.0",
-      "licenseFile": "licenses/xlsx-0.18.5.txt"
+      "licenseFile": "licenses/xlsx-0.20.3.txt"
     },
     "jspdf": {
       "version": "2.5.1",
@@ -32,10 +33,10 @@
       "licenseFile": "licenses/jszip-3.10.1.txt"
     },
     "pdfjs-dist": {
-      "version": "3.11.174",
-      "npmIntegrity": "sha512-TdTZPf1trZ8/UFu5Cx/GXB7GZM30LT+wWUNfsi6Bq8ePLnb+woNKtDymI2mxZYBpMbonNFqKmiz684DIfnd8dA==",
+      "version": "6.5.438",
+      "npmIntegrity": "sha512-vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JYOvLhP756boddFxpA==",
       "license": "Apache-2.0",
-      "licenseFile": "licenses/pdfjs-dist-3.11.174.txt"
+      "licenseFile": "licenses/pdfjs-dist-6.5.438.txt"
     },
     "@fontsource/plus-jakarta-sans": {
       "version": "5.2.8",
@@ -49,11 +50,6 @@
       "package": "docx",
       "from": "build/index.umd.js",
       "sha384": "sha384-4xaIisuLEy2lo2HkB2C4rEf7v8jbTb2kuogX6TkuEt9feTWKBSFSOzsqNNbV+sKh"
-    },
-    "xlsx-0.18.5.full.min.js": {
-      "package": "xlsx",
-      "from": "dist/xlsx.full.min.js",
-      "sha384": "sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw"
     },
     "jspdf-2.5.1.umd.min.js": {
       "package": "jspdf",
@@ -69,16 +65,6 @@
       "package": "jszip",
       "from": "dist/jszip.min.js",
       "sha384": "sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG"
-    },
-    "pdfjs-3.11.174.min.js": {
-      "package": "pdfjs-dist",
-      "from": "build/pdf.min.js",
-      "sha384": "sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e"
-    },
-    "pdfjs-3.11.174.worker.min.js": {
-      "package": "pdfjs-dist",
-      "from": "build/pdf.worker.min.js",
-      "sha384": "sha384-SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2"
     },
     "fonts/plus-jakarta-sans-latin-400-normal.woff2": {
       "package": "@fontsource/plus-jakarta-sans",
@@ -134,6 +120,21 @@
       "package": "@fontsource/plus-jakarta-sans",
       "from": "generated from 400.css to 800.css (latin and latin-ext, woff2)",
       "sha384": "sha384-+9Agr6mEVxAzlXJxdfjxGpBLsQhYPSmHqdhbtdcwXHoQth985AkCjrpSKOH1Y/Qk"
+    },
+    "xlsx-0.20.3.full.min.js": {
+      "package": "xlsx",
+      "from": "package/dist/xlsx.full.min.js",
+      "sha384": "sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT"
+    },
+    "pdfjs-6.5.438.legacy.min.mjs": {
+      "package": "pdfjs-dist",
+      "from": "legacy/build/pdf.min.mjs",
+      "sha384": "sha384-8Nzt4NtLKsO5Ksqwrdc+JzLh0297H8590bi0lcBPKcMRxReio/DNZsRsiBMZydqe"
+    },
+    "pdfjs-6.5.438.legacy.worker.min.mjs": {
+      "package": "pdfjs-dist",
+      "from": "legacy/build/pdf.worker.min.mjs",
+      "sha384": "sha384-h2OX4gf3I6e1sZFfB/7wpAKzqaygzUba1e7GWT5x1gZqWrNDRIrSERQHlEFPSfu+"
     }
   }
 }
