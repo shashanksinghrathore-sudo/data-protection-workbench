@@ -62,3 +62,17 @@ cd server && TEST_DATABASE_URL=postgres://localhost/dpw_test npm test
 ```
 
 The acceptance suites are `qa/uat/uat.js` and `qa/uat/uat-new.js`; each needs a running server with a fresh database.
+
+## 0.3.1: the evidence rule (28 December 2026)
+| Check | Result |
+|---|---|
+| Server tests | 72 of 72 (6 new: who may accept a rating, server-set name and date, audit entry, file links for each kind of rating) |
+| Sample-firm scenarios | 100 of 100 (each now also checks claimed, linked and accepted ratings) |
+| Acceptance tests | 48 of 48, and 18 of 18 in the 0.3 suite (N16 to N18 are new) |
+
+Test fix: N12 called an address that does not exist when assigning its consultant and ignored the error. It now uses
+the right one and stops if the assignment fails.
+
+Known limits: the rule checks that evidence exists, not that it proves the point. Files belong to the client, not to one
+assessment, so a file attached to an area also supports that area in a reassessment. Files kept from the bulk upload do
+not count until they are attached to a requirement.

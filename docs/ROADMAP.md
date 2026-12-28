@@ -28,7 +28,7 @@
 ## 0.2.3: file-reading libraries
 - SheetJS 0.20.3 and pdf.js 6.5.438 (legacy build), past their published advisories
 
-## 0.3 (this release): regulator alignment, security, Arabic and AI
+## 0.3: regulator alignment, security, Arabic and AI
 - Answer pack for regulator self-assessments (SDAIA first, plus ICO, DPC, Singapore, OAIC and others)
 - Library approvals: who approved each entry, their qualification and when
 - Law changes: Atlas syncs are logged and flag affected assessments and actions
@@ -36,6 +36,13 @@
 - Two-step sign-in, single sign-on, malware scanning, key rotation, shared rate limits
 - Arabic interface and Word and Excel exports (machine-drafted); AI assessment module
 - 101 jurisdictions ([COVERAGE.md](COVERAGE.md)); 100 cross-jurisdiction tests ([TEST_REPORT.md](TEST_REPORT.md))
+
+## 0.3.1 (this release): the evidence rule
+- "Compliant" counts only with evidence: an attached file, a link in the evidence field, or a consultant's recorded
+  reason. Without one it shows as "Claimed, no evidence" in every status, count, report and self-assessment pack
+- Files attach to law areas, sector requirements, whole instruments, data management domains and AI requirements
+- Only intellect& staff can accept a rating without a file. The server sets the name and date, and D2 lists each one
+- Next: evidence requests by link, reminders and expiry dates
 
 ## 0.4: ready for a pilot client
 - Invitation emails with one-time links; password reset by email; due-date reminders by email

@@ -10,6 +10,26 @@ const MAX_STATE_BYTES = 8 * 1024 * 1024;
 const state = z.record(z.string(), z.unknown()).refine((s) => JSON.stringify(s).length <= MAX_STATE_BYTES, "Assessment is too large.");
 const summary = (a) => ({ id: a.id, orgId: a.org_id, orgName: a.org_name, name: a.name, version: a.version, gaps: a.gaps, updatedAt: a.updated_at, createdAt: a.created_at, updatedBy: a.updated_by_email || null });
 
+/* "Compliant" without a file or link needs a consultant's recorded reason (state.evOk). Only intellect& staff may
+   record or change one, and the server sets the name and date, so neither can be edited in the browser. */
+const reason = z.object({ reason: z.string().trim().min(10).max(1000), on: z.array(z.string().max(220)).max(200) });
+const isStaff = (u) => ["platform_admin", "consultant"].includes(u.role);
+function sealReasons(user, next, prev) {
+  prev = prev && typeof prev === "object" ? prev : {};
+  const given = next.evOk && typeof next.evOk === "object" ? next.evOk : {};
+  if (!isStaff(user)) return { state: { ...next, evOk: prev }, recorded: [] };
+  const evOk = {}, recorded = [];
+  for (const [k, v] of Object.entries(given).slice(0, 2000)) {
+    const p = reason.safeParse(v);
+    if (!p.success || k.length > 220 || k === "__proto__") continue;
+    const old = Object.hasOwn(prev, k) ? prev[k] : null;
+    if (old && old.reason === p.data.reason && JSON.stringify(old.on) === JSON.stringify(p.data.on)) { evOk[k] = old; continue; }
+    evOk[k] = { ...p.data, by: user.name || user.email, at: new Date().toISOString().slice(0, 10) };
+    recorded.push(k);
+  }
+  return { state: { ...next, evOk }, recorded };
+}
+
 export function assessmentRoutes(pool) {
   const r = Router();
 
@@ -43,11 +63,13 @@ export function assessmentRoutes(pool) {
     if (!body.success) return res.status(400).json({ error: "invalid", message: body.error.issues[0]?.message || "Invalid assessment." });
     const orgId = body.data.orgId || req.user.org_id;
     if (!(await canAccessOrg(pool, req.user, orgId))) return res.status(403).json({ error: "forbidden", message: "Choose an organisation you have access to." });
+    const sealed = sealReasons(req.user, body.data.state, null);
     const { rows } = await pool.query(
       `INSERT INTO assessments (org_id, name, state, gaps, created_by, updated_by) VALUES ($1,$2,$3,$4,$5,$5)
-       RETURNING id, org_id, name, version, gaps, updated_at, created_at`, [orgId, body.data.name, body.data.state, body.data.gaps, req.user.id]);
+       RETURNING id, org_id, name, version, gaps, updated_at, created_at`, [orgId, body.data.name, sealed.state, body.data.gaps, req.user.id]);
     await audit(pool, req, "assessment_created", { orgId, target: rows[0].id });
-    res.status(201).json({ assessment: summary(rows[0]) });
+    if (sealed.recorded.length) await audit(pool, req, "rating_accepted_without_file", { orgId, target: rows[0].id, detail: { refs: sealed.recorded.slice(0, 50) } });
+    res.status(201).json({ assessment: { ...summary(rows[0]), evOk: sealed.state.evOk } });
   });
 
   r.get("/:id", async (req, res) => {
@@ -61,12 +83,16 @@ export function assessmentRoutes(pool) {
     if (!body.success) return res.status(400).json({ error: "invalid", message: body.error.issues[0]?.message || "Invalid assessment." });
     const a = await load(req, res, false);
     if (!a) return;
+    // If another save lands after this read, the version check below refuses the update.
+    const prev = (await pool.query("SELECT state->'evOk' AS ok FROM assessments WHERE id = $1 AND version = $2", [a.id, body.data.version])).rows[0];
+    const sealed = sealReasons(req.user, body.data.state, prev?.ok);
     const { rows } = await pool.query(
       `UPDATE assessments SET state = $3, name = COALESCE($4, name), gaps = COALESCE($5, gaps), version = version + 1, updated_by = $6, updated_at = now()
         WHERE id = $1 AND version = $2 RETURNING id, org_id, name, version, gaps, updated_at, created_at`,
-      [a.id, body.data.version, body.data.state, body.data.name ?? null, body.data.gaps ?? null, req.user.id]);
+      [a.id, body.data.version, sealed.state, body.data.name ?? null, body.data.gaps ?? null, req.user.id]);
     if (!rows[0]) return res.status(409).json({ error: "conflict", message: "Someone else saved this assessment after you opened it. Reload to see their changes.", version: a.version });
-    res.json({ assessment: summary({ ...rows[0], org_name: a.org_name }) });
+    if (sealed.recorded.length) await audit(pool, req, "rating_accepted_without_file", { orgId: a.org_id, target: a.id, detail: { refs: sealed.recorded.slice(0, 50) } });
+    res.json({ assessment: { ...summary({ ...rows[0], org_name: a.org_name }), evOk: sealed.state.evOk } });
   });
 
   r.delete("/:id", requireRole("platform_admin", "consultant", "client_admin"), async (req, res) => {

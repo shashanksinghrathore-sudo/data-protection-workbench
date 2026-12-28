@@ -28,6 +28,18 @@ async function scenario({ firm, mix, LAWS, first }) {
   // Rate every law area: alternate N, P, C.
   X.pdpl.forEach((x, k) => x.a.checks.forEach((_, i) => (S.pdpl[x.a.n + "." + i] = ["N", "P", "C"][(k + i) % 3])));
   X = compute(); X.insts.filter((x) => x.on && x.set).forEach((x) => x.items.forEach((i, k) => (S.req[i.k] = ["N", "C", "P"][k % 3]))); X = compute();
+  // --- Evidence rule: "compliant" without evidence is a claim, everywhere it is shown
+  const cRated = X.pdpl.filter((x) => x.ans.includes("C")); if (!cRated.length || cRated.some((x) => x.eff.includes("C"))) fail("bug", "a compliant rating counted without evidence");
+  if (evClaims().length !== X.ev.length || X.pdplCount.C + X.instCount.C) fail("bug", "claims are missing from the evidence list");
+  for (const z of saList()) if (saRows(z).some((r) => r.st === "C")) fail("legal", "self-assessment " + z.id + " answers compliant from an unsupported claim");
+  if (!JSON.stringify(d2()).includes("Claimed, evidence pending")) fail("uat", "D2 does not list the claims");
+  const g0 = X.gaps.length, a0 = cRated[0].a.n, k0 = "area:" + a0;
+  S.pdplEv[a0] = "Privacy policy v2"; X = compute(); if (evSup(k0)) fail("bug", "a document name alone counted as evidence");
+  S.pdplEv[a0] = "Privacy policy v2, https://docs.example.com/policy"; X = compute(); if (!evSup(k0) || !X.pdpl.find((x) => x.a.n === a0).eff.includes("C")) fail("bug", "a link did not confirm the rating");
+  delete S.pdplEv[a0]; S.evOk[k0] = { reason: "Seen on screen during the walkthrough", by: "Tester", at: "2027-01-05", on: evRefs(k0) }; X = compute(); if (!evSup(k0)) fail("bug", "a recorded reason did not confirm the rating");
+  if (!JSON.stringify(d2()).includes("Seen on screen")) fail("uat", "D2 does not disclose the consultant's reason");
+  const free = M.areas.find((z) => z.n === a0).checks.map((_, i) => a0 + "." + i).find((c) => S.pdpl[c] !== "C"); const was = S.pdpl[free]; if (free) { S.pdpl[free] = "C"; if (evSup(k0)) fail("bug", "an old reason covered a new rating"); S.pdpl[free] = was; }
+  X = compute(); if (X.gaps.length !== g0) fail("bug", "evidence changed the number of gaps");
   // --- Legal: the right laws, only the right laws
   const all = (j) => (X.regs[j] || []);
   for (const j of js) {

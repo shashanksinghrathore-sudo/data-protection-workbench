@@ -44,6 +44,7 @@
     const list = H.orgId ? (await api("GET", "/api/assessments?org=" + H.orgId)).assessments : [];
     const pick = want || (list[0] && list[0].id);
     if (pick) await openAssessment(pick, false);
+    await loadEvidence(true); // ratings depend on it: load it before the first calculation
     await domReady;
     installOverrides();
   })();
@@ -51,6 +52,7 @@
   async function openAssessment(id, rerender) {
     const a = (await api("GET", "/api/assessments/" + id)).assessment;
     H.id = a.id; H.version = a.version; H.orgId = a.orgId; H.current = a.state; H.conflict = false;
+    if (rerender) await loadEvidence(true);
     sessionStorage.setItem("dpw.org", a.orgId);
     history.replaceState(null, "", "?a=" + a.id + location.hash);
     if (rerender) { S = migrateState(a.state); H.current = S; window.upReset && upReset(); go("2.3"); }
@@ -74,11 +76,11 @@
         if (!H.id) {
           if (!H.orgId) { setStatus("Not saved: no organisation"); toast("Ask an administrator to give you access to an organisation."); return; }
           const a = (await api("POST", "/api/assessments", { orgId: H.orgId, name, state: st, gaps: gapsNow() })).assessment;
-          H.id = a.id; H.version = a.version;
+          H.id = a.id; H.version = a.version; takeReasons(a.evOk);
           history.replaceState(null, "", "?a=" + a.id + location.hash);
         } else {
           const a = (await api("PUT", "/api/assessments/" + H.id, { version: H.version, name, state: st, gaps: gapsNow() })).assessment;
-          H.version = a.version;
+          H.version = a.version; takeReasons(a.evOk);
         }
         setStatus("Saved");
       } catch (e) {
@@ -87,6 +89,11 @@
       }
     })();
     await H.saving; H.saving = null;
+  }
+  // The server records who accepted a rating without a file, and when. Take its version of each reason.
+  function takeReasons(ok) {
+    if (!ok || !S.evOk) return;
+    for (const k of Object.keys(S.evOk)) if (ok[k] && ok[k].reason === S.evOk[k].reason) S.evOk[k] = ok[k];
   }
   window.addEventListener("beforeunload", (e) => { if (H.dirty && !H.conflict) { flush(); e.preventDefault(); } });
 
@@ -174,6 +181,7 @@
         const src = (await api("GET", "/api/assessments/" + b.dataset.id)).assessment;
         const name = (src.name + " (reassessment " + new Date().toLocaleDateString("en-GB", { month: "short", year: "numeric" }) + ")").slice(0, 200);
         const st = src.state;
+        st.evOk = {}; // a consultant's reason belongs to the assessment it was given for
         const a = (await api("POST", "/api/assessments", { orgId: src.orgId, name, state: st, gaps: src.gaps })).assessment;
         await openAssessment(a.id, true); document.querySelector("#saved-panel").hidden = true;
         toast("Reassessment started from a copy. Update the ratings, then send the initiatives to the tracker again.", 7000);
@@ -216,9 +224,13 @@
   H.ev = null; // cached evidence list for the organisation
   async function loadEvidence(force) {
     if (!H.evidenceOn || !H.orgId) return [];
-    if (!H.ev || force) { try { H.ev = await DPWEvidence.list(H.orgId); } catch (_) { H.ev = []; } }
+    if (!H.ev || force) { H.evRefs = {};
+      try { H.ev = await DPWEvidence.list(H.orgId); H.evOrg = H.orgId; }
+      catch (_) { H.ev = []; domReady.then(() => toast("The evidence list did not load, so ratings with files show as claimed. Reload the page.", 8000)); }
+      H.ev.forEach((f) => f.links.forEach((l) => { const k = l.kind + ":" + l.ref; H.evRefs[k] = (H.evRefs[k] || 0) + 1; })); }
     return H.ev;
   }
+  H.evCount = (k) => (H.evRefs && H.evOrg === H.orgId && H.evRefs[k]) || 0; // used by the evidence rule in modules.js
   async function uploadFiles(files, links) {
     if (!H.id) await flush();
     if (!H.id) { toast("Make a change first so the assessment is saved, then upload evidence."); return; }
@@ -229,7 +241,7 @@
     }
     if (n) toast(`Kept ${n} file${n > 1 ? "s" : ""} as evidence`);
     await loadEvidence(true);
-    injectEvidence();
+    window.render(); // a new file can confirm a claimed rating
   }
   function evWidget(kind, ref) {
     const files = (H.ev || []).filter((f) => f.links.some((l) => l.kind === kind && l.ref === String(ref)));
@@ -240,8 +252,8 @@
     if (!H.evidenceOn || (S && S.example)) return;
     if (!H.ev) { loadEvidence().then(() => { if (H.ev) injectEvidence(); }); return; }
     document.querySelectorAll(".dpw-ev").forEach((el) => el.remove());
-    // Step 2.1: one evidence slot per law area, under "Evidence reviewed".
-    document.querySelectorAll("input[data-pe]").forEach((inp) => inp.closest(".f").insertAdjacentHTML("beforeend", evWidget("area", inp.dataset.pe)));
+    // Steps 2.1 and 2.2 and the AI assessment: a slot wherever a compliant rating needs evidence.
+    document.querySelectorAll("[data-supw]").forEach((el) => { const k = el.dataset.supw, i = k.indexOf(":"); el.insertAdjacentHTML("beforeend", evWidget(k.slice(0, i), k.slice(i + 1))); });
     // Step 1.2: one evidence slot per information request.
     document.querySelectorAll('input[data-rfi][data-k="doc"]').forEach((inp) => inp.parentElement.insertAdjacentHTML("beforeend", evWidget("rfi", +inp.dataset.rfi + 1)));
   }

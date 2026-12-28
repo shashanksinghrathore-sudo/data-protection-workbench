@@ -7,7 +7,7 @@ import { audit, canAccessOrg } from "../security.js";
 
 export const MAX_EVIDENCE_BYTES = 25 * 1024 * 1024;
 const uuid = z.string().uuid();
-const KINDS = ["law", "area", "rfi", "ropa", "action", "gap"];
+const KINDS = ["law", "area", "req", "inst", "dm", "ai", "rfi", "ropa", "action", "gap"];
 const link = z.object({ kind: z.enum(KINDS), ref: z.string().trim().min(1).max(200) });
 
 // Allowed file types, checked by extension and by the file's first bytes.
@@ -130,7 +130,7 @@ export function evidenceRoutes(pool, storage, scanner = null) {
         WHERE e.org_id = $1 AND e.deleted_at IS NULL
           AND ($2::uuid IS NULL OR e.assessment_id = $2)
           AND ($3::text IS NULL OR EXISTS (SELECT 1 FROM evidence_links x WHERE x.evidence_id = e.id AND x.kind = $3 AND ($4::text IS NULL OR x.ref = $4)))
-        GROUP BY e.id, u.email ORDER BY e.uploaded_at DESC LIMIT 1000`,
+        GROUP BY e.id, u.email ORDER BY e.uploaded_at DESC LIMIT 5000`,
       [q.data.org, q.data.assessment || null, q.data.kind || null, q.data.ref || null]);
     res.json({ evidence: rows.map(out) });
   });
