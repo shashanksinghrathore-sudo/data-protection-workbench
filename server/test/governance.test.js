@@ -144,7 +144,7 @@ describe("organisation export", () => {
     assert.equal(r.status, 200);
     assert.equal(r.headers.get("content-type"), "application/zip");
     const files = unzip(r.buf);
-    for (const f of ["README.txt", "organisation.json", "users.json", "assessments.json", "evidence.json", "remediationActions.json", "auditTrail.json"]) assert.ok(files[f], f);
+    for (const f of ["README.txt", "organisation.json", "users.json", "assessments.json", "evidence.json", "remediationActions.json", "evidenceRequests.json", "evidenceRequestUpdates.json", "auditTrail.json"]) assert.ok(files[f], f);
     assert.equal(JSON.parse(files["assessments.json"])[0].name, "Baseline");
     assert.ok(!files["users.json"].toString().includes("password"), "no password hashes");
     const ev = Object.keys(files).find((k) => k.startsWith(`evidence/${fileId}-`));

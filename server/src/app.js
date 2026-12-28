@@ -12,6 +12,7 @@ import { libraryRoutes } from "./routes/library.js";
 import { createOidc } from "./oidc.js";
 import { createScanner } from "./scanner.js";
 import { createSecretBox } from "./secretbox.js";
+import { requestRoutes } from "./routes/requests.js";
 import { remediationRoutes } from "./routes/remediation.js";
 import { csrfGuard, requireUser, sessionMiddleware } from "./security.js";
 
@@ -61,6 +62,7 @@ export function createApp({ pool, cfg, aiClient, storage, scanner, oidc } = {}) 
   api.use("/assessments", assessmentRoutes(pool));
   api.use("/ai", aiRoutes(pool, cfg, { client: aiClient }));
   api.use("/", evidenceRoutes(pool, storage, scanner));
+  api.use("/", requestRoutes(pool));
   api.use("/", libraryRoutes(pool));
   api.use("/", remediationRoutes(pool));
   api.use("/", governanceRoutes(pool, cfg, storage));

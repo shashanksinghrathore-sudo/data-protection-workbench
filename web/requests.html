@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evidence requests · Data Protection Workbench</title>
+<link rel="stylesheet" href="/vendor/fonts.css">
+<link rel="stylesheet" href="hosted.css">
+</head>
+<body>
+<main class="wrap wide">
+  <div class="top">
+    <div><p class="brand">intellect&amp;</p><h1>Evidence requests</h1><p class="sub" id="who"></p></div>
+    <div class="row" style="align-items:center;gap:14px;flex:0 1 auto;min-width:0">
+      <div id="org-wrap" hidden style="flex:0 0 auto"><label for="org" class="vh">Client</label><select id="org"></select></div>
+      <a href="/tracker.html" id="to-tracker" style="flex:0 0 auto">Remediation tracker</a>
+      <a href="/" style="flex:0 0 auto">Back to the workbench</a>
+    </div>
+  </div>
+
+  <section class="tiles" id="tiles" aria-label="Summary"></section>
+
+  <section class="card">
+    <div class="top" style="margin-bottom:8px">
+      <div style="flex:1 1 320px"><h2>Requests</h2><p class="sub" style="margin:0" id="intro"></p></div>
+      <div class="row" id="mgr" hidden style="gap:8px;flex:0 1 auto"><button class="btn sm" id="b-add" type="button">New request</button><button class="btn sm" id="b-remind" type="button">Remind about all outstanding</button><button class="btn sm" id="b-copy" type="button">Copy reminder text</button></div>
+    </div>
+    <form id="f-add" class="row" hidden>
+      <div style="flex:2 1 260px"><label for="add-title">Document or information needed</label><input id="add-title" required maxlength="300" placeholder="For example: Signed data processing agreement with the payroll provider"></div>
+      <div><label for="add-who">Ask</label><select id="add-who"></select></div>
+      <div><label for="add-due">Due</label><input id="add-due" type="date"></div>
+      <div style="flex:0 0 auto"><button class="btn primary" type="submit">Send request</button></div>
+    </form>
+    <div class="row filters">
+      <div><label for="flt-status">Show</label><select id="flt-status"><option value="open">Open</option><option value="mine">Waiting for me</option><option value="overdue">Overdue</option><option value="submitted">Waiting for review</option><option value="accepted">Accepted</option><option value="">All</option></select></div>
+      <div><label for="flt-q">Search</label><input id="flt-q" type="search" placeholder="Document or requirement"></div>
+    </div>
+    <div class="scroll"><table class="actions"><thead><tr><th>Needed</th><th>Asked of</th><th>Due</th><th>Status</th><th>Files</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+
+  <section class="card" id="detail" hidden aria-live="polite" tabindex="-1"></section>
+
+  <section class="card" id="sec-exp" hidden>
+    <h2>Evidence that is out of date</h2>
+    <p class="sub">Files that have expired, or will within 30 days. An expired file is kept, but ratings that rely on it alone go back to "Claimed, no evidence".</p>
+    <div class="scroll"><table><thead><tr><th>File</th><th>Expires</th><th></th></tr></thead><tbody id="exp-rows"></tbody></table></div>
+  </section>
+  <div id="toast" class="toast" role="status" hidden></div>
+</main>
+<p class="legal-links"><a href="/privacy.html">Privacy notice</a> · <a href="/terms.html">Terms of use</a> · <a href="/api/me/data" download>My account data</a></p>
+<script src="evidence.js"></script>
+<script src="requests.js"></script>
+</body>
+</html>

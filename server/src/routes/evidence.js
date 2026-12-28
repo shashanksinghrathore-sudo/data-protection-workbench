@@ -3,11 +3,12 @@ import crypto from "node:crypto";
 import express, { Router } from "express";
 import { z } from "zod";
 import { tx } from "../db.js";
-import { audit, canAccessOrg } from "../security.js";
+import { toDate, today } from "../dates.js";
+import { STAFF, audit, canAccessOrg } from "../security.js";
 
 export const MAX_EVIDENCE_BYTES = 25 * 1024 * 1024;
 const uuid = z.string().uuid();
-const KINDS = ["law", "area", "req", "inst", "dm", "ai", "rfi", "ropa", "action", "gap"];
+const KINDS = ["law", "area", "req", "inst", "dm", "ai", "rfi", "ropa", "action", "gap", "request"];
 const link = z.object({ kind: z.enum(KINDS), ref: z.string().trim().min(1).max(200) });
 
 // Allowed file types, checked by extension and by the file's first bytes.
@@ -42,6 +43,7 @@ const cleanName = (s) => String(s).replace(/[\u0000-\u001f\u007f"\\/]/g, "_").re
 const out = (e) => ({
   id: e.id, orgId: e.org_id, assessmentId: e.assessment_id, filename: e.filename, contentType: e.content_type, size: Number(e.size_bytes),
   sha256: e.sha256, note: e.note, uploadedAt: e.uploaded_at, uploadedBy: e.uploaded_by_email || null, links: e.links || [], scan: e.scan_status,
+  expiresOn: toDate(e.expires_on), expired: !!e.expires_on && toDate(e.expires_on) < today(),
 });
 
 export function evidenceRoutes(pool, storage, scanner = null) {
@@ -58,12 +60,15 @@ export function evidenceRoutes(pool, storage, scanner = null) {
   }
 
   async function checkLinks(orgId, links) {
-    // Action links must point at an action of the same organisation.
-    const actions = links.filter((l) => l.kind === "action").map((l) => l.ref);
-    if (!actions.length) return true;
-    if (!actions.every((a) => uuid.safeParse(a).success)) return false;
-    const { rowCount } = await pool.query("SELECT 1 FROM remediation_actions WHERE id = ANY($1) AND org_id = $2", [actions, orgId]);
-    return rowCount === new Set(actions).size;
+    // Links to actions and evidence requests must point at one of the same organisation.
+    for (const [kind, table] of [["action", "remediation_actions"], ["request", "evidence_requests"]]) {
+      const ids = new Set(links.filter((l) => l.kind === kind).map((l) => l.ref));
+      if (!ids.size) continue;
+      if (![...ids].every((a) => uuid.safeParse(a).success)) return false;
+      const { rowCount } = await pool.query(`SELECT 1 FROM ${table} WHERE id = ANY($1) AND org_id = $2`, [[...ids], orgId]);
+      if (rowCount !== ids.size) return false;
+    }
+    return true;
   }
 
   // Upload: the request body is the file itself; name and links come in headers and the query.
@@ -93,7 +98,7 @@ export function evidenceRoutes(pool, storage, scanner = null) {
       if (!parsed.success) return res.status(400).json({ error: "invalid", message: "Invalid evidence links." });
       links = parsed.data;
     }
-    if (!(await checkLinks(q.data.org, links))) return res.status(400).json({ error: "invalid", message: "An action link points outside this organisation." });
+    if (!(await checkLinks(q.data.org, links))) return res.status(400).json({ error: "invalid", message: "A link points outside this organisation." });
     if (q.data.assessment) {
       const { rows } = await pool.query("SELECT org_id FROM assessments WHERE id = $1", [q.data.assessment]);
       if (rows[0]?.org_id !== q.data.org) return res.status(400).json({ error: "invalid", message: "The assessment belongs to another organisation." });
@@ -152,19 +157,22 @@ export function evidenceRoutes(pool, storage, scanner = null) {
   });
 
   r.patch("/evidence/:id", async (req, res) => {
-    const body = z.object({ note: z.string().max(1000).optional(), links: z.array(link).max(50).optional() }).safeParse(req.body);
+    const body = z.object({ note: z.string().max(1000).optional(), links: z.array(link).max(50).optional(), expiresOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((s) => !isNaN(new Date(s + "T00:00:00Z")) && new Date(s + "T00:00:00Z").toISOString().startsWith(s)).nullable().optional() }).safeParse(req.body);
     if (!body.success) return res.status(400).json({ error: "invalid", message: "Invalid request." });
     const f = await loadFile(req, res);
     if (!f) return;
-    if (body.data.links && !(await checkLinks(f.org_id, body.data.links))) return res.status(400).json({ error: "invalid", message: "An action link points outside this organisation." });
+    if (body.data.links && !(await checkLinks(f.org_id, body.data.links))) return res.status(400).json({ error: "invalid", message: "A link points outside this organisation." });
+    // The expiry decides whether a rating still counts, so the client cannot move it.
+    if (body.data.expiresOn !== undefined && !STAFF.includes(req.user.role)) return res.status(403).json({ error: "forbidden", message: "Only an intellect& consultant can set when evidence expires." });
     await tx(pool, async (c) => {
       if (body.data.note !== undefined) await c.query("UPDATE evidence_files SET note = $2 WHERE id = $1", [f.id, body.data.note]);
+      if (body.data.expiresOn !== undefined) await c.query("UPDATE evidence_files SET expires_on = $2 WHERE id = $1", [f.id, body.data.expiresOn]);
       if (body.data.links) {
         await c.query("DELETE FROM evidence_links WHERE evidence_id = $1", [f.id]);
         for (const l of body.data.links) await c.query("INSERT INTO evidence_links (evidence_id, kind, ref) VALUES ($1,$2,$3) ON CONFLICT DO NOTHING", [f.id, l.kind, l.ref]);
       }
     });
-    await audit(pool, req, "evidence_updated", { orgId: f.org_id, target: f.id, detail: { links: body.data.links?.length } });
+    await audit(pool, req, "evidence_updated", { orgId: f.org_id, target: f.id, detail: { links: body.data.links?.length, expiresOn: body.data.expiresOn } });
     res.json({ ok: true });
   });
 

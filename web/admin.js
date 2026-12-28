@@ -121,7 +121,7 @@
         if (typed === null) return;
         const r = await api("DELETE", "/api/orgs/" + o.id, { confirm: typed });
         const c = r.certificate;
-        msg(`Deleted ${esc(o.name)} on ${esc(new Date(c.deletedAt).toLocaleString("en-GB"))}: ${c.users} users, ${c.assessments} assessments, ${c.evidenceFiles} evidence files, ${c.remediationActions} remediation actions. <a href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(c, null, 1))}" download="deletion_certificate.json">Download the deletion certificate</a>`, true, true);
+        msg(`Deleted ${esc(o.name)} on ${esc(new Date(c.deletedAt).toLocaleString("en-GB"))}: ${c.users} users, ${c.assessments} assessments, ${c.evidenceFiles} evidence files, ${c.evidenceRequests} evidence requests, ${c.remediationActions} remediation actions. <a href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(c, null, 1))}" download="deletion_certificate.json">Download the deletion certificate</a>`, true, true);
         S.orgs = (await api("GET", "/api/orgs")).orgs; S.users = (await api("GET", "/api/users")).users; render();
       }
       if (t.dataset.disable) { await api("PATCH", "/api/users/" + t.dataset.disable, { disabled: t.dataset.v === "1" }); S.users = (await api("GET", "/api/users")).users; render(); }

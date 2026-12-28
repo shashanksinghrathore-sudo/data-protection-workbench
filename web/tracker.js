@@ -42,6 +42,8 @@
   async function refresh() {
     const org = T.orgs.find((o) => o.id === T.org);
     $("#who").textContent = `${org ? org.name : ""} · ${T.me.email}`;
+    $("#to-req").hidden = !T.evidenceOn;
+    $("#to-req").href = "/requests.html?org=" + T.org;
     $("#b-csv").href = "/api/actions.csv?org=" + T.org;
     const r = await api("GET", "/api/actions?org=" + T.org);
     T.actions = r.actions; T.owners = r.owners;
@@ -176,7 +178,9 @@
     if (scroll) d.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  const isStaff = () => ["platform_admin", "consultant"].includes(T.me.role);
   function linkLabel(l) {
+    if (l.kind === "request") return EV.KIND.request;
     if (l.kind === "action") { const a = T.actions.find((x) => x.id === l.ref); return "Action " + (a ? (a.ref.startsWith("X-") ? a.title.slice(0, 40) : a.ref) : ""); }
     return (EV.KIND[l.kind] || l.kind) + " " + l.ref;
   }
@@ -187,8 +191,14 @@
     $("#ev-rows").innerHTML = T.evidence.map((f) => `<tr><td><a href="/api/evidence/${f.id}/download">${esc(f.filename)}</a><br><span class="sub">${EV.size(f.size)}</span></td>
       <td>${f.links.map((l) => `<span class="flag">${esc(linkLabel(l))}</span>`).join("") || '<span class="sub">Not linked</span>'}</td>
       <td>${fmtDate(f.uploadedAt)}<br><span class="sub">${esc(f.uploadedBy || "")}</span></td>
-      <td>${EV.mayDelete(T.me, f) ? `<button class="btn sm" data-del="${f.id}" type="button">Delete</button>` : ""}</td></tr>`).join("") || '<tr><td colspan="4">No evidence uploaded yet.</td></tr>';
+      <td>${isStaff() ? `<input type="date" data-exp="${f.id}" value="${f.expiresOn || ""}" aria-label="Valid until" style="min-width:130px">` : fmtDate(f.expiresOn) || '<span class="sub">No date</span>'}${f.expired ? '<span class="flag crit">Expired</span>' : ""}</td>
+      <td>${EV.mayDelete(T.me, f) ? `<button class="btn sm" data-del="${f.id}" type="button">Delete</button>` : ""}</td></tr>`).join("") || '<tr><td colspan="5">No evidence uploaded yet.</td></tr>';
   }
+  $("#ev-rows").addEventListener("change", async (e) => {
+    const el = e.target; if (!el.dataset.exp) return;
+    try { await api("PATCH", "/api/evidence/" + el.dataset.exp, { expiresOn: el.value || null }); toast("Saved"); } catch (err) { toast(err.message); }
+    await refresh();
+  });
   $("#ev-rows").addEventListener("click", async (e) => {
     const b = e.target.closest("[data-del]"); if (!b) return;
     if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = "Confirm delete"; return; }

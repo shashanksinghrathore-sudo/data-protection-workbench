@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import { Router } from "express";
 import { z } from "zod";
 import { tx } from "../db.js";
+import { toDate } from "../dates.js";
 import { audit, canAccessOrg } from "../security.js";
 
 const uuid = z.string().uuid();
@@ -31,7 +32,6 @@ const out = (a) => ({
   lastUpdateAt: a.last_update_at || a.updated_at, createdAt: a.created_at,
   overdue: !!(a.due_date && !CLOSED.includes(a.status) && toDate(a.due_date) < new Date().toISOString().slice(0, 10)),
 });
-function toDate(d) { return d instanceof Date ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` : String(d).slice(0, 10); }
 
 export function remediationRoutes(pool) {
   const r = Router();

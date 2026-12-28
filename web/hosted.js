@@ -210,7 +210,7 @@
     const admin = ["platform_admin", "consultant", "client_admin"].includes(H.me.role);
     bar.innerHTML = `${staff && H.orgs.length ? `<label>Client <select id="dpw-org">${H.orgs.map((o) => `<option value="${o.id}" ${o.id === H.orgId ? "selected" : ""}>${esc(o.name)}</option>`).join("")}</select></label>` : `<span>${esc((H.me.org && H.me.org.name) || "")}</span>`}
       <span>Data region: ${esc(H.region)}</span><span id="dpw-status">${H.conflict ? "Not saved: changed elsewhere" : H.id ? "Saved" : ""}</span>
-      <span>${esc(H.me.name || H.me.email)}</span><a href="/tracker.html${H.orgId ? "?org=" + H.orgId : ""}">Remediation tracker</a>${admin ? '<a href="/admin.html">Admin</a>' : ""}<button type="button" id="dpw-logout">Sign out</button><a href="/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="/terms.html" target="_blank" rel="noopener">Terms</a><a href="/api/me/data" download>My account data</a><a href="/login.html?mfa=1">Two-step sign-in</a>`;
+      <span>${esc(H.me.name || H.me.email)}</span><a href="/tracker.html${H.orgId ? "?org=" + H.orgId : ""}">Remediation tracker</a>${H.evidenceOn ? `<a href="/requests.html${H.orgId ? "?org=" + H.orgId : ""}">Evidence requests${myTurn().length ? ` <b class="dpw-n">${myTurn().length}</b>` : ""}</a>` : ""}${admin ? '<a href="/admin.html">Admin</a>' : ""}<button type="button" id="dpw-logout">Sign out</button><a href="/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="/terms.html" target="_blank" rel="noopener">Terms</a><a href="/api/me/data" download>My account data</a><a href="/login.html?mfa=1">Two-step sign-in</a>`;
     const sel = document.getElementById("dpw-org");
     if (sel) sel.onchange = async () => {
       await flush(); sessionStorage.setItem("dpw.org", sel.value);
@@ -227,10 +227,71 @@
     if (!H.ev || force) { H.evRefs = {};
       try { H.ev = await DPWEvidence.list(H.orgId); H.evOrg = H.orgId; }
       catch (_) { H.ev = []; domReady.then(() => toast("The evidence list did not load, so ratings with files show as claimed. Reload the page.", 8000)); }
-      H.ev.forEach((f) => f.links.forEach((l) => { const k = l.kind + ":" + l.ref; H.evRefs[k] = (H.evRefs[k] || 0) + 1; })); }
+      H.evOld = {};
+      // An expired file is kept but no longer supports a rating.
+      H.ev.forEach((f) => f.links.forEach((l) => { const k = l.kind + ":" + l.ref; if (!f.expired) H.evRefs[k] = (H.evRefs[k] || 0) + 1; else if (!H.evOld[k] || H.evOld[k] < f.expiresOn) H.evOld[k] = f.expiresOn; }));
+      await loadRequests(); }
     return H.ev;
   }
   H.evCount = (k) => (H.evRefs && H.evOrg === H.orgId && H.evRefs[k]) || 0; // used by the evidence rule in modules.js
+  H.evExpired = (k) => (H.evOrg === H.orgId && H.evOld && H.evOld[k]) || "";
+
+  /* ---------- Evidence requests (requests.html holds the full list) ---------- */
+  const isStaff = () => ["platform_admin", "consultant"].includes(H.me.role);
+  const canAsk = () => isStaff() || H.me.role === "client_admin";
+  async function loadRequests() {
+    H.reqs = []; H.people = [];
+    if (!H.orgId) return;
+    try { const r = await api("GET", "/api/evidence-requests?org=" + H.orgId); H.reqs = r.requests; H.people = r.people; }
+    catch (_) { domReady.then(() => toast("The evidence requests did not load. Reload the page.")); }
+    domReady.then(renderHostBar);
+  }
+  // Whose turn it is: the client's when something is asked, intellect&'s when something is sent.
+  const myTurn = () => (H.reqs || []).filter((q) => (isStaff() ? q.status === "submitted" : q.status === "requested" && (!q.assigneeUserId || q.assigneeUserId === H.me.id)));
+  const openReq = (k) => (H.reqs || []).find((q) => q.kind + ":" + q.ref === k && ["requested", "submitted"].includes(q.status));
+  const shortDate = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  function askWidget(kind, ref) {
+    const k = kind + ":" + ref, q = openReq(k);
+    if (q) return `<a class="dpw-chip ${q.overdue ? "late" : ""}" href="/requests.html?org=${H.orgId}&r=${q.id}">${q.status === "submitted" ? "Sent, waiting for review" : q.overdue ? "Requested, overdue" : q.dueDate ? "Requested, due " + shortDate(q.dueDate) : "Requested"}</a>`;
+    return canAsk() ? `<button type="button" class="dpw-up" data-dpwask="${esc(k)}">Request from the client</button>` : "";
+  }
+  /* One dialog for one request or many. */
+  function askFor(keys) {
+    const items = keys.filter((k) => !openReq(k)).map((k) => { const i = k.indexOf(":"); return Object.assign({ kind: k.slice(0, i), ref: k.slice(i + 1) }, evAsk(k)); });
+    if (!items.length) { toast("Everything here has already been requested."); return; }
+    const d = document.createElement("dialog"); d.className = "dpw-dlg"; d.setAttribute("aria-labelledby", "ask-h");
+    const due = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10), one = items.length === 1;
+    d.innerHTML = `<form method="dialog"><h3 id="ask-h">${one ? "Request evidence" : "Request evidence for several items"}</h3>
+      ${one ? `<label>Document or information needed<input type="text" id="ask-t" maxlength="300" required value="${esc(items[0].title.slice(0, 300))}"></label><label>Details<textarea id="ask-d" rows="4" maxlength="2000">${esc(items[0].details.slice(0, 2000))}</textarea></label>`
+        : `<div class="dpw-list">${items.map((x, i) => `<label><input type="checkbox" checked data-i="${i}"><span>${esc(x.title)}</span></label>`).join("")}</div>`}
+      <div class="dpw-two"><label>Ask<select id="ask-w"><option value="">Anyone at the client</option>${H.people.map((u) => `<option value="${u.id}">${esc(u.name || u.email)}</option>`).join("")}</select></label><label>Due<input type="date" id="ask-due" value="${due}"></label></div>
+      <p class="sub">The client sees this when they sign in. No email is sent.</p>
+      <div class="acts"><button type="button" class="btn sm" id="ask-x">Close</button><button type="submit" class="btn sm primary" id="ask-ok">Send request</button></div></form>`;
+    document.body.appendChild(d); d.showModal();
+    d.addEventListener("close", () => d.remove());
+    d.querySelector("#ask-x").onclick = () => d.close();
+    d.querySelector("form").onsubmit = async (e) => {
+      e.preventDefault();
+      let list = items;
+      if (one) list = [{ ...items[0], title: d.querySelector("#ask-t").value.trim(), details: d.querySelector("#ask-d").value.trim() }];
+      else list = items.filter((_, i) => d.querySelector(`[data-i="${i}"]`).checked);
+      if (!list.length) { toast("Tick at least one item."); return; }
+      const ok = d.querySelector("#ask-ok"); ok.disabled = true;
+      try {
+        await flush();
+        const r = await api("POST", "/api/evidence-requests", { orgId: H.orgId, assessmentId: H.id, dueDate: d.querySelector("#ask-due").value || null, assigneeUserId: d.querySelector("#ask-w").value || null,
+          items: list.map((x) => ({ kind: x.kind, ref: x.ref, title: x.title.slice(0, 300), details: x.details.slice(0, 2000) })) });
+        d.close(); toast(`Requested ${r.created}${r.skipped ? `, ${r.skipped} already open` : ""}`);
+        await loadRequests(); window.render();
+      } catch (err) { toast(err.message, 6000); ok.disabled = false; }
+    };
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-dpwask]"); if (!b) return;
+    if (b.dataset.dpwask === "claims") askFor(evClaims().map((u) => u.k));
+    else if (b.dataset.dpwask === "rfi") askFor(M.rfi.map((_, i) => i).filter((i) => (S.rfi[i] || {}).status !== "Received").map((i) => "rfi:" + (i + 1)));
+    else askFor([b.dataset.dpwask]);
+  });
   async function uploadFiles(files, links) {
     if (!H.id) await flush();
     if (!H.id) { toast("Make a change first so the assessment is saved, then upload evidence."); return; }
@@ -245,8 +306,8 @@
   }
   function evWidget(kind, ref) {
     const files = (H.ev || []).filter((f) => f.links.some((l) => l.kind === kind && l.ref === String(ref)));
-    const chips = files.map((f) => `<a class="dpw-chip" href="/api/evidence/${f.id}/download" title="${esc(f.filename)} · ${DPWEvidence.size(f.size)} · ${esc(f.uploadedBy || "")}">${esc(f.filename)}</a>`).join("");
-    return `<div class="dpw-ev">${chips}<label class="dpw-up"><input type="file" multiple hidden accept="${DPWEvidence.ACCEPT}" data-dpwev="${kind}:${esc(String(ref))}">${files.length ? "Add file" : "Attach evidence file"}</label></div>`;
+    const chips = files.map((f) => `<a class="dpw-chip ${f.expired ? "late" : ""}" href="/api/evidence/${f.id}/download" title="${esc(f.filename)} · ${DPWEvidence.size(f.size)} · ${esc(f.uploadedBy || "")}">${esc(f.filename)}${f.expired ? " (expired)" : ""}</a>`).join("");
+    return `<div class="dpw-ev">${chips}<label class="dpw-up"><input type="file" multiple hidden accept="${DPWEvidence.ACCEPT}" data-dpwev="${kind}:${esc(String(ref))}">${files.length ? "Add file" : "Attach evidence file"}</label>${askWidget(kind, ref)}</div>`;
   }
   function injectEvidence() {
     if (!H.evidenceOn || (S && S.example)) return;
@@ -254,6 +315,12 @@
     document.querySelectorAll(".dpw-ev").forEach((el) => el.remove());
     // Steps 2.1 and 2.2 and the AI assessment: a slot wherever a compliant rating needs evidence.
     document.querySelectorAll("[data-supw]").forEach((el) => { const k = el.dataset.supw, i = k.indexOf(":"); el.insertAdjacentHTML("beforeend", evWidget(k.slice(0, i), k.slice(i + 1))); });
+    // Step 2.3: ask for everything that is claimed. Step 1.2: ask for every document still outstanding.
+    if (canAsk()) {
+      const ask = (key, label) => `<div class="dpw-ev"><button type="button" class="btn sm" data-dpwask="${key}">${label}</button></div>`;
+      const p = document.getElementById("ev-panel"); if (p && evClaims().length) p.insertAdjacentHTML("beforeend", ask("claims", "Request evidence for all claims"));
+      const r0 = document.querySelector('input[data-rfi][data-k="doc"]'); if (r0) r0.closest(".panel").querySelector(".ph2").insertAdjacentHTML("afterend", ask("rfi", "Request the outstanding documents"));
+    }
     // Step 1.2: one evidence slot per information request.
     document.querySelectorAll('input[data-rfi][data-k="doc"]').forEach((inp) => inp.parentElement.insertAdjacentHTML("beforeend", evWidget("rfi", +inp.dataset.rfi + 1)));
   }
@@ -325,7 +392,7 @@
   // Styles for the hosted-only elements.
   domReady.then(() => {
     const st = document.createElement("style");
-    st.textContent = ".dpw-ev{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}.dpw-chip{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--accent-soft,#ecfdf5);color:var(--accent-strong,#047857);text-decoration:none;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dpw-up{font-size:12px;color:var(--accent-strong,#047857);text-decoration:underline;cursor:pointer}.dpw-keep{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--ink-2);margin:8px 0}.dpw-keep input{width:auto}";
+    st.textContent = ".dpw-ev{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}.dpw-chip{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--accent-soft,#ecfdf5);color:var(--accent-strong,#047857);text-decoration:none;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dpw-chip.late{background:var(--crit-soft,#fdecea);color:var(--crit,#c2261f)}.dpw-n{display:inline-block;min-width:18px;padding:0 5px;border-radius:999px;background:var(--crit,#c2261f);color:#fff;text-align:center;text-decoration:none}.dpw-dlg{width:min(560px,calc(100vw - 24px));border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--surface);color:var(--ink)}.dpw-dlg::backdrop{background:rgba(15,23,42,.45)}.dpw-dlg label{display:block;font-size:12.5px;font-weight:600;margin:10px 0 0}.dpw-dlg input:not([type=checkbox]),.dpw-dlg select,.dpw-dlg textarea{display:block;width:100%;margin-top:4px}.dpw-dlg h3{margin:0}.dpw-dlg .acts{display:flex;gap:8px;justify-content:flex-end}.dpw-list{max-height:40vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:4px 10px 10px;margin-top:10px}.dpw-list label{display:flex;gap:8px;font-weight:400;align-items:flex-start}.dpw-list input{width:auto;margin-top:3px}.dpw-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}button.dpw-up{background:none;border:0;padding:0;font-family:inherit}.dpw-up{font-size:12px;color:var(--accent-strong,#047857);text-decoration:underline;cursor:pointer}.dpw-keep{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--ink-2);margin:8px 0}.dpw-keep input{width:auto}";
     document.head.appendChild(st);
   });
 

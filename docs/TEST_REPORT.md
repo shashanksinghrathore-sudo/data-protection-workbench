@@ -76,3 +76,12 @@ the right one and stops if the assignment fails.
 Known limits: the rule checks that evidence exists, not that it proves the point. Files belong to the client, not to one
 assessment, so a file attached to an area also supports that area in a reassessment. Files kept from the bulk upload do
 not count until they are attached to a requirement.
+
+## 0.3.2: evidence requests (28 December 2026)
+| Check | Result |
+|---|---|
+| Server tests | 82 of 82 (10 new: roles, tenant separation, review steps, expiry, reminders, erasure) |
+| Sample-firm scenarios | 100 of 100 |
+| Acceptance tests | 48 of 48, and 21 of 21 in the 0.3 suite (N19 to N21 are new) |
+
+Found and fixed while testing: the requests page was wider than a phone screen.

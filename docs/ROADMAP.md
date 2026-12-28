@@ -37,12 +37,20 @@
 - Arabic interface and Word and Excel exports (machine-drafted); AI assessment module
 - 101 jurisdictions ([COVERAGE.md](COVERAGE.md)); 100 cross-jurisdiction tests ([TEST_REPORT.md](TEST_REPORT.md))
 
-## 0.3.1 (this release): the evidence rule
+## 0.3.1: the evidence rule
 - "Compliant" counts only with evidence: an attached file, a link in the evidence field, or a consultant's recorded
   reason. Without one it shows as "Claimed, no evidence" in every status, count, report and self-assessment pack
 - Files attach to law areas, sector requirements, whole instruments, data management domains and AI requirements
 - Only intellect& staff can accept a rating without a file. The server sets the name and date, and D2 lists each one
-- Next: evidence requests by link, reminders and expiry dates
+
+## 0.3.2 (this release): evidence requests
+- Ask the client for a document from steps 1.2, 2.1, 2.2, 2.3 and the AI assessment, one at a time or all at once,
+  with a due date and a named person
+- The client sends files or a note; an intellect& consultant accepts them or sends them back with a reason
+- A file sent for a request supports the rating only once it is accepted
+- Files have a "valid until" date. An expired file is kept but stops counting, and a new version can be requested
+- Reminders show in the app, with a text to paste into an email
+- Next: send reminders by email (needs a mail service in each country), Arabic for this page and the tracker
 
 ## 0.4: ready for a pilot client
 - Invitation emails with one-time links; password reset by email; due-date reminders by email

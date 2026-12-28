@@ -48,6 +48,12 @@
 - A platform admin can delete an organisation after typing its name: all its records and evidence files are removed, its audit entries keep only the action and time, and a deletion certificate is returned.
 - AI reading cannot be switched on without a recorded reference to the client's written authorisation.
 
+**Added in 0.3.2**
+
+- Evidence requests follow the same tenant checks as other records. Client admins and intellect& can ask; only intellect& can accept, send back or change an expiry date. Each step locks the request, so two people cannot act on the same state.
+- The audit trail records each step without titles or notes. Requests are part of the client export and are deleted with the client. Erasing a user frees the requests assigned to them.
+- A client can still attach a file directly to a requirement. It counts at once, without review.
+
 **Added in 0.3.1**
 
 - Accepting a "compliant" rating without a file or link is limited to platform admins and consultants. The server ignores such entries from client accounts, sets the name and date itself, and records the requirement references (not the reason) in the audit trail.

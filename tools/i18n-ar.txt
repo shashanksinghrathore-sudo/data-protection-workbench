@@ -742,3 +742,18 @@ Ratings without evidence|تقييمات دون دليل
 Accepted by|قبِلها
 No evidence is recorded for this answer.|لا يوجد دليل مسجّل لهذه الإجابة.
 Claimed in the assessment. Add evidence there before answering.|مُعلن في التقييم. أضف الدليل هناك قبل الإجابة.
+Evidence requests|طلبات الأدلة
+Request from the client|طلب من العميل
+Request evidence for all claims|طلب أدلة لكل التقييمات المُعلنة
+Request the outstanding documents|طلب الوثائق المتبقية
+Request evidence|طلب دليل
+Request evidence for several items|طلب أدلة لعدة بنود
+Document or information needed|الوثيقة أو المعلومات المطلوبة
+Details|التفاصيل
+Ask|الجهة المطلوب منها
+Due|تاريخ الاستحقاق
+Anyone at the client|أي شخص لدى العميل
+The client sees this when they sign in. No email is sent.|يرى العميل هذا الطلب عند تسجيل الدخول. لا يُرسل بريد إلكتروني.
+Send request|إرسال الطلب
+Sent, waiting for review|أُرسل، بانتظار المراجعة
+Requested, overdue|مطلوب، متأخر
