@@ -28,6 +28,16 @@ services:
       EVIDENCE_DIR: /data/evidence
       # Local demo key only. In production the key comes from a secret manager.
       EVIDENCE_KEY: ${EVIDENCE_KEY:-bG9jYWwtZGVtby1rZXktbm90LWZvci1wcm9kdWN0aW8=}
+      # Two-step sign-in for intellect& accounts; its keys are encrypted with SECRET_KEY, or EVIDENCE_KEY when unset.
+      MFA_REQUIRED: ${MFA_REQUIRED:-staff}
+      SECRET_KEY: ${SECRET_KEY:-}
+      # Optional: single sign-on and malware scanning (see .env.example).
+      OIDC_ISSUER: ${OIDC_ISSUER:-}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+      OIDC_LABEL: ${OIDC_LABEL:-}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+      CLAMD_HOST: ${CLAMD_HOST:-}
     volumes:
       - evidence:/data/evidence
 

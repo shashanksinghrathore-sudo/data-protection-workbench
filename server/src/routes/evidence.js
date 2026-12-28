@@ -41,10 +41,10 @@ export function fileType(filename, buf) {
 const cleanName = (s) => String(s).replace(/[\u0000-\u001f\u007f"\\/]/g, "_").replace(/^\.+/, "_").slice(0, 200) || "file";
 const out = (e) => ({
   id: e.id, orgId: e.org_id, assessmentId: e.assessment_id, filename: e.filename, contentType: e.content_type, size: Number(e.size_bytes),
-  sha256: e.sha256, note: e.note, uploadedAt: e.uploaded_at, uploadedBy: e.uploaded_by_email || null, links: e.links || [],
+  sha256: e.sha256, note: e.note, uploadedAt: e.uploaded_at, uploadedBy: e.uploaded_by_email || null, links: e.links || [], scan: e.scan_status,
 });
 
-export function evidenceRoutes(pool, storage) {
+export function evidenceRoutes(pool, storage, scanner = null) {
   const r = Router();
   const unavailable = (res) => res.status(503).json({ error: "evidence_unavailable", message: "Evidence storage is not set up on this deployment." });
 
@@ -78,6 +78,15 @@ export function evidenceRoutes(pool, storage) {
     if (!filename || !buf.length) return res.status(400).json({ error: "invalid", message: "The file is empty or has no name." });
     const t = fileType(filename, buf);
     if (t.error) return res.status(415).json({ error: "unsupported_type", message: t.error });
+    if (scanner) {
+      let verdict;
+      try { verdict = await scanner.scan(buf); }
+      catch (e) { console.error("Malware scan failed:", e.message); return res.status(503).json({ error: "scan_unavailable", message: "The file could not be checked for malware, so it was not stored. Try again shortly." }); }
+      if (!verdict.clean) {
+        await audit(pool, req, "evidence_malware_refused", { orgId: q.data.org, detail: { signature: String(verdict.name).slice(0, 100) } });
+        return res.status(422).json({ error: "malware", message: "Malware was found in this file, so it was not stored." });
+      }
+    }
     let links = [];
     if (q.data.links) {
       const parsed = z.array(link).max(50).safeParse(q.data.links.split(",").filter(Boolean).map((s) => { const i = s.indexOf(":"); return { kind: s.slice(0, i), ref: decodeURIComponent(s.slice(i + 1)) }; }));
@@ -94,9 +103,9 @@ export function evidenceRoutes(pool, storage) {
     try {
       const row = await tx(pool, async (c) => {
         const f = (await c.query(
-          `INSERT INTO evidence_files (org_id, assessment_id, filename, content_type, size_bytes, sha256, storage_key, note, uploaded_by)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *`,
-          [q.data.org, q.data.assessment || null, filename, t.contentType, buf.length, sha, key, q.data.note || "", req.user.id])).rows[0];
+          `INSERT INTO evidence_files (org_id, assessment_id, filename, content_type, size_bytes, sha256, storage_key, note, uploaded_by, scan_status)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *`,
+          [q.data.org, q.data.assessment || null, filename, t.contentType, buf.length, sha, key, q.data.note || "", req.user.id, scanner ? "clean" : "not_scanned"])).rows[0];
         for (const l of links) await c.query("INSERT INTO evidence_links (evidence_id, kind, ref) VALUES ($1,$2,$3) ON CONFLICT DO NOTHING", [f.id, l.kind, l.ref]);
         return f;
       });

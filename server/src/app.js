@@ -8,13 +8,20 @@ import { assessmentRoutes } from "./routes/assessments.js";
 import { authRoutes } from "./routes/auth.js";
 import { evidenceRoutes } from "./routes/evidence.js";
 import { governanceRoutes } from "./routes/governance.js";
+import { libraryRoutes } from "./routes/library.js";
+import { createOidc } from "./oidc.js";
+import { createScanner } from "./scanner.js";
+import { createSecretBox } from "./secretbox.js";
 import { remediationRoutes } from "./routes/remediation.js";
 import { csrfGuard, requireUser, sessionMiddleware } from "./security.js";
 
 const WEB = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "web");
 
-export function createApp({ pool, cfg, aiClient, storage } = {}) {
+export function createApp({ pool, cfg, aiClient, storage, scanner, oidc } = {}) {
   cfg = { ...cfg, evidenceOn: !!storage };
+  const box = createSecretBox(cfg.secretKeys || []);
+  oidc = oidc || (cfg.oidc?.issuer ? createOidc(cfg.oidc) : null);
+  scanner = scanner || createScanner(cfg.scan || {});
   const app = express();
   app.disable("x-powered-by");
   app.set("trust proxy", cfg.trustProxy);
@@ -49,11 +56,12 @@ export function createApp({ pool, cfg, aiClient, storage } = {}) {
   api.use(express.json({ limit: "12mb" }));
   api.use(sessionMiddleware(pool, cfg));
   api.use(csrfGuard);
-  api.use("/auth", authRoutes(pool, cfg));
+  api.use("/auth", authRoutes(pool, cfg, { oidc, box }));
   api.use(requireUser);
   api.use("/assessments", assessmentRoutes(pool));
   api.use("/ai", aiRoutes(pool, cfg, { client: aiClient }));
-  api.use("/", evidenceRoutes(pool, storage));
+  api.use("/", evidenceRoutes(pool, storage, scanner));
+  api.use("/", libraryRoutes(pool));
   api.use("/", remediationRoutes(pool));
   api.use("/", governanceRoutes(pool, cfg, storage));
   api.use("/", adminRoutes(pool, cfg));

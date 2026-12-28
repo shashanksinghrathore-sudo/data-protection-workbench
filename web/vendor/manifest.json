@@ -8,22 +8,23 @@
       "licenseFile": "licenses/docx-8.5.0.txt"
     },
     "xlsx": {
-      "version": "0.18.5",
-      "npmIntegrity": "sha512-dmg3LCjBPHZnQp5/F/+nnTa+miPJxUXB6vtk42YjBBKayDNagxGEeIdWApkYPOf3Z3pm3k62Knjzp7lMeTEtFQ==",
+      "version": "0.20.3",
+      "source": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz (SheetJS no longer publishes to npm)",
+      "tarballSha512": "sha512-oLDq3jw7AcLqKWH2AhCpVTZl8mf6X2YReP+Neh0SJUzV/BdZYjth94tG5toiMB1PPrYtxOCfaoUCkvtuH+3AJA==",
       "license": "Apache-2.0",
-      "licenseFile": "licenses/xlsx-0.18.5.txt"
+      "licenseFile": "licenses/xlsx-0.20.3.txt"
     },
     "jspdf": {
-      "version": "2.5.1",
-      "npmIntegrity": "sha512-hXObxz7ZqoyhxET78+XR34Xu2qFGrJJ2I2bE5w4SM8eFaFEkW2xcGRVUss360fYelwRSid/jT078kbNvmoW0QA==",
+      "version": "4.2.1",
+      "npmIntegrity": "sha512-YyAXyvnmjTbR4bHQRLzex3CuINCDlQnBqoSYyjJwTP2x9jDLuKDzy7aKUl0hgx3uhcl7xzg32agn5vlie6HIlQ==",
       "license": "MIT",
-      "licenseFile": "licenses/jspdf-2.5.1.txt"
+      "licenseFile": "licenses/jspdf-4.2.1.txt"
     },
     "jspdf-autotable": {
-      "version": "3.8.2",
-      "npmIntegrity": "sha512-zW1ix99/mtR4MbIni7IqvrpfHmuTaICl6iv6wqjRN86Nxtwaw/QtOeDbpXqYSzHIJK9JvgtLM283sc5x+ipkJg==",
+      "version": "5.0.9",
+      "npmIntegrity": "sha512-wIOG2ggjG6Y7qvqjgFACZZeu+oHxoxrhwCn1lTMxjPhojLVVvu2U2yS2srVCYl0CXe6pqiG/jQMIIS0CFn1ssw==",
       "license": "MIT",
-      "licenseFile": "licenses/jspdf-autotable-3.8.2.txt"
+      "licenseFile": "licenses/jspdf-autotable-5.0.9.txt"
     },
     "jszip": {
       "version": "3.10.1",
@@ -32,16 +33,22 @@
       "licenseFile": "licenses/jszip-3.10.1.txt"
     },
     "pdfjs-dist": {
-      "version": "3.11.174",
-      "npmIntegrity": "sha512-TdTZPf1trZ8/UFu5Cx/GXB7GZM30LT+wWUNfsi6Bq8ePLnb+woNKtDymI2mxZYBpMbonNFqKmiz684DIfnd8dA==",
+      "version": "6.5.438",
+      "npmIntegrity": "sha512-vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JYOvLhP756boddFxpA==",
       "license": "Apache-2.0",
-      "licenseFile": "licenses/pdfjs-dist-3.11.174.txt"
+      "licenseFile": "licenses/pdfjs-dist-6.5.438.txt"
     },
     "@fontsource/plus-jakarta-sans": {
       "version": "5.2.8",
       "npmIntegrity": "sha512-P5qE49fqdeD+7DXH1KBxmMPlB17LTz1zvBhFH0tFzfnYTKVJVyb0pR6plh0ZGXxcB+Oayb54FZZw3V42/DawTw==",
       "license": "OFL-1.1",
       "licenseFile": "licenses/fontsource-plus-jakarta-sans-5.2.8.txt"
+    },
+    "qrcode-generator": {
+      "version": "1.4.4",
+      "npmIntegrity": "sha512-HM7yY8O2ilqhmULxGMpcHSF1EhJJ9yBj8gvDEuZ6M+KGJ0YY2hKpnXvRD+hZPLrDVck3ExIGhmPtSdcjC+guuw==",
+      "license": "MIT",
+      "licenseFile": "licenses/qrcode-generator-1.4.4.txt"
     }
   },
   "files": {
@@ -50,35 +57,10 @@
       "from": "build/index.umd.js",
       "sha384": "sha384-4xaIisuLEy2lo2HkB2C4rEf7v8jbTb2kuogX6TkuEt9feTWKBSFSOzsqNNbV+sKh"
     },
-    "xlsx-0.18.5.full.min.js": {
-      "package": "xlsx",
-      "from": "dist/xlsx.full.min.js",
-      "sha384": "sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw"
-    },
-    "jspdf-2.5.1.umd.min.js": {
-      "package": "jspdf",
-      "from": "dist/jspdf.umd.min.js",
-      "sha384": "sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk"
-    },
-    "jspdf-autotable-3.8.2.min.js": {
-      "package": "jspdf-autotable",
-      "from": "dist/jspdf.plugin.autotable.min.js",
-      "sha384": "sha384-fCAW/rDWORTbQXSiB7mOg0QtQ5c+r0f544y6XoKjuVva0nMBlCpNUjiFeG5iMdS3"
-    },
     "jszip-3.10.1.min.js": {
       "package": "jszip",
       "from": "dist/jszip.min.js",
       "sha384": "sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG"
-    },
-    "pdfjs-3.11.174.min.js": {
-      "package": "pdfjs-dist",
-      "from": "build/pdf.min.js",
-      "sha384": "sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e"
-    },
-    "pdfjs-3.11.174.worker.min.js": {
-      "package": "pdfjs-dist",
-      "from": "build/pdf.worker.min.js",
-      "sha384": "sha384-SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2"
     },
     "fonts/plus-jakarta-sans-latin-400-normal.woff2": {
       "package": "@fontsource/plus-jakarta-sans",
@@ -134,6 +116,36 @@
       "package": "@fontsource/plus-jakarta-sans",
       "from": "generated from 400.css to 800.css (latin and latin-ext, woff2)",
       "sha384": "sha384-+9Agr6mEVxAzlXJxdfjxGpBLsQhYPSmHqdhbtdcwXHoQth985AkCjrpSKOH1Y/Qk"
+    },
+    "xlsx-0.20.3.full.min.js": {
+      "package": "xlsx",
+      "from": "package/dist/xlsx.full.min.js",
+      "sha384": "sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT"
+    },
+    "pdfjs-6.5.438.legacy.min.mjs": {
+      "package": "pdfjs-dist",
+      "from": "legacy/build/pdf.min.mjs",
+      "sha384": "sha384-8Nzt4NtLKsO5Ksqwrdc+JzLh0297H8590bi0lcBPKcMRxReio/DNZsRsiBMZydqe"
+    },
+    "pdfjs-6.5.438.legacy.worker.min.mjs": {
+      "package": "pdfjs-dist",
+      "from": "legacy/build/pdf.worker.min.mjs",
+      "sha384": "sha384-h2OX4gf3I6e1sZFfB/7wpAKzqaygzUba1e7GWT5x1gZqWrNDRIrSERQHlEFPSfu+"
+    },
+    "qrcode-generator-1.4.4.js": {
+      "package": "qrcode-generator",
+      "from": "qrcode.js",
+      "sha384": "sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k"
+    },
+    "jspdf-4.2.1.umd.min.js": {
+      "package": "jspdf",
+      "from": "dist/jspdf.umd.min.js",
+      "sha384": "sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3"
+    },
+    "jspdf-autotable-5.0.9.min.js": {
+      "package": "jspdf-autotable",
+      "from": "dist/jspdf.plugin.autotable.min.js",
+      "sha384": "sha384-A77YsHWitrPuAj8E0AuB033EXzymUxIajnWKPzrrzqFoYYSCEpFennDUjMG2R1L3"
     }
   }
 }

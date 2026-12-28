@@ -15,7 +15,7 @@ const MANAGES = {
   client_user: [],
 };
 
-const userCols = "u.id, u.org_id, u.email, u.name, u.role, u.disabled, u.must_change_password, u.last_login_at, u.created_at";
+const userCols = "u.id, u.org_id, u.email, u.name, u.role, u.disabled, u.must_change_password, u.last_login_at, u.created_at, u.mfa_enabled_at, u.can_approve";
 
 export function adminRoutes(pool, cfg) {
   const r = Router();
@@ -120,7 +120,7 @@ export function adminRoutes(pool, cfg) {
 
   r.patch("/users/:id", requireRole("platform_admin", "consultant", "client_admin"), async (req, res) => {
     const id = uuid.safeParse(req.params.id);
-    const body = z.object({ name: z.string().trim().max(200).optional(), disabled: z.boolean().optional(), role: z.enum(ROLES).optional(), resetPassword: z.boolean().optional() }).safeParse(req.body);
+    const body = z.object({ name: z.string().trim().max(200).optional(), disabled: z.boolean().optional(), role: z.enum(ROLES).optional(), resetPassword: z.boolean().optional(), resetMfa: z.boolean().optional(), canApprove: z.boolean().optional() }).safeParse(req.body);
     if (!id.success || !body.success) return res.status(400).json({ error: "invalid", message: "Invalid request." });
     const { rows } = await pool.query("SELECT * FROM users WHERE id = $1", [id.data]);
     const t = rows[0];
@@ -130,16 +130,20 @@ export function adminRoutes(pool, cfg) {
     const b = body.data;
     if (b.role && (!MANAGES[req.user.role].includes(b.role) || STAFF.includes(b.role) !== STAFF.includes(t.role)))
       return res.status(400).json({ error: "invalid", message: "That role change is not allowed." });
+    if (b.canApprove !== undefined && (req.user.role !== "platform_admin" || !STAFF.includes(t.role)))
+      return res.status(403).json({ error: "forbidden", message: "Only a platform admin can name reviewers, and only intellect& staff can be reviewers." });
     const pw = b.resetPassword ? tempPassword() : null;
     const out = await tx(pool, async (c) => {
       const u = (await c.query(
         `UPDATE users SET name = COALESCE($2, name), disabled = COALESCE($3, disabled), role = COALESCE($4, role),
                 password_hash = COALESCE($5, password_hash), must_change_password = must_change_password OR $6,
-                failed_logins = CASE WHEN $6 THEN 0 ELSE failed_logins END, locked_until = CASE WHEN $6 THEN NULL ELSE locked_until END
-          WHERE id = $1 RETURNING id, org_id, email, name, role, disabled, must_change_password, last_login_at, created_at`,
-        [t.id, b.name ?? null, b.disabled ?? null, b.role ?? null, pw ? await hashPassword(pw) : null, !!pw]
+                failed_logins = CASE WHEN $6 THEN 0 ELSE failed_logins END, locked_until = CASE WHEN $6 THEN NULL ELSE locked_until END,
+                can_approve = COALESCE($7, can_approve),
+                mfa_enabled_at = CASE WHEN $8 THEN NULL ELSE mfa_enabled_at END, mfa_secret = CASE WHEN $8 THEN NULL ELSE mfa_secret END, mfa_recovery = CASE WHEN $8 THEN '{}' ELSE mfa_recovery END
+          WHERE id = $1 RETURNING id, org_id, email, name, role, disabled, must_change_password, last_login_at, created_at, mfa_enabled_at, can_approve`,
+        [t.id, b.name ?? null, b.disabled ?? null, b.role ?? null, pw ? await hashPassword(pw) : null, !!pw, b.canApprove ?? null, !!b.resetMfa]
       )).rows[0];
-      if (b.disabled || pw) await c.query("DELETE FROM sessions WHERE user_id = $1", [t.id]);
+      if (b.disabled || pw || b.resetMfa) await c.query("DELETE FROM sessions WHERE user_id = $1", [t.id]);
       return u;
     });
     await audit(pool, req, "user_updated", { orgId: t.org_id, target: t.id, detail: { ...b, resetPassword: !!pw } });
@@ -168,5 +172,5 @@ export function adminRoutes(pool, cfg) {
 }
 
 function outUser(u) {
-  return { id: u.id, orgId: u.org_id, email: u.email, name: u.name, role: u.role, disabled: u.disabled, mustChangePassword: u.must_change_password, lastLoginAt: u.last_login_at, createdAt: u.created_at, assignedOrgs: u.assigned || [] };
+  return { id: u.id, orgId: u.org_id, email: u.email, name: u.name, role: u.role, disabled: u.disabled, mustChangePassword: u.must_change_password, lastLoginAt: u.last_login_at, createdAt: u.created_at, assignedOrgs: u.assigned || [], mfa: !!u.mfa_enabled_at, canApprove: !!u.can_approve };
 }

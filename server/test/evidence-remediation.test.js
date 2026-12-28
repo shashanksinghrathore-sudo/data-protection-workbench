@@ -39,7 +39,7 @@ function client() {
   };
 }
 async function addUser(email, role, orgId = null) {
-  const { rows } = await pool.query("INSERT INTO users (email, name, role, org_id, password_hash, must_change_password, terms_version) VALUES ($1,$1,$2,$3,$4,false,$5) RETURNING id", [email, role, orgId, await hashPassword(PW), loadConfig().termsVersion]);
+  const { rows } = await pool.query("INSERT INTO users (email, name, role, org_id, password_hash, must_change_password, terms_version) VALUES ($1,$1,$2,$3,$4,false,$5) RETURNING id", [email, role, orgId, await hashPassword(PW), loadConfig({ mfaRequired: "off" }).termsVersion]);
   return rows[0].id;
 }
 async function signedIn(email) { const c = client(); const r = await c.post("/api/auth/login", { email, password: PW }); assert.equal(r.status, 200, r.text); return c; }
@@ -52,7 +52,7 @@ before(async () => {
   await migrate(pool);
   dir = await fs.mkdtemp(path.join(os.tmpdir(), "dpw-evidence-"));
   storage = createStorage({ dir, masterKey: crypto.randomBytes(32).toString("base64") });
-  const cfg = loadConfig({ cookieSecure: false });
+  const cfg = loadConfig({ mfaRequired: "off", cookieSecure: false });
   server = createApp({ pool, cfg, storage }).listen(0);
   base = `http://127.0.0.1:${server.address().port}`;
   orgA = (await pool.query("INSERT INTO organisations (name, data_region) VALUES ('Org A','SA') RETURNING id")).rows[0].id;

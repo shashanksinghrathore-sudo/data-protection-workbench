@@ -64,7 +64,7 @@ export function sessionMiddleware(pool, cfg) {
     if (!token) return next();
     try {
       const { rows } = await pool.query(
-        `SELECT u.id, u.org_id, u.email, u.name, u.role, u.must_change_password, u.terms_version, s.token_hash,
+        `SELECT u.id, u.org_id, u.email, u.name, u.role, u.must_change_password, u.terms_version, u.mfa_enabled_at, u.can_approve, s.token_hash, s.method,
                 o.name AS org_name, o.data_region, o.ai_enabled
            FROM sessions s JOIN users u ON u.id = s.user_id
            LEFT JOIN organisations o ON o.id = u.org_id
@@ -74,6 +74,8 @@ export function sessionMiddleware(pool, cfg) {
       if (rows[0]) {
         req.user = rows[0];
         req.user.terms_ok = !cfg.termsVersion || rows[0].terms_version === cfg.termsVersion;
+        // Single sign-on leaves the second step to the identity provider.
+        req.user.mfa_missing = rows[0].method !== "sso" && !rows[0].mfa_enabled_at && (cfg.mfaRequired === "all" || (cfg.mfaRequired === "staff" && STAFF.includes(rows[0].role)));
         pool.query("UPDATE sessions SET last_seen_at = now() WHERE token_hash = $1", [rows[0].token_hash]).catch(() => {});
       }
       next();
@@ -96,10 +98,12 @@ export function csrfGuard(req, res, next) {
 export function requireUser(req, res, next) {
   if (!req.user) return res.status(401).json({ error: "unauthenticated", message: "Sign in first." });
   // A user with a temporary password may only change it or sign out.
-  if (req.user.must_change_password && !/^\/api\/auth\/(password|logout|me)$/.test(req.originalUrl.split("?")[0]))
+  if (req.user.must_change_password && req.user.method !== "sso" && !/^\/api\/auth\/(password|logout|me)$/.test(req.originalUrl.split("?")[0]))
     return res.status(403).json({ error: "password_change_required", message: "Choose a new password first." });
+  if (req.user.mfa_missing && !/^\/api\/auth\/(password|logout|me|mfa\/(setup|enable))$/.test(req.originalUrl.split("?")[0]))
+    return res.status(403).json({ error: "mfa_setup_required", message: "Set up two-step sign-in first." });
   // Until the current terms of use and privacy notice are accepted, only the sign-in routes work.
-  if (!req.user.terms_ok && !/^\/api\/auth\/(password|logout|me|terms)$/.test(req.originalUrl.split("?")[0]))
+  if (!req.user.terms_ok && !/^\/api\/auth\/(password|logout|me|terms|mfa\/(setup|enable))$/.test(req.originalUrl.split("?")[0]))
     return res.status(403).json({ error: "terms_required", message: "Accept the terms of use and privacy notice first." });
   next();
 }
@@ -125,22 +129,22 @@ export async function visibleOrgIds(pool, user) {
   return [user.org_id];
 }
 
-/* ---------- Simple in-memory rate limiter (per process) ---------- */
-export function rateLimit({ windowMs, max, key }) {
-  const hits = new Map();
-  setInterval(() => { const now = Date.now(); for (const [k, v] of hits) if (v.reset < now) hits.delete(k); }, windowMs).unref();
-  return (req, res, next) => {
-    const k = key(req);
-    const now = Date.now();
-    const h = hits.get(k) || { n: 0, reset: now + windowMs };
-    if (h.reset < now) { h.n = 0; h.reset = now + windowMs; }
-    h.n++;
-    hits.set(k, h);
-    if (h.n > max) {
-      res.set("Retry-After", String(Math.ceil((h.reset - now) / 1000)));
-      return res.status(429).json({ error: "rate_limited", message: "Too many requests. Try again shortly." });
-    }
-    next();
+/* ---------- Rate limiter, shared by every instance through the database ---------- */
+export function rateLimit(pool, { windowMs, max, key }) {
+  return async (req, res, next) => {
+    try {
+      const { rows } = await pool.query(
+        `INSERT INTO rate_limits (key, hits, resets_at) VALUES ($1, 1, now() + make_interval(secs => $2))
+         ON CONFLICT (key) DO UPDATE SET
+           hits = CASE WHEN rate_limits.resets_at < now() THEN 1 ELSE rate_limits.hits + 1 END,
+           resets_at = CASE WHEN rate_limits.resets_at < now() THEN now() + make_interval(secs => $2) ELSE rate_limits.resets_at END
+         RETURNING hits, GREATEST(1, ceil(extract(epoch FROM resets_at - now())))::int AS wait`, [key(req), windowMs / 1000]);
+      if (rows[0].hits > max) {
+        res.set("Retry-After", String(rows[0].wait));
+        return res.status(429).json({ error: "rate_limited", message: "Too many requests. Try again shortly." });
+      }
+      next();
+    } catch (e) { next(e); }
   };
 }
 

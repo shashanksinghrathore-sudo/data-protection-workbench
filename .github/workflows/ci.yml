@@ -36,3 +36,15 @@ jobs:
         working-directory: server
         env:
           TEST_DATABASE_URL: postgres://postgres:ci@localhost:5432/dpw_test
+
+  scenarios:
+    # 100 sample-firm and jurisdiction combinations in a real browser, against the built prototype.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: node tools/build-prototype.mjs
+      - run: node qa/scenarios/run.mjs

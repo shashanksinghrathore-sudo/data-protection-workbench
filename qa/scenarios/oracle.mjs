@@ -1,0 +1,29 @@
+// What a privacy lawyer would expect, written independently of the workbench's own library.
+// law: pattern the tier 1 list must match. breach: [recipient pattern, hours or null, working days] for the regulator.
+export const LAW = {
+  SA: { law: /Personal Data Protection Law/i, h: 72 }, AE: { law: /45.*2021|Personal Data Protection|PDPL/i }, QA: { law: /13.*2016|Personal Data (Privacy )?Protection|PDPPL/i, h: 72 },
+  BH: { law: /30.*2018|Personal Data Protection/i, h: 72 }, OM: { law: /6\/2022|Personal Data Protection/i, h: 72 }, KW: { law: /Data Privacy Protection/i, h: 24 },
+  UK: { law: /UK GDPR|Data Protection Act/i, h: 72 }, DE: { law: /GDPR|BDSG|Federal Data Protection/i, h: 72, eu: 1 }, FR: { law: /GDPR|Informatique|Data Protection Act/i, h: 72, eu: 1 }, IE: { law: /GDPR|Data Protection Act/i, h: 72, eu: 1 }, ES: { law: /GDPR|LOPDGDD/i, h: 72, eu: 1 }, NL: { law: /GDPR|UAVG|Implementation Act/i, h: 72, eu: 1 }, NO: { law: /GDPR|Personal Data Act/i, h: 72, eu: 1 },
+  IN: { law: /Digital Personal Data Protection|DPDP/i, h: 72 }, SG: { law: /Personal Data Protection Act|PDPA/i, d: 3 }, US: { law: /CCPA|California|Privacy/i }, BR: { law: /LGPD|General Data Protection/i, wd: 3 }, CN: { law: /Personal Information Protection|PIPL/i },
+  JP: { law: /Protection of Personal Information|APPI/i }, KR: { law: /Personal Information Protection|PIPA/i, h: 72 }, AU: { law: /Privacy Act/i }, CA: { law: /PIPEDA|Personal Information Protection/i }, CH: { law: /Federal Act on Data Protection|FADP|nFADP/i },
+  ZA: { law: /POPIA|Protection of Personal Information/i }, NG: { law: /Data Protection Act/i, h: 72 }, KE: { law: /Data Protection Act/i, h: 72 }, EG: { law: /151|Personal Data Protection/i, h: 72 }, TR: { law: /KVKK|Protection of Personal Data|6698/i, h: 72 }, TH: { law: /PDPA|Personal Data Protection/i, h: 72 }, ID: { law: /PDP|Personal Data Protection/i, h: 72 }, MY: { law: /PDPA|Personal Data Protection/i, h: 72 }, PH: { law: /Data Privacy Act/i, h: 72 }, HK: { law: /Personal Data \(Privacy\)|PDPO/i }, GH: { law: /Data Protection Act/i }, VN: { law: /Personal Data Protection/i, h: 72 }, AR: { law: /25[.,]?326|Personal Data Protection/i },
+};
+// 20 jurisdiction mixes: est = established, res = residents only.
+export const MIXES = [
+  { SA: "est" }, { SA: "est", AE: "est", UK: "res" }, { AE: "est", _aez: { on: 1, difc: 1 } }, { QA: "est", AE: "est" }, { BH: "est", SA: "res" }, { OM: "est", KW: "est" },
+  { UK: "est" }, { DE: "est", US: "res" }, { FR: "est", UK: "est", CH: "res" }, { IE: "est", ES: "res", BR: "res" }, { IN: "est", SG: "est" }, { US: "est", CA: "est" }, { SG: "est", MY: "est", ID: "est", TH: "est" },
+  { AU: "est", JP: "est", KR: "est" }, { CN: "est", HK: "est", VN: "est" }, { ZA: "est", NG: "est", KE: "est", GH: "est" }, { EG: "est", TR: "est" }, { BR: "est", AR: "est" }, { NO: "est", NL: "res" }, { SA: "est", QA: "est", BH: "est", OM: "est", KW: "est", AE: "est" },
+];
+const act = (dept, activity, purpose, basis, cats, subjects, x = {}) => ({ dept, activity, purpose, basis, cats, subjects, volume: "10,000 to 100,000", source: "Data subject", retention: "7 years", systems: "Core platform", recipients: "Cloud provider", transfer: "No", toms: "Encryption, MFA, logging", ...x });
+export const FIRMS = [
+  { id: "fintech", name: "Dune Pay (fictional)", sector: "FIN", flags: { processors: 1, transfers: 1, ai: 1, sensitive: 1, marketing: 1 }, ai: { h_credit: 1 }, sets: { SA: /SAMA/, SG: /MAS/, IN: /RBI/, US: /GLBA|Safeguards/i, EU: /DORA/ },
+    ropa: [act("Product", "Wallet onboarding", "Identity verification", "Legal obligation", "Name, ID, selfie (biometric)", "Customers", { transfer: "Yes", t_sensitive: "Yes", t_tech: "Yes" }), act("Risk", "Credit scoring", "Decide on credit", "Legitimate interest", "Transactions", "Customers", { t_auto: "Yes", t_linking: "Yes" })] },
+  { id: "edtech", name: "Little Learners Online (fictional)", sector: "EDU", flags: { children: 1, processors: 1, ai: 1 }, ai: { h_edu: 1 }, sets: { UK: /Age Appropriate/i, US: /FERPA/ },
+    ropa: [act("Product", "Pupil learning profiles", "Adapt lessons", "Consent", "Name, age, scores", "Children, parents", { t_capacity: "Yes", t_monitor: "Yes", retention: "" }), act("Marketing", "Parent newsletter", "Marketing", "Consent", "Email", "Parents")] },
+  { id: "healthtech", name: "Qalb Telehealth (fictional)", sector: "HLT", flags: { sensitive: 1, processors: 1, transfers: 1 }, ai: {}, sets: { AE: /Health/i, US: /HIPAA/ },
+    ropa: [act("Business operations", "Video consultations", "Provide care", "Explicit consent", "Health data, prescriptions", "Patients", { transfer: "Yes", t_sensitive: "Yes", t_highrisk: "Yes", toms: "" }), act("HR and admin", "Clinician records", "Employment", "Legal obligation", "Licence, ID", "Employees")] },
+  { id: "finance", name: "Meridian Harbour Bank (fictional)", sector: "FIN", licence: "BANK", flags: { processors: 1, transfers: 1, marketing: 1 }, ai: { h_credit: 1 }, sets: { SA: /SAMA/, SG: /MAS/, EU: /DORA/ },
+    ropa: [act("Business operations", "Retail accounts", "Run accounts", "Performance of an agreement", "Name, account data", "Customers", { transfer: "Yes" }), act("Compliance", "AML screening", "Prevent crime", "Legal obligation", "Name, watchlist results", "Customers", { t_linking: "Yes", retention: "10 years" })] },
+  { id: "insurance", name: "Safe Harbour Takaful (fictional)", sector: "FIN", licence: "INS", flags: { sensitive: 1, processors: 1, ai: 1 }, ai: { h_ins: 1 }, sets: { EU: /DORA/ },
+    ropa: [act("Product", "Medical underwriting", "Price policies", "Explicit consent", "Health history", "Applicants", { t_sensitive: "Yes", t_auto: "Yes" }), act("Customer care", "Claims handling", "Pay claims", "Performance of an agreement", "Claims, bank details", "Policyholders", { transfer: "Yes" })] },
+];

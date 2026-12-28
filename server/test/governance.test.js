@@ -70,7 +70,7 @@ before(async () => {
   await migrate(pool);
   dir = await fs.mkdtemp(path.join(os.tmpdir(), "dpw-gov-"));
   storage = createStorage({ dir, masterKey: crypto.randomBytes(32).toString("base64") });
-  cfg = loadConfig({ cookieSecure: false });
+  cfg = loadConfig({ mfaRequired: "off", cookieSecure: false });
   server = createApp({ pool, cfg, storage }).listen(0);
   base = `http://127.0.0.1:${server.address().port}`;
   orgA = (await pool.query("INSERT INTO organisations (name, data_region) VALUES ('Org A','SA') RETURNING id")).rows[0].id;

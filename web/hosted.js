@@ -18,15 +18,24 @@
     if (res.status === 401) { location.href = "/login.html?next=" + encodeURIComponent(location.pathname + location.hash); throw new Error("unauthenticated"); }
     if (res.status === 403 && data && data.error === "password_change_required") { location.href = "/login.html?change=1"; throw new Error("password"); }
     if (res.status === 403 && data && data.error === "terms_required") { location.href = "/login.html?terms=1&next=" + encodeURIComponent(location.pathname + location.hash); throw new Error("terms"); }
+    if (res.status === 403 && data && data.error === "mfa_setup_required") { location.href = "/login.html?mfa=1&next=" + encodeURIComponent(location.pathname + location.hash); throw new Error("mfa"); }
     if (!res.ok) { const e = new Error((data && data.message) || "Request failed"); e.status = res.status; e.code = data && data.error; e.data = data; throw e; }
     return data;
   }
   H.api = api;
+  // Library approvals, shown in the toolkit and in the reports (modules.js).
+  H.loadApprovals = async () => {
+    const r = await api("GET", "/api/library/approvals");
+    APPR = Object.fromEntries(r.approvals.map((a) => [a.key, Object.assign(a, { date: new Date(a.at).toLocaleDateString("en-GB", { dateStyle: "medium" }) })]));
+  };
+  H.approve = async (item, action, qualification, note) => { await api("POST", "/api/library/approvals", { key: item.key, ref: item.ref, text: item.text, action, qualification, note }); await H.loadApprovals(); toast(action === "approve" ? "Approval recorded" : "Approval withdrawn"); };
+  H.flagActions = async (items) => { if (H.orgId && items.length && !S.example) await api("POST", "/api/actions/law-flags", { orgId: H.orgId, items }); };
   const domReady = new Promise((r) => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", r) : r()));
 
   window.DPW_READY = (async function () {
     const me = await api("GET", "/api/auth/me");
     H.me = me.user; H.region = me.region; H.aiConfigured = me.ai; H.evidenceOn = !!me.evidence;
+    H.canApprove = !!me.user.canApprove;
     H.orgs = (await api("GET", "/api/orgs")).orgs;
     H.orgId = (H.me.org && H.me.org.id) || (sessionStorage.getItem("dpw.org") || "") || (H.orgs[0] && H.orgs[0].id) || null;
     if (!H.orgs.some((o) => o.id === H.orgId)) H.orgId = H.orgs[0] ? H.orgs[0].id : null;
@@ -44,7 +53,7 @@
     H.id = a.id; H.version = a.version; H.orgId = a.orgId; H.current = a.state; H.conflict = false;
     sessionStorage.setItem("dpw.org", a.orgId);
     history.replaceState(null, "", "?a=" + a.id + location.hash);
-    if (rerender) { S = a.state; window.upReset && upReset(); go("2.3"); }
+    if (rerender) { S = migrateState(a.state); H.current = S; window.upReset && upReset(); go("2.3"); }
     renderHostBar();
   }
 
@@ -102,8 +111,8 @@
     // AI reading goes through the server, which checks the organisation allows it.
     const org = orgById(H.orgId);
     if (H.aiConfigured) {
-      SAMPLE = { json: async (prompt) => {
-        try { return (await api("POST", "/api/ai/json", { orgId: H.orgId, prompt })).data; }
+      SAMPLE = { read: async (doc) => {
+        try { return (await api("POST", "/api/ai/json", Object.assign({ orgId: H.orgId }, doc))).data; }
         catch (e) { const err = new Error(e.message); err.code = e.code || "ai_error"; throw err; }
       } };
     }
@@ -193,7 +202,7 @@
     const admin = ["platform_admin", "consultant", "client_admin"].includes(H.me.role);
     bar.innerHTML = `${staff && H.orgs.length ? `<label>Client <select id="dpw-org">${H.orgs.map((o) => `<option value="${o.id}" ${o.id === H.orgId ? "selected" : ""}>${esc(o.name)}</option>`).join("")}</select></label>` : `<span>${esc((H.me.org && H.me.org.name) || "")}</span>`}
       <span>Data region: ${esc(H.region)}</span><span id="dpw-status">${H.conflict ? "Not saved: changed elsewhere" : H.id ? "Saved" : ""}</span>
-      <span>${esc(H.me.name || H.me.email)}</span><a href="/tracker.html${H.orgId ? "?org=" + H.orgId : ""}">Remediation tracker</a>${admin ? '<a href="/admin.html">Admin</a>' : ""}<button type="button" id="dpw-logout">Sign out</button><a href="/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="/terms.html" target="_blank" rel="noopener">Terms</a><a href="/api/me/data" download>My account data</a>`;
+      <span>${esc(H.me.name || H.me.email)}</span><a href="/tracker.html${H.orgId ? "?org=" + H.orgId : ""}">Remediation tracker</a>${admin ? '<a href="/admin.html">Admin</a>' : ""}<button type="button" id="dpw-logout">Sign out</button><a href="/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="/terms.html" target="_blank" rel="noopener">Terms</a><a href="/api/me/data" download>My account data</a><a href="/login.html?mfa=1">Two-step sign-in</a>`;
     const sel = document.getElementById("dpw-org");
     if (sel) sel.onchange = async () => {
       await flush(); sessionStorage.setItem("dpw.org", sel.value);

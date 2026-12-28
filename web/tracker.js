@@ -15,6 +15,7 @@
     if (res.status === 401) { location.href = "/login.html?next=" + encodeURIComponent("/tracker.html" + location.search); throw new Error("Sign in first."); }
     if (res.status === 403 && data.error === "password_change_required") { location.href = "/login.html?change=1"; throw new Error(data.message); }
     if (res.status === 403 && data.error === "terms_required") { location.href = "/login.html?terms=1&next=" + encodeURIComponent(location.pathname + location.search); throw new Error(data.message); }
+    if (res.status === 403 && data.error === "mfa_setup_required") { location.href = "/login.html?mfa=1&next=" + encodeURIComponent(location.pathname + location.search); throw new Error(data.message); }
     if (!res.ok) throw new Error(data.message || "Request failed.");
     return data;
   }
@@ -91,7 +92,7 @@
     $("#rows").innerHTML = rows.map((a) => `<tr data-id="${a.id}" class="${T.open === a.id ? "sel" : ""}">
       <td class="mono">${esc(a.ref.startsWith("X-") ? "Added" : a.ref)}</td>
       <td style="min-width:240px"><button class="at" data-open="${a.id}" type="button">${esc(a.title)}</button><br>
-        ${a.gapRefs.length ? `<span class="flag">${a.gapRefs.length} gap${a.gapRefs.length > 1 ? "s" : ""}</span>` : ""}${a.overdue ? '<span class="flag crit">Overdue</span>' : ""}${a.reopened ? '<span class="flag crit">Reassessment still finds gaps</span>' : ""}${!a.inLatest && a.source === "initiative" && !CLOSED.includes(a.status) ? '<span class="flag ok">Gaps closed in latest assessment</span>' : ""}</td>
+        ${a.gapRefs.length ? `<span class="flag">${a.gapRefs.length} gap${a.gapRefs.length > 1 ? "s" : ""}</span>` : ""}${a.overdue ? '<span class="flag crit">Overdue</span>' : ""}${a.reopened ? '<span class="flag crit">Reassessment still finds gaps</span>' : ""}${a.lawFlag ? `<span class="flag crit" title="${esc(a.lawFlag)}">Law changed</span> <button class="link" data-lawok="${a.id}" type="button">Mark checked</button>` : ""}${!a.inLatest && a.source === "initiative" && !CLOSED.includes(a.status) ? '<span class="flag ok">Gaps closed in latest assessment</span>' : ""}</td>
       <td><span class="pri-${a.priority}">${a.priority}</span></td>
       <td>${ownerSelect(a)}</td>
       <td><input type="date" data-f="dueDate" data-id="${a.id}" value="${a.dueDate || ""}" aria-label="Due date" style="min-width:130px"></td>
@@ -112,6 +113,7 @@
     } catch (e) { toast(e.message); renderRows(); }
   }
 
+  $("#rows").addEventListener("click", (e) => { const b = e.target.closest("[data-lawok]"); if (b) patch(b.dataset.lawok, { clearLawFlag: true }); });
   $("#rows").addEventListener("change", (e) => {
     const el = e.target, id = el.dataset.id, f = el.dataset.f;
     if (!id || !f) return;

@@ -12,7 +12,7 @@ This repository holds:
 |---|---|
 | `web/` | The workbench pages served by the hosted app: the workbench itself (`index.html`, `app.js`), sign-in, administration, the remediation tracker, `hosted.js`, which connects the workbench to the server, and `vendor/`, the bundled third-party libraries and font |
 | `server/` | Node.js API: sign-in, client organisations, users and roles, assessment storage with version history, evidence files, remediation tracking, audit trail, and AI document reading on the server |
-| `prototype/` | The browser-only version published as a claude.ai artifact (version 12), kept as the reference and demo copy; workbench changes are made in both |
+| `prototype/` | The browser-only version published as a claude.ai artifact (version 13), kept as the reference and demo copy; workbench changes are made in both |
 | `qa/uat/` | Scripted user acceptance tests (Playwright) behind the [legal review and UAT report](docs/LEGAL_REVIEW_AND_UAT.md) |
 | `docs/` | [Architecture](docs/ARCHITECTURE.md), [deployment and data residency](docs/DEPLOYMENT.md), [security](docs/SECURITY.md), [roadmap](docs/ROADMAP.md), [legal review and user acceptance test](docs/LEGAL_REVIEW_AND_UAT.md), [legal templates](docs/legal/README.md) |
 
@@ -94,6 +94,6 @@ The test database is wiped on each run. CI runs the same tests against PostgreSQ
 
 ## Status
 
-Release 0.2 adds evidence files and remediation tracking. It is not yet ready for client production
+Release 0.3 adds regulator self-assessment packs, library approvals, law-change flags, sector rules, two-step sign-in, single sign-on, Arabic and an AI assessment module. It is not yet ready for client production
 use. Read [docs/ROADMAP.md](docs/ROADMAP.md) for what's still needed: legal sign-off of the
-obligations library, single sign-on, malware scanning of uploads, and an external security review.
+obligations library, live tests of single sign-on, scanning and AI reading, and an external security review.

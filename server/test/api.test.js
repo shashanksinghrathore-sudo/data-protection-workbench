@@ -37,7 +37,7 @@ function client() {
 }
 
 async function addUser(email, role, orgId = null, mustChange = false) {
-  const { rows } = await pool.query("INSERT INTO users (email, role, org_id, password_hash, must_change_password, terms_version) VALUES ($1,$2,$3,$4,$5,$6) RETURNING id", [email, role, orgId, await hashPassword(PW), mustChange, loadConfig().termsVersion]);
+  const { rows } = await pool.query("INSERT INTO users (email, role, org_id, password_hash, must_change_password, terms_version) VALUES ($1,$2,$3,$4,$5,$6) RETURNING id", [email, role, orgId, await hashPassword(PW), mustChange, loadConfig({ mfaRequired: "off" }).termsVersion]);
   return rows[0].id;
 }
 async function signedIn(email) { const c = client(); const r = await c.post("/api/auth/login", { email, password: PW }); assert.equal(r.status, 200, r.text); return c; }
@@ -48,7 +48,7 @@ before(async () => {
   pool = createPool(DB);
   await pool.query("DROP SCHEMA public CASCADE; CREATE SCHEMA public;");
   await migrate(pool);
-  const cfg = loadConfig({ cookieSecure: false, ai: { enabled: true, model: "claude-opus-5-6", effort: "medium", maxPromptChars: 400000 } });
+  const cfg = loadConfig({ mfaRequired: "off", cookieSecure: false, ai: { enabled: true, model: "claude-opus-5-6", effort: "medium", maxPromptChars: 400000 } });
   server = createApp({ pool, cfg, aiClient: fakeAi }).listen(0);
   base = `http://127.0.0.1:${server.address().port}`;
   await addUser("admin@intellect.test", "platform_admin");
@@ -183,7 +183,7 @@ describe("tenancy and data residency", () => {
 
   describe("AI document reading", () => {
     test("is refused while the organisation has not allowed it", async () => {
-      const r = await userA.post("/api/ai/json", { orgId: orgA, prompt: "Read this" });
+      const r = await userA.post("/api/ai/json", { orgId: orgA, kind: "analyse", name: "policy.docx", text: "Read this policy", columns: [["activity", "Processing activity"]] });
       assert.equal(r.status, 403);
       assert.equal(r.body.error, "not_granted");
       assert.equal(fakeAi.calls, 0);
@@ -191,12 +191,12 @@ describe("tenancy and data residency", () => {
 
     test("works once allowed, and is limited to the user's organisations", async () => {
       await admin.patch("/api/orgs/" + orgA, { aiEnabled: true, aiAuthorisation: "Letter ref TEST-1" });
-      const r = await userA.post("/api/ai/json", { orgId: orgA, prompt: "Read this policy" });
+      const r = await userA.post("/api/ai/json", { orgId: orgA, kind: "analyse", name: "policy.docx", text: "Read this policy", columns: [["activity", "Processing activity"]] });
       assert.equal(r.status, 200, r.text);
       assert.equal(r.body.data.summary, "Policy");
       assert.equal(fakeAi.last.fallbacks, "default");
       const b = await signedIn("b.admin@client-b.test");
-      assert.equal((await b.post("/api/ai/json", { orgId: orgA, prompt: "x" })).status, 403);
+      assert.equal((await b.post("/api/ai/json", { orgId: orgA, kind: "analyse", name: "policy.docx", text: "Read this policy", columns: [["activity", "Processing activity"]] })).status, 403);
       const log = (await admin.get("/api/audit?org=" + orgA)).body.entries.find((e) => e.action === "ai_document_read");
       assert.ok(log && !JSON.stringify(log).includes("Read this policy"), "prompts are not logged");
     });

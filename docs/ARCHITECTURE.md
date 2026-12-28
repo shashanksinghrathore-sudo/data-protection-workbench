@@ -49,6 +49,8 @@ made once and work in both the prototype and the hosted app.
   assessment, so owners, due dates and progress carry over to reassessments. `in_latest` and
   `reopened` record what the most recent sync found.
 - **remediation_updates**: the progress log for each action (status changes and notes).
+- **library_approvals**: who approved each library entry, when, their qualification and a hash of the wording.
+- **login_tickets**, **sso_states**, **rate_limits**: short-lived sign-in state, shared by all instances.
 - **audit_log**: append-only record of sign-ins, account and organisation changes, assessment
   creation, saved versions, archiving and AI use. It never holds assessment content or prompts.
 
@@ -77,6 +79,11 @@ assessments both return 404 so that IDs cannot be probed. Account management fol
 table of which roles each role may create or change (`server/src/routes/admin.js`).
 
 ## Regulations content
+
+`web/alignment.json` holds sector requirement sets, regulator self-assessments, AI requirements and headline
+rules by jurisdiction; `web/changes.json` is the law-change log. `node tools/sync-atlas.mjs` refreshes them from
+the Atlas. It is run by hand, not a live feed. `node tools/build-prototype.mjs` builds `prototype/`, and
+`node tools/build-i18n.mjs` builds the Arabic.
 
 `web/regs.json` (extract of the Digital Regulation Atlas), `web/obligations.json` (the obligations
 library) and `web/methodology.json` (areas, checks, citations, initiatives) are static files served

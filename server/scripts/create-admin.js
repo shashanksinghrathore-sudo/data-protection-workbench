@@ -1,4 +1,5 @@
-// Creates the first platform administrator, or resets an existing one's password.
+// Creates the first platform administrator, or resets an existing one's password and two-step sign-in
+// (the way back in when the last admin loses their phone and recovery codes).
 // Usage: npm run create-admin -- admin@example.com "Full Name"
 // Prints a temporary password once; the admin must change it at first sign-in.
 import { createPool } from "../src/db.js";
@@ -19,7 +20,8 @@ try {
   if (existing && existing.role !== "platform_admin") throw new Error("That email belongs to a non-admin account. Nothing was changed.");
   if (existing) {
     await pool.query(
-      `UPDATE users SET password_hash = $2, must_change_password = true, disabled = false, failed_logins = 0, locked_until = NULL WHERE id = $1`,
+      `UPDATE users SET password_hash = $2, must_change_password = true, disabled = false, failed_logins = 0, locked_until = NULL,
+              mfa_secret = NULL, mfa_enabled_at = NULL, mfa_recovery = '{}' WHERE id = $1`,
       [existing.id, hash]);
     await pool.query("DELETE FROM sessions WHERE user_id = $1", [existing.id]);
   } else {

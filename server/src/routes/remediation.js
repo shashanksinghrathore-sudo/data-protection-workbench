@@ -26,7 +26,7 @@ const out = (a) => ({
   id: a.id, orgId: a.org_id, source: a.source, ref: a.source_ref, title: a.title, description: a.description, priority: a.priority,
   gapRefs: a.gap_refs, ownerUserId: a.owner_user_id, ownerName: a.owner_user_id ? (a.owner_user_name || a.owner_email) : a.owner_name,
   ownerEmail: a.owner_email || null, dueDate: a.due_date ? toDate(a.due_date) : null, status: a.status, progress: a.progress,
-  inLatest: a.in_latest, reopened: a.reopened, lastAssessmentId: a.last_assessment_id, completedAt: a.completed_at,
+  inLatest: a.in_latest, reopened: a.reopened, lawFlag: a.law_flag, lastAssessmentId: a.last_assessment_id, completedAt: a.completed_at,
   verifiedAt: a.verified_at, verifiedBy: a.verified_by_email || null, evidenceCount: a.evidence_count ?? 0,
   lastUpdateAt: a.last_update_at || a.updated_at, createdAt: a.created_at,
   overdue: !!(a.due_date && !CLOSED.includes(a.status) && toDate(a.due_date) < new Date().toISOString().slice(0, 10)),
@@ -161,7 +161,7 @@ export function remediationRoutes(pool) {
     const body = z.object({
       ownerUserId: uuid.nullable().optional(), ownerName: z.string().max(200).optional(), dueDate: date.optional(),
       status: z.enum(STATUSES).optional(), progress: z.number().int().min(0).max(100).optional(), priority: priority.optional(),
-      note: z.string().trim().max(5000).optional(), clearReopened: z.boolean().optional(),
+      note: z.string().trim().max(5000).optional(), clearReopened: z.boolean().optional(), clearLawFlag: z.boolean().optional(),
     }).safeParse(req.body);
     if (!body.success) return res.status(400).json({ error: "invalid", message: "Invalid update." });
     const a = await loadAction(req, res);
@@ -188,14 +188,16 @@ export function remediationRoutes(pool) {
             verified_at   = CASE WHEN $7 = 'verified' THEN now() WHEN $7 IS NOT NULL THEN NULL ELSE verified_at END,
             verified_by   = CASE WHEN $7 = 'verified' THEN $10::uuid WHEN $7 IS NOT NULL THEN NULL ELSE verified_by END,
             reopened      = CASE WHEN $11 OR $7 IN ('in_progress','not_started','blocked') THEN false ELSE reopened END,
+            law_flag      = CASE WHEN $12 THEN '' ELSE law_flag END,
             updated_at    = now()
           WHERE id = $1`,
         [a.id, b.ownerUserId !== undefined, b.ownerUserId ?? null, b.ownerName ?? null, b.dueDate !== undefined, b.dueDate ?? null,
-          statusChanged ? b.status : null, progress ?? null, b.priority ?? null, req.user.id, !!b.clearReopened]);
+          statusChanged ? b.status : null, progress ?? null, b.priority ?? null, req.user.id, !!b.clearReopened, !!b.clearLawFlag]);
       const changes = [];
       if (b.dueDate !== undefined && toDate(a.due_date || "") !== (b.dueDate || "")) changes.push(b.dueDate ? `Due date set to ${b.dueDate}.` : "Due date removed.");
       if (b.ownerUserId !== undefined || b.ownerName !== undefined) changes.push("Owner changed.");
       if (progress !== undefined && progress !== a.progress && !statusChanged) changes.push(`Progress ${progress}%.`);
+      if (b.clearLawFlag && a.law_flag) changes.push("Law change checked.");
       const note = [b.note, ...changes].filter(Boolean).join(" ");
       if (statusChanged || note)
         await c.query("INSERT INTO remediation_updates (action_id, user_id, status_from, status_to, note) VALUES ($1,$2,$3,$4,$5)",
@@ -212,8 +214,8 @@ export function remediationRoutes(pool) {
     if (!q.success || !(await canAccessOrg(pool, req.user, q.data.org))) return res.status(404).json({ error: "not_found", message: "No such organisation." });
     const { rows } = await pool.query(ACTION_SELECT + " WHERE a.org_id = $1 ORDER BY a.source_ref", [q.data.org]);
     const cell = (v) => { let s = v == null ? "" : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-    const head = ["Ref", "Action", "Priority", "Owner", "Due date", "Status", "Progress %", "Overdue", "Gaps", "Evidence files", "Still needed by latest assessment", "Reopened", "Completed", "Verified by"];
-    const lines = rows.map(out).map((a) => [a.ref, a.title, a.priority, a.ownerName, a.dueDate, a.status.replace("_", " "), a.progress, a.overdue ? "Yes" : "", a.gapRefs.join("; "), a.evidenceCount, a.inLatest ? "Yes" : "No", a.reopened ? "Yes" : "", a.completedAt ? new Date(a.completedAt).toISOString().slice(0, 10) : "", a.verifiedBy || ""].map(cell).join(","));
+    const head = ["Ref", "Action", "Priority", "Owner", "Due date", "Status", "Progress %", "Overdue", "Gaps", "Evidence files", "Still needed by latest assessment", "Reopened", "Law change to check", "Completed", "Verified by"];
+    const lines = rows.map(out).map((a) => [a.ref, a.title, a.priority, a.ownerName, a.dueDate, a.status.replace("_", " "), a.progress, a.overdue ? "Yes" : "", a.gapRefs.join("; "), a.evidenceCount, a.inLatest ? "Yes" : "No", a.reopened ? "Yes" : "", a.lawFlag, a.completedAt ? new Date(a.completedAt).toISOString().slice(0, 10) : "", a.verifiedBy || ""].map(cell).join(","));
     await audit(pool, req, "actions_exported", { orgId: q.data.org });
     res.set({ "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="remediation_tracker.csv"' });
     res.send("\ufeff" + [head.join(","), ...lines].join("\r\n"));

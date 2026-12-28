@@ -12,6 +12,7 @@
     if (res.status === 401) { location.href = "/login.html?next=/admin.html"; throw new Error("Sign in first."); }
     if (res.status === 403 && data.error === "password_change_required") { location.href = "/login.html?change=1"; throw new Error(data.message); }
     if (res.status === 403 && data.error === "terms_required") { location.href = "/login.html?terms=1&next=" + encodeURIComponent(location.pathname + location.search); throw new Error(data.message); }
+    if (res.status === 403 && data.error === "mfa_setup_required") { location.href = "/login.html?mfa=1&next=" + encodeURIComponent(location.pathname + location.search); throw new Error(data.message); }
     if (!res.ok) throw new Error(data.message || "Request failed.");
     return data;
   }
@@ -47,10 +48,10 @@
     $("#users").innerHTML = S.users.map((u) => {
       const mine = u.id === S.me.id;
       const can = !mine && MANAGES[S.me.role].includes(u.role);
-      return `<tr><td><b>${esc(u.name || u.email)}</b><br><span class="sub">${esc(u.email)}</span>${u.disabled ? ' <span class="tag">Disabled</span>' : ""}${u.mustChangePassword ? ' <span class="tag">Temporary password</span>' : ""}</td>
+      return `<tr><td><b>${esc(u.name || u.email)}</b><br><span class="sub">${esc(u.email)}</span>${u.disabled ? ' <span class="tag">Disabled</span>' : ""}${u.mfa ? ' <span class="tag">Two-step on</span>' : ""}${u.canApprove ? ' <span class="tag">Library reviewer</span>' : ""}${u.mustChangePassword ? ' <span class="tag">Temporary password</span>' : ""}</td>
         <td>${esc(ROLE[u.role])}</td><td>${esc(u.orgId ? orgName(u.orgId) : u.role === "consultant" ? u.assignedOrgs.map(orgName).join(", ") || "None assigned" : "All")}</td>
         <td>${u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "Never"}</td>
-        <td>${can ? `<button class="btn sm" data-reset="${u.id}" type="button">Reset password</button> <button class="btn sm" data-disable="${u.id}" data-v="${u.disabled ? "0" : "1"}" type="button">${u.disabled ? "Enable" : "Disable"}</button> <button class="btn sm" data-erase="${u.id}" type="button">Erase</button>` : ""}</td></tr>`;
+        <td>${pa && ["platform_admin", "consultant"].includes(u.role) ? `<button class="btn sm" data-reviewer="${u.id}" data-v="${u.canApprove ? "0" : "1"}" type="button">${u.canApprove ? "Remove as reviewer" : "Make library reviewer"}</button> ` : ""}${can && u.mfa ? `<button class="btn sm" data-remfa="${u.id}" type="button">Reset two-step</button> ` : ""}${can ? `<button class="btn sm" data-reset="${u.id}" type="button">Reset password</button> <button class="btn sm" data-disable="${u.id}" data-v="${u.disabled ? "0" : "1"}" type="button">${u.disabled ? "Enable" : "Disable"}</button> <button class="btn sm" data-erase="${u.id}" type="button">Erase</button>` : ""}</td></tr>`;
     }).join("");
     $("#a-org").innerHTML = (pa ? '<option value="">All organisations</option>' : "") + S.orgs.map((o) => `<option value="${o.id}">${esc(o.name)}</option>`).join("");
   }
@@ -97,8 +98,18 @@
         msg(`Password reset for ${esc(r.user.email)}. Temporary password (shown once): <code>${esc(r.temporaryPassword)}</code>`, true, true);
         S.users = (await api("GET", "/api/users")).users; render();
       }
+      if (t.dataset.reviewer) { await api("PATCH", "/api/users/" + t.dataset.reviewer, { canApprove: t.dataset.v === "1" }); S.users = (await api("GET", "/api/users")).users; render(); }
+      if (t.dataset.remfa) {
+        if (!t.dataset.armed) { t.dataset.armed = 1; t.textContent = "Confirm: check who is asking first"; return; }
+        await api("PATCH", "/api/users/" + t.dataset.remfa, { resetMfa: true }); msg("Two-step sign-in reset. The person signs in with their password and sets it up again.", true);
+        S.users = (await api("GET", "/api/users")).users; render();
+      }
+      if (t.id === "b-law") {
+        const r = await api("GET", "/api/law-changes");
+        $("#law").innerHTML = r.assessments.map((a) => `<tr><td><b>${esc(a.orgName)}</b></td><td><a href="/?a=${a.id}#sT-watch">${esc(a.name)}</a></td><td>${a.changes ? `<b>${a.changes}</b> to review<br><span class="sub">${a.items.slice(0, 5).map((i) => esc(i.name + " (" + i.type + ")")).join("; ")}${a.changes > 5 ? "; …" : ""}</span>` : "None"}</td></tr>`).join("") || '<tr><td colspan="3">No assessments yet.</td></tr>';
+      }
       if (t.dataset.erase) {
-        if (!t.dataset.armed) { t.dataset.armed = 1; t.textContent = "Confirm erase"; return; }
+        if (!t.dataset.armed) { t.dataset.armed = 1; t.textContent = S.users.find((x) => x.id === t.dataset.erase)?.canApprove ? "Confirm erase (their library approvals lapse)" : "Confirm erase"; return; }
         const u = S.users.find((x) => x.id === t.dataset.erase);
         await api("DELETE", "/api/users/" + t.dataset.erase);
         msg(`Account erased: the name and email of ${esc(u ? u.email : "the user")} are removed and the account can no longer sign in. Its anonymised activity stays in the audit trail.`, true, true);

@@ -7,3 +7,4 @@ node_modules/
 coverage/
 qa/uat/out/
 qa/uat/out-breach/
+.megapowers/

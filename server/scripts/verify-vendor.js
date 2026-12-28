@@ -43,7 +43,7 @@ export function verifyVendor() {
       if (!f) problems.push(`app.js SRI names an unlisted file: ${url}`);
       else if (f.sha384 !== hash) problems.push(`app.js SRI is out of date for ${url}`);
     }
-    for (const lib of app.matchAll(/"(\/vendor\/[^"]+\.js)"/g)) if (!table[lib[1]]) problems.push(`app.js loads ${lib[1]} without an SRI value`);
+    for (const lib of app.matchAll(/"(\/vendor\/[^"]+\.m?js)"/g)) if (!table[lib[1]]) problems.push(`app.js loads ${lib[1]} without an SRI value`);
   }
 
   // 4. No page or script pulls code, styles or fonts from another origin.

@@ -19,6 +19,40 @@
       <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
       <p><button class="btn primary" type="submit">Sign in</button></p>
     </form>
+    <p id="sso-wrap" hidden><a class="btn" id="b-sso" href="/api/auth/sso/start">Sign in with single sign-on</a></p>
+
+    <form id="f-code" hidden>
+      <p class="sub">Enter the 6-digit code from your authenticator app, or one of your recovery codes.</p>
+      <label for="code">Code</label><input id="code" autocomplete="one-time-code" maxlength="40" required>
+      <p><button class="btn primary" type="submit">Continue</button></p>
+    </form>
+
+    <div id="f-mfa" hidden>
+      <h2>Two-step sign-in</h2>
+      <form id="f-mfa1">
+        <p class="sub" id="mfa-why">An authenticator app (such as Microsoft or Google Authenticator) adds a second step after your password.</p>
+        <label for="mfa-pw">Your password</label><input id="mfa-pw" type="password" autocomplete="current-password" required>
+        <p><button class="btn primary" type="submit">Set up</button> <a href="/" id="mfa-skip">Not now</a></p>
+      </form>
+      <form id="f-mfa2" hidden>
+        <p class="sub">Scan this with your authenticator app, or type the key into it.</p>
+        <div id="qr" role="img" aria-label="QR code for your authenticator app"></div>
+        <p>Key: <code id="mfa-key"></code></p>
+        <label for="mfa-code">Code shown in the app</label><input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required>
+        <p><button class="btn primary" type="submit">Turn on</button></p>
+      </form>
+      <div id="mfa-done" hidden>
+        <p><b>Two-step sign-in is on.</b> Save these recovery codes somewhere safe. Each works once if you lose your phone. They are not shown again.</p>
+        <pre id="mfa-codes"></pre>
+        <p><button class="btn primary" id="mfa-next" type="button">I have saved them</button></p>
+      </div>
+      <form id="f-mfaoff" hidden>
+        <p>Two-step sign-in is on for your account.</p>
+        <label for="off-pw">Your password</label><input id="off-pw" type="password" autocomplete="current-password" required>
+        <label for="off-code">Code</label><input id="off-code" autocomplete="one-time-code" maxlength="40" required>
+        <p><button class="btn" type="submit">Turn off</button> <a href="/">Back to the workbench</a></p>
+      </form>
+    </div>
 
     <form id="f-change" hidden>
       <p class="sub">Choose a new password to replace your temporary one. Use at least 12 characters, with letters and a number.</p>
@@ -38,6 +72,7 @@
   </div>
   <p class="legal-links"><a href="/privacy.html">Privacy notice</a> · <a href="/terms.html">Terms of use</a></p>
 </main>
+<script src="/vendor/qrcode-generator-1.4.4.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k"></script>
 <script src="login.js"></script>
 </body>
 </html>

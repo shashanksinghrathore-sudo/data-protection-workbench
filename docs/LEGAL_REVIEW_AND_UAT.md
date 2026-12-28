@@ -26,7 +26,7 @@ Review date: 27 December 2026, updated the same day after the legal gaps were cl
   - legal sign-off of the obligations library and the drafts;
   - the bracketed details in the drafts (entity, hosting provider, contacts);
   - local counsel on hosting, transfers and legal-practice rules;
-  - MFA or SSO, malware scanning, the two library upgrades and a penetration test.
+  - MFA or SSO, malware scanning and a penetration test (the two library upgrades are now done).
 
 ## 2. What the Workbench processes, and intellect&'s role
 
@@ -116,7 +116,7 @@ Review date: 27 December 2026, updated the same day after the legal gaps were cl
 | 8 | No third-party requests from the browser | **Met** | UAT F3 (all non-local requests blocked; none attempted) |
 | 9 | Multi-factor sign-in or single sign-on | **Not met** | Roadmap item; expected by financial and government clients |
 | 10 | Malware scanning of uploads | **Not met** | Listed in `docs/SECURITY.md` |
-| 11 | Library security advisories (SheetJS 0.18.5, pdf.js 3.11.174) | **Not met** | Upgrade before live client files; pdf.js risk is reduced (font code disabled) |
+| 11 | Library security advisories (SheetJS 0.18.5, pdf.js 3.11.174) | **Met** | Upgraded to SheetJS 0.20.3 and pdf.js 6.5.438 after this review; acceptance test re-run, 48 of 48 |
 | 12 | Privacy notice and terms of use for platform users | **Met in the product; text needs approval** | Pages live and accepted with their version (UAT A3, F7). Replace the bracketed details and approve the wording |
 | 13 | "Not legal advice" statement in the app and on every export | **Met; wording needs approval** | Correction to the first version of this review: a short statement already existed in the app footer and in Word and PDF footers, but not in Excel. It is now the full statement everywhere, with a reviewer line (UAT F9) |
 | 14 | Customer terms and a DPA, with a sub-processor list (hosting provider; Anthropic when AI is on) | **Drafted** | `docs/legal/DPA_TEMPLATE.md` and `SUBPROCESSORS.md`; need legal approval, the hosting provider's name and signature with each client |

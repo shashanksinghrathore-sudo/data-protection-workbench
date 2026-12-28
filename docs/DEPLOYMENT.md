@@ -70,7 +70,19 @@ manager (`openssl rand -base64 32`). The app encrypts each file before writing i
 - **Back up the volume and the database together**, so file rows and files match after a restore.
 - Leave both variables unset to run without evidence storage: the upload buttons are then hidden.
 
+## Sign-in security and scanning
+
+- `SECRET_KEY` (32 random bytes, base64) encrypts two-step sign-in keys. `EVIDENCE_KEY` is used if it is unset.
+- `MFA_REQUIRED`: `staff` (default), `all` or `off`.
+- `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET` and `PUBLIC_URL` switch on single sign-on.
+- `CLAMD_HOST` switches on malware scanning; run ClamAV in the same country.
+- To rotate the evidence key: move the old key to `EVIDENCE_KEYS_PREVIOUS`, set the new `EVIDENCE_KEY`, run `node scripts/rotate-evidence-key.js`, then remove the old one.
+
+See `.env.example` for every setting.
+
 ## Going live checklist
+
+- [ ] Single sign-on tried with the real identity provider, and a test virus file (EICAR) refused by the real scanner
 
 - [ ] Hosting confirmed by legal for the country; data processing agreement with the provider
 - [ ] HTTPS only; `COOKIE_SECURE=true` (the default)

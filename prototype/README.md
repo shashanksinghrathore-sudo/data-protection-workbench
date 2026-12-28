@@ -1,6 +1,6 @@
 # Prototype (browser only)
 
-The Data Protection Workbench as published as a claude.ai artifact (version 10). It runs entirely
+The Data Protection Workbench as published as a claude.ai artifact (version 13). It runs entirely
 in the browser: assessments are kept in that browser's local storage, and AI reading uses the
 viewer's own Claude account through the artifact runtime.
 
