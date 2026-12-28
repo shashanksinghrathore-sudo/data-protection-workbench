@@ -17,8 +17,8 @@
 | Risk to individuals | Likelihood | Severity | Measures | Residual |
 |---|---|---|---|---|
 | One client sees another's data | Low | High | Organisation isolation enforced on the server; tested (UAT F1; server tests) | Low |
-| Account takeover exposes a client's files | Medium | High | Strong passwords, lockout, session limits; **planned:** MFA or SSO | Medium until MFA |
-| Malicious upload harms users | Medium | Medium | Type and size checks, files never run; **planned:** malware scanning and library upgrades | Medium until done |
+| Account takeover exposes a client's files | Medium | High | Strong passwords, lockout, session limits, two-step sign-in (required for staff by default), optional single sign-on | Low to medium |
+| Malicious upload harms users | Medium | Medium | Type and size checks, files never run, current file-reading libraries, malware scanning when `CLAMD_HOST` is set (uploads are refused if the scanner is down) | Low with scanning on |
 | Data kept after the contract | Medium | Medium | Export and verified deletion, retention schedule | Low |
 | AI provider transfer without a lawful basis | Medium | High | Off by default, written authorisation recorded, transfer assessment, off in Oman | Low to medium |
 | Clients rely on wrong legal content and mishandle individuals' data | Medium | Medium | Not-legal-advice statements, reviewer line on exports, library legal sign-off | Medium until sign-off |

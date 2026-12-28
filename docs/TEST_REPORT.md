@@ -1,0 +1,64 @@
+# Test report: release 0.3
+
+28 December 2026. Fictional firms only. Rerun commands are at the end.
+
+## Results
+
+| Suite | Result |
+|---|---|
+| 100 tests: five sample firms (fintech, edtech, healthtech, finance, insurance) across jurisdictions | 100 passed |
+| Regulator questions, English and Arabic, matched to the right area | 39 of 39 |
+| Server tests on PostgreSQL 16 | 66 passed |
+| Acceptance suite, existing features | 48 passed |
+| Acceptance suite, new features | 15 passed |
+| All 101 jurisdictions opened one at a time | No errors |
+| Every export file type opened in independent readers | 30 of 30, over two runs |
+
+The 100 tests check the tool against an oracle written for this work. They show it behaves as designed. They do not show that the legal content is right: that needs a lawyer.
+
+## The review loops
+
+| # | Loop | Type | Found and fixed |
+|---|---|---|---|
+| 1-5 | Five rounds of the 100 tests | Bug, legal | Passes went 0, 67, 75, 93, 100. Early failures included faults in the tests as well as the tool |
+| 6 | Single sign-on review | Technical | Rate limit on the sign-in callback |
+| 7-8 | Code review, two passes | Bug, technical | 11 findings, all fixed |
+| 9 | Regression after those fixes | Technical | None |
+| 10 | Existing acceptance suite | UAT | One outdated test step |
+| 11 | New-feature acceptance suite | UAT | Test steps corrected |
+| 12 | Regulator question mapping | Legal | Legal-basis questions went to the records area |
+| 13 | All 101 jurisdictions | Bug | None |
+| 14 | Script injection through every text field | Technical | None |
+| 15 | 1,000-activity record | Technical | None; slowest page 385 ms |
+| 16 | API permissions: 49 routes, 240 calls | Integration | None; no cross-client access |
+| 17 | Accessibility, light and dark | UAT | Weak contrast, missing page language, a scroll area keyboards could not reach |
+| 18 | Contents of every export | Integration | None |
+| 19 | Upgrade from the previous release's database | Integration | None; now a permanent test |
+| 20 | Breach and response deadlines | Legal | Kenya's access deadline was wrong (7 days); nine countries said "confirm the period" |
+| 21 | Arabic text | UAT | Shortened sentences stayed in English; "AI" and "SIEM" lost their capitals in recommendations |
+| 22 | Legal pass on the new features | Legal | Privacy notice, records and retention schedule did not cover two-step keys, single sign-on or reviewer names |
+| 23 | Review of the final changes and full rerun | Technical | None |
+
+## Not tested
+
+- Real identity provider, real ClamAV server, live AI reading, Docker image, real hosting.
+- Browsers other than Chromium.
+- Review by a second AI vendor's model: it would send the code outside, which has not been approved.
+
+## Known limits
+
+- SDAIA's self-assessment questions are not public. The mapping is ours until the real questions are pasted in.
+- No library entry has a lawyer's approval yet.
+- Oman's Royal Decree 68/2026 replaced several articles, so Oman's citations need review.
+- The Arabic is machine-drafted. Some requirement text, citations and breach form fields are still in English, as are PDFs.
+- Working-day deadlines skip Saturday and Sunday only, not the Friday and Saturday weekend or public holidays.
+- The law-change check runs when someone runs the sync. It is not a live feed.
+
+## Rerun
+
+```bash
+node tools/build-prototype.mjs && node qa/scenarios/run.mjs results.json
+cd server && TEST_DATABASE_URL=postgres://localhost/dpw_test npm test
+```
+
+The acceptance suites are `qa/uat/uat.js` and `qa/uat/uat-new.js`; each needs a running server with a fresh database.

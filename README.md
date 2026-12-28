@@ -94,6 +94,6 @@ The test database is wiped on each run. CI runs the same tests against PostgreSQ
 
 ## Status
 
-Release 0.2 adds evidence files and remediation tracking. It is not yet ready for client production
+Release 0.3 adds regulator self-assessment packs, library approvals, law-change flags, sector rules, two-step sign-in, single sign-on, Arabic and an AI assessment module. It is not yet ready for client production
 use. Read [docs/ROADMAP.md](docs/ROADMAP.md) for what's still needed: legal sign-off of the
-obligations library, single sign-on, malware scanning of uploads, and an external security review.
+obligations library, live tests of single sign-on, scanning and AI reading, and an external security review.

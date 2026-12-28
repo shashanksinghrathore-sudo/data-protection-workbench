@@ -1,6 +1,6 @@
 # Security
 
-## What is in place (0.1)
+## What is in place
 
 **Accounts and sessions**
 - Passwords hashed with scrypt (N=32768, r=8, p=1, 16-byte salt). At least 12 characters, with letters and a number.
@@ -48,21 +48,23 @@
 - A platform admin can delete an organisation after typing its name: all its records and evidence files are removed, its audit entries keep only the action and time, and a deletion certificate is returned.
 - AI reading cannot be switched on without a recorded reference to the client's written authorisation.
 
+**Added in 0.3**
+- Two-step sign-in with an authenticator app and recovery codes. Required for intellect& staff by default (`MFA_REQUIRED=staff`); `all` covers client users too. Keys are encrypted with `SECRET_KEY`.
+- Single sign-on with OpenID Connect (for example Microsoft Entra ID), with PKCE, state and nonce.
+- Rate limits are kept in the database, so they hold across several instances.
+- Uploads are scanned by a ClamAV daemon when `CLAMD_HOST` is set. If the scanner cannot answer, the upload is refused.
+- The evidence key can be rotated with `node scripts/rotate-evidence-key.js`, without re-encrypting files.
+- AI prompts are built on the server; the browser sends only the document text.
+- Library approvals are tied to a hash of the wording. If the wording changes, the approval no longer counts.
+- PDF exports use jsPDF 4.2.1 and AutoTable 5.0.9; `npm audit` reported no known advisories for either.
+
 ## Known gaps, in priority order
 
-1. **Single sign-on and MFA.** Add OIDC/SAML (Microsoft Entra ID first) and TOTP for password accounts.
-2. **Rate limiting is per process.** Use a shared store (or the load balancer's limits) when running several instances.
+1. **External review.** Commission a penetration test and threat model before the first client goes live.
+2. **Not exercised against live services.** Single sign-on and malware scanning are tested against stand-ins, not a real Entra ID tenant or ClamAV server. AI reading is not tested with a live key, and the Docker image has not been built.
 3. **No email.** Temporary passwords are shown to the admin. Add invitation emails with one-time links.
 4. **Field-level encryption.** The database should be encrypted at rest by the provider; consider
    encrypting `assessments.state` with a per-organisation key for defence in depth.
-5. **No malware scanning of uploads.** Add a scanner (for example ClamAV, run in-country) before
-   files are stored, and quarantine anything flagged.
-6. **Evidence key rotation.** Files are wrapped with one master key. Add key versioning so the key
-   can be rotated by re-wrapping file keys without re-encrypting files.
-7. **AI prompt built in the browser.** `/api/ai/json` forwards the prompt the workbench builds, so
-   any signed-in user of an AI-enabled organisation can send their own text (limited to 60 calls an
-   hour). Move prompt building to the server, so the browser only sends the document text.
-8. **External review.** Commission a penetration test and threat model before the first client goes live.
 
 ## Reporting a problem
 

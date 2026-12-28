@@ -19,7 +19,7 @@ export function loadConfig(overrides = {}) {
     sessionHours: Number(env.SESSION_HOURS || 12),
     // Version of the terms of use and privacy notice (web/terms.html, web/privacy.html). Change it when
     // either text changes: every user is asked to accept the new version at their next sign-in.
-    termsVersion: env.TERMS_VERSION || "2026-12-27",
+    termsVersion: env.TERMS_VERSION || "2026-12-28",
     // Audit entries are kept this many days, then deleted (docs/legal/RETENTION_SCHEDULE.md).
     auditRetentionDays: Number(env.AUDIT_RETENTION_DAYS || 730),
     trustProxy: env.TRUST_PROXY || "loopback",

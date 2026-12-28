@@ -7,7 +7,7 @@
 - AI document reading moved to the server, switched on per organisation
 - Audit trail, administration page, Docker image, CI with integration tests
 
-## 0.2 (this release): evidence and remediation
+## 0.2: evidence and remediation
 - Evidence files: encrypted at rest, linked to information requests, law areas and actions; evidence library
 - Remediation tracker: actions from the assessment's initiatives, owners, due dates, status,
   progress log, evidence, verification by a client admin or intellect&, CSV export
@@ -28,22 +28,29 @@
 ## 0.2.3: file-reading libraries
 - SheetJS 0.20.3 and pdf.js 6.5.438 (legacy build), past their published advisories
 
-## 0.3: ready for a pilot client
+## 0.3 (this release): regulator alignment, security, Arabic and AI
+- Answer pack for regulator self-assessments (SDAIA first, plus ICO, DPC, Singapore, OAIC and others)
+- Library approvals: who approved each entry, their qualification and when
+- Law changes: Atlas syncs are logged and flag affected assessments and actions
+- SAMA, NCA and NDMO requirements in the same chain as privacy: rating, gap, recommendation, roadmap
+- Two-step sign-in, single sign-on, malware scanning, key rotation, shared rate limits
+- Arabic interface and Word and Excel exports (machine-drafted); AI assessment module
+- 101 jurisdictions ([COVERAGE.md](COVERAGE.md)); 100 cross-jurisdiction tests ([TEST_REPORT.md](TEST_REPORT.md))
+
+## 0.4: ready for a pilot client
 - Invitation emails with one-time links; password reset by email; due-date reminders by email
-- Single sign-on (Microsoft Entra ID) and MFA
-- Malware scanning of uploads; evidence key rotation; object-storage driver for evidence
+- Object-storage driver for evidence
 - Evidence on RoPA activities and individual checks; retention periods for evidence
 - Compare saved versions (baseline against reassessment) in a report
 
-## 0.4: content and scale
+## 0.5: content and scale
 - **Obligations library in the database**, with an editorial workflow: draft, legal review,
   publish, version. Each article-level obligation is signed off by intellect& legal before clients see it.
-- Sync with the Digital Regulation Atlas, flagging changed instruments for review
 - Branded Word, PDF and Excel exports generated on the server for consistency
 - Questionnaire links for client staff to answer without full accounts
 
 ## Later
 - Connectors into client systems (Microsoft 365 first, then a cloud account) to pull system and data inventories
-- Arabic interface and templates
+- Arabic reviewed by a legal translator; Arabic PDFs
 - Partner (white-label) tenants for other consultancies
 - ISO 27001 certification of the hosted service
