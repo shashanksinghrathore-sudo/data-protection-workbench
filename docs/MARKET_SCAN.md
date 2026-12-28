@@ -2,6 +2,8 @@
 
 27 December 2026. This is desk research from public sources: vendor sites, G2, Capterra and Gartner Peer Insights reviews, regulator pages and analyst summaries. Vendor claims and review-site ratings are unverified. Pricing figures are third-party estimates. Confirm anything you rely on in a demo or reference call.
 
+> Sections 4 and 5 describe the Workbench before release 0.3, and some claims have since been corrected. See [TOOL_COMPARISON.md](TOOL_COMPARISON.md).
+
 ## Summary
 
 - **Who leads.** The market is led by OneTrust, with TrustArc, Securiti and BigID in the next tier. A crowd of mid-market and single-purpose tools sits below them (consent, data subject requests, records of processing).
