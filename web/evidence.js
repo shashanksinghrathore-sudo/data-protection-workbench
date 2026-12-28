@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   const MAX = 25 * 1024 * 1024;
-  const KIND = { law: "Check", area: "Law area", rfi: "Information request", ropa: "RoPA activity", action: "Action", gap: "Gap" };
+  const KIND = { law: "Check", area: "Law area", req: "Sector requirement", inst: "Sector rule or standard", dm: "Data management domain", ai: "AI requirement", rfi: "Information request", ropa: "RoPA activity", action: "Action", gap: "Gap" };
   const ACCEPT = ".pdf,.docx,.xlsx,.pptx,.doc,.xls,.csv,.txt,.md,.png,.jpg,.jpeg";
 
   async function call(method, url, opts = {}) {

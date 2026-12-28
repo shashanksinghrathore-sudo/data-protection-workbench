@@ -709,3 +709,36 @@ Derived automatically:|مستخلص تلقائيًا:
 the workbench's own workbook (information requests, questionnaire and the compliance checklist sheet), any RoPA with a "Processing activity" column, and the NDMO questionnaire.|ملف المنصة نفسه (طلبات المعلومات والاستبيان وورقة قائمة الامتثال)، وأي سجل يحتوي على عمود "Processing activity"، واستبيان المكتب الوطني لإدارة البيانات.
 any other file, such as policies, notices, contracts or notes. The text is sent to Claude, so use only material the client has cleared; every AI finding comes with a quote for you to check.|أي ملف آخر، مثل السياسات أو الإشعارات أو العقود أو الملاحظات. يُرسل النص إلى Claude، فلا تستخدم إلا ما وافق عليه العميل؛ ويأتي كل استنتاج مع اقتباس لتتحقق منه.
 RoPA completeness ratings (legal basis, retention, security measures, transfers) and ratings from the questionnaire's personal data protection answers.|تقييمات اكتمال السجل (الأساس النظامي والاحتفاظ والتدابير الأمنية والنقل)، وتقييمات من إجابات حماية البيانات الشخصية في الاستبيان.
+Claimed, no evidence|مُعلن دون دليل
+Claimed|مُعلن
+Claimed, no evidence.|مُعلن دون دليل.
+Compliant counts only with evidence: an attached file, a link in the evidence field, or a consultant's recorded reason. Until then it shows as claimed.|لا يُحتسب التقييم ممتثلًا إلا بدليل: ملف مرفق، أو رابط في حقل الأدلة، أو سبب مسجّل من مستشار. وحتى ذلك الحين يظهر على أنه مُعلن.
+Compliant counts only with evidence: an attached file, a link in the evidence field, or a consultant's recorded reason. Until then it shows as claimed. Claims are not gaps, but they should not be relied on.|لا يُحتسب التقييم ممتثلًا إلا بدليل: ملف مرفق، أو رابط في حقل الأدلة، أو سبب مسجّل من مستشار. وحتى ذلك الحين يظهر على أنه مُعلن. التقييمات المُعلنة ليست فجوات، لكن لا ينبغي الاعتماد عليها.
+Evidence for compliant ratings|أدلة تقييمات الامتثال
+Evidence recorded:|الدليل المسجّل:
+Claimed as compliant|مُعلن على أنه ممتثل
+Ratings|التقييمات
+Add evidence|إضافة دليل
+link|رابط
+Attach a file or put a link in the field above.|أرفق ملفًا أو ضع رابطًا في الحقل أعلاه.
+Put a link in the field above.|ضع رابطًا في الحقل أعلاه.
+A reason was recorded, but not for every requirement now rated compliant.|سُجّل سبب، لكنه لا يشمل كل المتطلبات المقيَّمة الآن على أنها ممتثلة.
+Accept without a file or link|القبول دون ملف أو رابط
+Why the rating is accepted, and what was seen|سبب قبول التقييم وما تم الاطلاع عليه
+Record reason|تسجيل السبب
+Withdraw the reason|سحب السبب
+Your name|اسمك
+Only an intellect& consultant can accept a rating without a file or link.|لا يمكن قبول تقييم دون ملف أو رابط إلا من مستشار في intellect&.
+Every compliant rating has evidence or a recorded reason.|لكل تقييم ممتثل دليل أو سبب مسجّل.
+Document names and links (https://…) that support the rating|أسماء الوثائق والروابط (https://…) الداعمة للتقييم
+What is missing, or a link to the evidence|ما ينقص، أو رابط إلى الدليل
+What was found, and links to the evidence|ما تم التوصل إليه، وروابط الأدلة
+Claimed, evidence pending|مُعلن بانتظار الدليل
+Accepted without a file|مقبول دون ملف
+These were rated compliant, but no file, link or consultant's reason supports the rating. Do not rely on them until evidence is provided.|قُيّمت هذه البنود على أنها ممتثلة، لكن لا يدعم التقييمَ ملف أو رابط أو سبب من مستشار. لا تعتمد عليها حتى يُقدَّم الدليل.
+A consultant accepted these ratings without a file or link, for the reason given.|قبِل مستشار هذه التقييمات دون ملف أو رابط للسبب المذكور.
+Requirement or area|المتطلب أو المجال
+Ratings without evidence|تقييمات دون دليل
+Accepted by|قبِلها
+No evidence is recorded for this answer.|لا يوجد دليل مسجّل لهذه الإجابة.
+Claimed in the assessment. Add evidence there before answering.|مُعلن في التقييم. أضف الدليل هناك قبل الإجابة.

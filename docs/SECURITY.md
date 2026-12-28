@@ -48,6 +48,11 @@
 - A platform admin can delete an organisation after typing its name: all its records and evidence files are removed, its audit entries keep only the action and time, and a deletion certificate is returned.
 - AI reading cannot be switched on without a recorded reference to the client's written authorisation.
 
+**Added in 0.3.1**
+
+- Accepting a "compliant" rating without a file or link is limited to platform admins and consultants. The server ignores such entries from client accounts, sets the name and date itself, and records the requirement references (not the reason) in the audit trail.
+- What the rule does not do: it checks that evidence exists, not that it proves the point. A consultant still has to read it.
+
 **Added in 0.3**
 - Two-step sign-in with an authenticator app and recovery codes. Required for intellect& staff by default (`MFA_REQUIRED=staff`); `all` covers client users too. Keys are encrypted with `SECRET_KEY`.
 - Single sign-on with OpenID Connect (for example Microsoft Entra ID), with PKCE, state and nonce.

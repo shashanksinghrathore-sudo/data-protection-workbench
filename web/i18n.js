@@ -7,7 +7,7 @@
   const orig = new WeakMap(); // text node -> {en, ar}
   const pats = [
     [/^(\d+) of (\d+)$/, "$1 من $2"], [/^(\d+) of (\d+) answered$/, "أُجيب عن $1 من $2"], [/^(\d+) of (\d+) transfers$/, "$1 من $2 عمليات نقل"],
-    [/^(\d+) selected$/, "$1 محدد"], [/^(\d+) compliant$/, "$1 ممتثل"], [/^(\d+) partial$/, "$1 جزئي"], [/^(\d+) non-compliant$/, "$1 غير ممتثل"],
+    [/^(\d+) selected$/, "$1 محدد"], [/^(\d+) compliant$/, "$1 ممتثل"], [/^(\d+) claimed$/, "$1 مُعلن"], [/^(\d+) partial$/, "$1 جزئي"], [/^(\d+) non-compliant$/, "$1 غير ممتثل"],
     [/^(\d+) (?:gaps?)$/, "$1 فجوة"], [/^(\d+) recommendations?$/, "$1 توصية"], [/^(\d+) initiatives?$/, "$1 مبادرة"], [/^(\d+) applicable instruments$/, "$1 أداة تنظيمية منطبقة"],
     [/^(\d+) activities$/, "$1 نشاط"], [/^(\d+) months?$/, "$1 شهر"], [/^(\d+) requirements?$/, "$1 متطلب"], [/^Area (\d+)$/, "المجال $1"], [/^Month (\d+)$/, "الشهر $1"],
     [/^The entity is established in (.+)\.$/, (m, a) => "الجهة مؤسَّسة في " + tr(a) + "."], [/^Sector rule for (.+)\.$/, (m, a) => "قاعدة قطاعية لقطاع " + tr(a.replace(/^./, (c) => c.toUpperCase())) + "."],
