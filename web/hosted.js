@@ -289,7 +289,7 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-dpwask]"); if (!b) return;
     if (b.dataset.dpwask === "claims") askFor(evClaims().map((u) => u.k));
-    else if (b.dataset.dpwask === "rfi") askFor(M.rfi.map((_, i) => i).filter((i) => (S.rfi[i] || {}).status !== "Received").map((i) => "rfi:" + (i + 1)));
+    else if (b.dataset.dpwask === "rfi") askFor(rfiIdx().filter((i) => (S.rfi[i] || {}).status !== "Received").map((i) => "rfi:" + (i + 1)));
     else askFor([b.dataset.dpwask]);
   });
   async function uploadFiles(files, links) {

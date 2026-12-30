@@ -59,7 +59,7 @@ button{cursor:pointer}
 .rail .ph{display:flex;flex-direction:column;gap:2px}
 .rail .ph>span{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:4px 6px}
 .rail .ph>span small{font-weight:600;color:var(--ink-3);letter-spacing:0;text-transform:none;margin-inline-start:4px}
-.rail button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:6px;align-items:center;text-align:start;background:none;border:0;border-radius:8px;padding:6px;font-size:13px;color:var(--ink-2)}
+.rail button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:6px;align-items:center;text-align:start;background:none;border:0;border-radius:8px;padding:4px 6px;font-size:13px;color:var(--ink-2)}
 .rail button:hover{background:var(--surface-2);color:var(--ink)}
 .rail button[aria-current=step]{background:var(--accent-soft);color:var(--ink);font-weight:600}
 .rail button i{font:700 11px var(--mono);font-style:normal;color:var(--ink-3)}
@@ -132,6 +132,18 @@ details.acc[open]>summary{border-bottom:1px solid var(--line)}
 .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .flow span{border:1px solid var(--line-strong);border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:600;background:var(--surface)}
 .flow i{font-style:normal;color:var(--ink-3)}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.doc{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--surface-2);min-width:0;align-items:flex-start}
+.doc .acts{margin-top:auto;padding-top:4px;width:100%}.doc select{width:auto;height:32px;flex:1 1 110px}
+.cmap{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.cmap li{position:relative;min-width:0}.cmap li+li::before{content:"";position:absolute;top:33px;inset-inline-start:-50%;width:100%;height:3px;background:var(--line-strong)}.cmap li.ok+li::before{background:var(--accent)}
+.cmap button{position:relative;z-index:1;width:100%;border:1px solid transparent;border-radius:10px;background:none;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:12.5px;color:var(--ink)}
+.cmap button[aria-pressed=true]{border-color:var(--accent)}.cmap button[aria-pressed=true] b{color:var(--accent)}
+.ring{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--f),var(--line-strong) 0)}.ring i{width:42px;height:42px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font:700 15px var(--body)}
+.cmap .ok .ring i{background:var(--accent);color:var(--on-accent)}
+.qrow.is-done b{color:var(--good)}.qrow .acts select{width:auto}
+tr.cat th{background:var(--surface-2);font-weight:700;color:var(--ink);text-transform:none;letter-spacing:0;font-size:13px}tr.cat .sub{font-weight:400;margin-inline-start:8px}
+@media(max-width:900px){.cmap{grid-template-columns:1fr}.cmap li+li::before{top:-50%;inset-inline-start:33px;width:3px;height:100%}.cmap button{display:grid;grid-template-columns:52px minmax(0,1fr) auto;text-align:start;align-items:center;gap:12px;padding:6px 8px}.qrow:has(select){grid-template-columns:1fr}}
 .phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .phase{border:1px solid var(--line);border-top:4px solid var(--p1);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--surface);min-width:0}
 .phase:nth-child(2){border-top-color:var(--p2)}.phase:nth-child(3){border-top-color:var(--p3)}
@@ -257,6 +269,9 @@ details.acc[open]>summary{border-bottom:1px solid var(--line)}
 <script src="prompts.js"></script>
 <script src="i18n.js"></script>
 <script src="modules.js"></script>
+<script src="registrations.js"></script>
+<script src="templates.js"></script>
+<script src="toolkit.js"></script>
 <script src="hosted.js"></script>
 <script src="app.js"></script>
 

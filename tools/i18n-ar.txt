@@ -757,3 +757,87 @@ The client sees this when they sign in. No email is sent.|يرى العميل ه
 Send request|إرسال الطلب
 Sent, waiting for review|أُرسل، بانتظار المراجعة
 Requested, overdue|مطلوب، متأخر
+Compliance route|مسار الامتثال
+Compliance map|خريطة الامتثال
+Compliance map and checklist|خريطة الامتثال وقائمة التحقق
+Registrations and filings|التسجيلات والإشعارات
+Document library|مكتبة الوثائق
+Open|فتح
+Do these next|ابدأ بهذه الخطوات
+To do|مطلوب
+Drafting|قيد الصياغة
+In use|مستخدم
+Not needed|غير مطلوب
+Applies|ينطبق
+Check if it applies|تحقق من الانطباق
+From the assessment: done|من التقييم: مكتمل
+From the assessment: to do|من التقييم: مطلوب
+Know the rules|معرفة الأنظمة
+Set up governance|إعداد الحوكمة
+Register|التسجيل
+Know your data|معرفة البيانات
+Make it lawful|ضمان المشروعية
+Control sharing|ضبط المشاركة
+Protect and respond|الحماية والاستجابة
+Prove and keep up|الإثبات والمتابعة
+Which laws and regulators apply|الأنظمة والجهات التنظيمية المنطبقة
+Who is responsible|من المسؤول
+Tell the regulators|إبلاغ الجهات التنظيمية
+What is held, where and why|ما البيانات المحفوظة وأين ولماذا
+A valid basis, and people are told|أساس نظامي صحيح مع إبلاغ الأفراد
+Vendors, partners and other countries|المورّدون والشركاء والدول الأخرى
+Security, breaches, requests and deletion|الأمن والتسربات والطلبات والإتلاف
+Evidence, audits and changes in the law|الأدلة والمراجعات وتغييرات الأنظمة
+Profile the entity|تحديد بيانات الجهة
+Confirm the applicable laws and sector rules|تأكيد الأنظمة وقواعد القطاع المنطبقة
+Appoint a DPO or privacy lead|تعيين مسؤول حماية البيانات أو مسؤول الخصوصية
+Approve a data protection policy|اعتماد سياسة حماية البيانات
+Set up the data management office|إنشاء مكتب إدارة البيانات
+Train staff every year|تدريب الموظفين سنويًا
+Complete registrations and filings|استكمال التسجيلات والإشعارات
+Complete the RoPA|استكمال سجل المعالجة
+Classify data|تصنيف البيانات
+Decide where data may be hosted|تحديد مكان استضافة البيانات
+Publish open data|نشر البيانات المفتوحة
+Set a legal basis for each activity|تحديد الأساس النظامي لكل نشاط
+Publish privacy notices|نشر إشعارات الخصوصية
+Assess high-risk processing|تقييم المعالجة عالية المخاطر
+Protect children's data|حماية بيانات الأطفال
+Control direct marketing|ضبط التسويق المباشر
+Govern AI and automated decisions|حوكمة الذكاء الاصطناعي والقرارات الآلية
+Sign processor agreements|توقيع اتفاقيات المعالجة
+Sign data sharing agreements|توقيع اتفاقيات مشاركة البيانات
+Cover every transfer abroad|تغطية كل نقل إلى الخارج
+Operate security controls|تشغيل الضوابط الأمنية
+Be ready for a breach|الاستعداد لتسرب البيانات
+Answer rights requests on time|الرد على طلبات الحقوق في الوقت المحدد
+Delete data on schedule|إتلاف البيانات وفق الجدول
+Meet the sector rules|استيفاء قواعد القطاع
+Meet the data management standards|استيفاء معايير إدارة البيانات
+Close the gaps|إغلاق الفجوات
+Follow changes in the law|متابعة تغييرات الأنظمة
+Review every year|المراجعة السنوية
+Create a RoPA template|إنشاء قالب سجل المعالجة
+Functions in scope|الإدارات ضمن النطاق
+Products in scope, one per line|المنتجات ضمن النطاق، منتج في كل سطر
+Add another function|إضافة إدارة أخرى
+Select all|تحديد الكل
+Clear|مسح
+Name of the person completing it|اسم معبّئ النموذج
+Designation|المسمى الوظيفي
+Entity address|عنوان الجهة
+Data Protection Officer or privacy contact|مسؤول حماية البيانات أو جهة اتصال الخصوصية
+Download one workbook|تنزيل ملف واحد
+Download a separate file for each|تنزيل ملف منفصل لكل منها
+Policies and governance|السياسات والحوكمة
+Notices and consent|الإشعارات والموافقة
+Contracts|العقود
+Transfers and residency|النقل وتوطين البيانات
+Registers and records|السجلات
+Find a document|البحث عن وثيقة
+Reference number|الرقم المرجعي
+Renewal or due date|تاريخ التجديد أو الاستحقاق
+Governance|الحوكمة
+Registrations and regulators|التسجيلات والجهات التنظيمية
+Third parties and transfers|الأطراف الخارجية والنقل
+Systems and data|الأنظمة والبيانات

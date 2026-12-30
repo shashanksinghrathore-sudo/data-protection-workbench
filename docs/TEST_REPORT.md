@@ -85,3 +85,13 @@ not count until they are attached to a requirement.
 | Acceptance tests | 48 of 48, and 21 of 21 in the 0.3 suite (N19 to N21 are new) |
 
 Found and fixed while testing: the requests page was wider than a phone screen.
+
+## 0.3.3: RoPA builder, document library, registrations and compliance map (30 December 2026)
+
+`node qa/toolkit/run.mjs` runs 11 browser checks: the template's sheets, definitions and round trip; awkward and repeated
+product names; information requests by scope; every template in six scopes and every file it exports; registrations for
+private, government and overseas entities; the map's status; older saved assessments; phone width and Arabic.
+It found one bug, now fixed: two templates had uneven blank tables when the RoPA was empty.
+
+Not tested: signing in to any regulator's portal. The registration steps come from official pages, law texts and
+commentary, and some official sites could not be opened from the test environment. Each entry says which.

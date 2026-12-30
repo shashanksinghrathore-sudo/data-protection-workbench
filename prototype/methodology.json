@@ -26,7 +26,7 @@
 "id": "1.3",
 "title": "Records of processing (RoPA)",
 "short": "RoPA",
-"do": "Build the RoPA with every department: activities, purposes, legal bases, data, systems, transfers, security measures and high-risk triggers.",
+"do": "Create a RoPA template for the functions and products in scope and send it out. Import it when it comes back, then complete the activities, legal bases, transfers, security measures and high-risk triggers.",
 "produce": "RoPA reviewed by each department, and RoPA findings."
 }
 ]
@@ -157,7 +157,39 @@
 "Data storage, retention, archival, backup and restore practices",
 "Document management practices",
 "Data monetisation practices",
-"Data management artefacts (registers, RoPA, DQ rulebook, issue tracking)"
+"Data management artefacts (registers, RoPA, DQ rulebook, issue tracking)",
+"Personal data protection policy and programme documents",
+"Privacy notices for customers, staff, website and apps",
+"DPO appointment letter, job description and reporting line",
+"Consent forms, consent records and the withdrawal process",
+"Rights requests register for the last 12 months",
+"Completed impact assessments (DPIA) and legitimate interest assessments",
+"Breach response procedure and breach register",
+"Retention schedule and destruction records",
+"Data protection training material and attendance records",
+"Safeguards, permits and access records for sensitive data",
+"Age check and guardian consent procedure",
+"Marketing consents, opt-out lists and cookie banner settings",
+"Registration certificates, notifications and permits from data protection regulators",
+"Letters, findings and action plans from regulators or audits in the last three years",
+"List of vendors and partners that receive personal data, with countries",
+"Signed data processing and data sharing agreements (samples)",
+"Vendor due diligence and review records",
+"Transfer mechanisms and transfer risk assessments, such as signed standard contractual clauses",
+"Information security policy and standards",
+"Access control rules and the last access review",
+"Encryption and key management standard",
+"Summary of the latest penetration test and vulnerability scans",
+"Incident response plan and incident log",
+"Security certificates and audit reports, such as ISO 27001, SOC 2 or PCI DSS",
+"Business continuity and disaster recovery plans, with test results",
+"Inventory of systems and cloud services that hold personal data, with hosting countries",
+"Data flow diagrams for the main services",
+"Data classification policy and labels in use",
+"Licences and the latest self-assessments sent to sector regulators",
+"Outsourcing register and regulator approvals for outsourcing",
+"List of AI systems with purpose, owner and provider",
+"AI policy, model documentation and risk assessments"
 ],
 "keyDocs": [
 [
@@ -2054,5 +2086,310 @@
 }
 ],
 "obsNote": "Observations from a regulator inspection (for example SAMA, the ICO or a DPA), internal audit or an external review.",
-"ndmoLabel": "Data management standards"
+"ndmoLabel": "Data management standards",
+"rfiCats": [
+[
+"gov",
+"Governance",
+"CEO office, compliance"
+],
+[
+"priv",
+"Privacy",
+"DPO, legal, compliance"
+],
+[
+"reg",
+"Registrations and regulators",
+"DPO, legal, compliance"
+],
+[
+"tp",
+"Third parties and transfers",
+"Procurement, legal"
+],
+[
+"cyb",
+"Cybersecurity",
+"Information security"
+],
+[
+"it",
+"Systems and data",
+"IT, data architecture"
+],
+[
+"dm",
+"Data management",
+"Data management office"
+],
+[
+"ai",
+"AI",
+"Data science, product"
+],
+[
+"sec",
+"Sector rules",
+"Compliance, risk"
+]
+],
+"rfiMeta": [
+{
+"cat": "gov",
+"when": "all"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "ai",
+"when": "dm ai"
+},
+{
+"cat": "it",
+"when": "all"
+},
+{
+"cat": "tp",
+"when": "all"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "it",
+"when": "all"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "gov",
+"when": "all"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "gov",
+"when": "all"
+},
+{
+"cat": "priv",
+"when": "sensitive"
+},
+{
+"cat": "priv",
+"when": "children"
+},
+{
+"cat": "priv",
+"when": "marketing"
+},
+{
+"cat": "reg",
+"when": "all"
+},
+{
+"cat": "reg",
+"when": "obs"
+},
+{
+"cat": "tp",
+"when": "all"
+},
+{
+"cat": "tp",
+"when": "all"
+},
+{
+"cat": "tp",
+"when": "all"
+},
+{
+"cat": "tp",
+"when": "transfers"
+},
+{
+"cat": "cyb",
+"when": "all"
+},
+{
+"cat": "cyb",
+"when": "all"
+},
+{
+"cat": "cyb",
+"when": "all"
+},
+{
+"cat": "cyb",
+"when": "all"
+},
+{
+"cat": "cyb",
+"when": "all"
+},
+{
+"cat": "cyb",
+"when": "all"
+},
+{
+"cat": "cyb",
+"when": "all"
+},
+{
+"cat": "it",
+"when": "all"
+},
+{
+"cat": "it",
+"when": "all"
+},
+{
+"cat": "it",
+"when": "all"
+},
+{
+"cat": "sec",
+"when": "sector"
+},
+{
+"cat": "sec",
+"when": "sector"
+},
+{
+"cat": "ai",
+"when": "ai"
+},
+{
+"cat": "ai",
+"when": "ai"
+}
+],
+"survey": [
+{
+"code": "SEC",
+"name": "Information security",
+"q": [
+"Is there an approved information security policy?",
+"Is access to personal data limited by role, reviewed regularly and removed when people leave?",
+"Is personal data encrypted in transit and at rest?",
+"Is access to personal data logged and monitored?",
+"Is there a tested procedure for incidents and personal data breaches?",
+"Is data classified, with handling rules for each level?",
+"Do staff complete data protection and security training, with records?"
+],
+"law": [
+null,
+"8.1",
+"8.1",
+"8.1",
+"9.0",
+null,
+"8.4"
+]
+},
+{
+"code": "TPV",
+"name": "Third parties and transfers",
+"q": [
+"Is there an up-to-date list of vendors that handle personal data, with the country of each?",
+"Are data sharing agreements signed with every organisation that receives personal data for its own use?",
+"Are all transfers abroad identified, including remote access by vendors?",
+"Does every transfer abroad have a valid mechanism and a risk assessment?",
+"Are data residency rules checked before choosing where to host data?"
+],
+"law": [
+null,
+"1.3",
+"15.0",
+"15.1",
+"15.3"
+]
+},
+{
+"code": "AIG",
+"name": "AI use",
+"q": [
+"Is there a register of the AI systems in use?",
+"Can people get a human review of automated decisions?",
+"Is there an AI policy that staff follow?"
+],
+"law": [
+"14.1",
+"14.0",
+null
+]
+}
+]
 }

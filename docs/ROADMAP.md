@@ -43,7 +43,7 @@
 - Files attach to law areas, sector requirements, whole instruments, data management domains and AI requirements
 - Only intellect& staff can accept a rating without a file. The server sets the name and date, and D2 lists each one
 
-## 0.3.2 (this release): evidence requests
+## 0.3.2: evidence requests
 - Ask the client for a document from steps 1.2, 2.1, 2.2, 2.3 and the AI assessment, one at a time or all at once,
   with a due date and a named person
 - The client sends files or a note; an intellect& consultant accepts them or sends them back with a reason
@@ -51,6 +51,18 @@
 - Files have a "valid until" date. An expired file is kept but stops counting, and a new version can be requested
 - Reminders show in the app, with a text to paste into an email
 - Next: send reminders by email (needs a mail service in each country), Arabic for this page and the tracker
+
+## 0.3.3 (this release): RoPA builder, document library, registrations and compliance map
+
+- **RoPA template builder** (step 1.3): asks for the person completing it, functions and products, then builds a workbook
+  with a definitions sheet, an input sheet, and one sheet for each function and product.
+- **Information requests by category** (step 1.2): 50 requests in nine categories. Requests and questions for a module
+  or activity that is out of scope are left out. Requests 1-18 keep their numbers, so older workbooks still import.
+- **Document library**: 24 templates filled from the scope and the RoPA. Official standard clauses are linked, not copied.
+- **Registrations and filings**: 46 entries for 24 regimes in `web/registrations.js`, each with its source and how the
+  link was checked. Recheck the links and rules at least every quarter.
+- **Compliance map**: eight stages that adapt to the entity and take their status from the assessment.
+- Not done: the templates and registration steps are in English only, and no lawyer has reviewed them.
 
 ## 0.4: ready for a pilot client
 - Invitation emails with one-time links; password reset by email; due-date reminders by email
