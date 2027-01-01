@@ -949,7 +949,6 @@ Date|التاريخ
 Add|إضافة
 Completed|مكتمل
 Open questions and files|الأسئلة والملفات المعلّقة
-Add a question|إضافة سؤال
 Ask again|اسأل مجددًا
 Data protection questions|أسئلة حماية البيانات
 Complete|استكمال
@@ -1100,3 +1099,21 @@ How it will be checked:|كيفية الفحص:
 Nothing to change yet.|لا يوجد ما يجب تغييره بعد.
 Accept the suggested ratings|قبول التقييمات المقترحة
 Contracts, registrations and training|العقود والتسجيلات والتدريب
+Customise questions|تخصيص الأسئلة
+Finish customising|إنهاء التخصيص
+Do not ask|عدم السؤال
+Restore original wording|استعادة الصياغة الأصلية
+Questions that decide which rules apply|أسئلة تحدد القواعد المنطبقة
+Change answers|تغيير الإجابات
+Show new questions|عرض الأسئلة الجديدة
+Mark as checked|وضع علامة تم الاطلاع
+The questionnaire changed.|تغيّر الاستبيان.
+All questions|جميع الأسئلة
+New since last check|جديد منذ آخر اطلاع
+High priority|أولوية عالية
+Answered no or partly|الإجابة لا أو جزئيًا
+Country or rule|الدولة أو القاعدة
+All countries and rules|جميع الدول والقواعد
+Open questionnaire|فتح الاستبيان
+Other questions|أسئلة أخرى
+Add a question|إضافة سؤال

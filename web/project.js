@@ -32,7 +32,7 @@ const pjDel = (path) => `<button class="btn sm" type="button" data-pjdel="${esc(
 const artKey = (s, r) => s.id + "|" + r[0];
 // "Compliant" needs a link in the note, or evidence already attached to a law area the article belongs to.
 function artEff(k, areas) { const v = pj("art")[k] || ""; return v === "C" && !evUrl(pj("artObs")[k]) && !areas.some((n) => evSup("area:" + n)) ? "K" : v; }
-const artRows = (s) => s.arts.filter((r) => artOn(s, r, X.c)).map((r) => { const k = artKey(s, r); return { r, k, raw: pj("art")[k] || "", st: artEff(k, r[3]), obs: pj("artObs")[k] || "", sug: sugFrom(r[3]).replace("K", "C") }; });
+const artRows = (s) => s.arts.filter((r) => artOn(s, r, X.c)).map((r) => { const k = artKey(s, r); return { r, k, raw: pj("art")[k] || "", st: artEff(k, r[3]), obs: pj("artObs")[k] || "", sug: qArtSug(k) || sugFrom(r[3]).replace("K", "C") }; });
 // Each gap shows the articles behind it. An article with a gap in an area rated without one becomes its own gap.
 function artGaps(gaps, c) { artLaws(c).forEach((s) => s.arts.filter((r) => artOn(s, r, c)).forEach((r) => { const k = artKey(s, r), st = (S.art || {})[k]; if (st !== "P" && st !== "N") return;
   const ref = s.short + " " + r[0], hit = gaps.filter((g) => g.fw === "LAW" && g.n && r[3].includes(g.n)); if (hit.length) { hit.forEach((g) => (g.arts = [...(g.arts || []), ref])); return; }

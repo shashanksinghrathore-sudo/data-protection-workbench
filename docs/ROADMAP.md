@@ -100,6 +100,15 @@ telehealth document has expired, article lists exist for Saudi Arabia only, and 
 - **Compliance map**: eight stages that adapt to the entity and take their status from the assessment.
 - Not done: the templates and registration steps are in English only, and no lawyer has reviewed them.
 
+## 0.5.3: questionnaire built from step 1.1
+
+- `web/quest.js` builds the questionnaire from the organisation, countries, sector, activities, data, systems and vendors. Each question shows its law and article, why it is asked, its priority and what to send.
+- Decision questions switch rules on or off. Answers stay stored when a question no longer applies.
+- intellect& can reword, leave out, re-prioritise and add questions. The client sees the result.
+- The workbook adds the laws and articles, the regulations and the data types behind the questions.
+- Answers suggest ratings for law areas, single articles and sector requirements.
+- Open: a lawyer must confirm the questions and the article links; article lists exist for Saudi Arabia, the EU and the UK only.
+
 ## 0.5.2: website and app test, system updates
 
 - **Website and app test** (step 1.5): links and agreement from the client, 32 checks in ten topics that follow the product and the scope,

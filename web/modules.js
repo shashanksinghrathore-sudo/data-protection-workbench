@@ -81,7 +81,7 @@ function worst(sts){if(sts.includes("K")){const r=worst(sts.map(s=>s==="K"?"C":s
 function sugFrom(areas,checks,pdpl){const L0=pdpl||(X&&X.pdpl)||[];if(checks&&checks.length)return worst(checks.map(k=>{const[n]=k.split(".");return L0.some(p=>p.a.n===+n)?(evSt("area:"+n,S.pdpl[k])||"U"):"NA"}));return worst(areas.map(n=>{const x=L0.find(p=>p.a.n===n);return x?x.st:"NA"}))}
 function instRatings(x,ndmo,pdpl,dm){const set=setFor(x.key);if(!set)return{...x};
   if(set.derive==="dm"){const st=dm?rollup(ndmo.flatMap(d=>d.items.map(i=>i.e))):"";return{...x,set,items:[],derived:dm,st:dm?(st==="U"?"":st):x.st}}
-  const items=set.reqs.map(r=>{const k=set.id+"|"+r[0],st=S.req[k]||"";return{r,k,st,eff:evSt("req:"+k,st),sug:sugFrom(r[3],null,pdpl).replace("K","C")}});
+  const items=set.reqs.map(r=>{const k=set.id+"|"+r[0],st=S.req[k]||"";return{r,k,st,eff:evSt("req:"+k,st),sug:qSetSug(k)||sugFrom(r[3],null,pdpl).replace("K","C")}});
   const any=items.some(i=>i.st);const ro=rollup(items.map(i=>i.eff));return{...x,set,items,any,st:any?ro:x.st}}
 function setGaps(x){if(!x.items||!x.any)return null;return x.items.filter(i=>i.st==="P"||i.st==="N").map(i=>({fw:"INST",ref:x.set.id+" "+i.r[0],area:x.name.length>70?x.set.src.split(",")[0]:x.name,title:i.r[1],obs:S.reqEv[i.k]||i.r[2],st:i.st,cite:"Supports law area"+(i.r[3].length>1?"s ":" ")+i.r[3].map(n=>n+" "+(M.areas.find(a=>a.n===n)||{}).area).join(", "),recs:["Q:"+i.k]}))}
 /* Lower-case the first letter unless the word is an acronym (SIEM, AI). */
