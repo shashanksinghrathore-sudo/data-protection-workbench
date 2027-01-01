@@ -119,7 +119,8 @@ globalThis.DPW_IN = (() => {
     ["HR and admin", "Visitor register", "Know who is on the premises", "Legitimate interest", "Name, employer, time of visit", "Visitors", "The person", "Visitor register", "Security company", "", ""],
   ].map((r, i) => ({ i, dept: r[0], activity: r[1], purpose: r[2], basis: r[3], cats: r[4], subjects: r[5], source: r[6], systems: r[7], recipients: r[8], scr: r[9], when: r[10] }));
   const SCRM = { S: ["t_sensitive", "g_special", "q_special"], A: ["t_tech", "g_eval"], M: ["t_monitor", "g_monitor"], L: ["t_linking", "g_match"], K: ["t_capacity", "g_vuln", "u_child"] };
-  const fits = (r, q, sector) => r.when.split(" ").filter(Boolean).every((w) => { const [t, v] = w.split(":"), l = v.split(","); return t === "s" ? l.includes(sector) : (q.acts || []).some((a) => l.includes(a)); });
+  // A chosen activity brings its rows in whatever the sector. Without an activity rule, the sector decides.
+  const fits = (r, q, sector) => { const S0 = [].concat(sector), W = r.when.split(" ").filter(Boolean).map((w) => { const [t, v] = w.split(":"); return [t, v.split(",")]; }), act = W.filter((w) => w[0] === "a"); return (act.length ? act : W).every(([t, l]) => (t === "s" ? S0 : q.acts || []).some((x) => l.includes(x))); };
 
   /* ---------- Clause checks ----------
      For each document type: how to recognise it, and the clauses it needs. [key, title, law area, patterns, text to insert] */
@@ -257,7 +258,9 @@ globalThis.DPW_IN = (() => {
   // before any other document type is named, or anywhere in the opening text when nothing else fits.
   const FINDH = /\b(sama|sdaia|ndmo|nca|ico|regulators?|supervis\w+|audit)\b.{0,60}\b(observations|findings)\b|\b(observations|findings)\b.{0,60}\b(sama|sdaia|regulator|audit)/i;
   const titled = (h) => { const t = h.slice(0, 200), m = FINDH.exec(t); return !!m && !FTRX.slice(1).some(([, rx]) => { const o = rx.exec(t); return o && o.index < m.index; }); };
-  const fileType = (name, text) => { const n = String(name).replace(/[_\-.]+/g, " "), h = String(text || "").slice(0, 1500); return (FTRX.find(([, rx]) => rx.test(n)) || (titled(h) && FTRX[0]) || FTRX.slice(1).find(([, rx]) => rx.test(h)) || (FINDH.test(h) && FTRX[0]) || ["other"])[0]; };
+  // A public "privacy policy" speaks to the reader, so it is a privacy notice and not the internal policy.
+  const PUBN = /\b(we|us)\b[^.]{0,80}\b(collect|use|process|share)\b[^.]{0,80}\byour?\b|\byour (personal )?(data|information)\b/i;
+  const fileType = (name, text) => { const n = String(name).replace(/[_\-.]+/g, " "), h = String(text || "").slice(0, 1500); if ((/privacy (policy|cent(er|re)|hub)/i.test(n + " " + h.slice(0, 300)) || /^\W*privacy\W*(pdf|docx?|txt|html?)?\W*$/i.test(n)) &&!/\b(employee|staff|candidate|HR)\b/i.test(n + " " + h.slice(0, 300)) && PUBN.test(String(text || "").slice(0, 6000))) return "notice"; return (FTRX.find(([, rx]) => rx.test(n)) || (titled(h) && FTRX[0]) || FTRX.slice(1).find(([, rx]) => rx.test(h)) || (FINDH.test(h) && FTRX[0]) || ["other"])[0]; };
   /* Files that show a law area in practice, in the order to ask for them. */
   const AREAF = { 1: ["consent"], 2: ["notice", "hrnotice"], 3: ["dsr"], 4: ["dpa", "vendor"], 6: ["retention"], 8: ["policy", "sec", "cert"], 9: ["brp"], 10: ["dpia"], 14: ["aipol"], 16: ["org"], 17: ["ropa"], 18: ["reg"] };
   const firstHit = (rx, text) => { const m = rx.exec(text); if (!m) return ""; const a = Math.max(0, text.lastIndexOf(" ", Math.max(0, m.index - 50)) + 1); return text.slice(a, m.index + m[0].length + 70).replace(/\s+/g, " ").trim(); };
@@ -265,13 +268,15 @@ globalThis.DPW_IN = (() => {
   // PDFs often store Arabic letters in their printed shapes. Bring them back to plain letters, without vowel marks.
   const plain = (t) => String(t || "").normalize("NFKC").replace(/[\u064B-\u0652\u0640]/g, "");
   const isAr = (t0) => { const t = plain(t0); const a = (t.match(/[\u0621-\u064A]/g) || []).length; return a > 200 && a > (t.match(/[a-z]/gi) || []).length; };
+  // The wording lists are in English and Arabic. Any other language is left to a person instead of being reported as missing.
+  const otherLang = (t0) => { const t = plain(t0), n = (rx) => (t.match(rx) || []).length, latin = n(/[a-z]/gi); if (n(/[\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF\u0400-\u04FF\u0370-\u03FF\u0590-\u05FF\u0900-\u0DFF\u0E00-\u0E7F]/g) > Math.max(100, latin / 2)) return true; const w = n(/\S+/g); return w > 80 && latin > 400 && !isAr(t) && n(/\b(the|and|of|to|your|we|is|for|with|or)\b/gi) / w < 0.08; };
   function check(type, text, on) {
     const d = CLAUSES[type]; if (!d) return [];
-    text = plain(text); const J = inScope(), ar = isAr(text); if (ar && !d.c.some((c) => c.ar)) return []; // no Arabic wording list for this document: a person reads it
+    text = plain(text); const J = inScope(), ar = isAr(text); if ((ar && !d.c.some((c) => c.ar)) || otherLang(text)) return []; // no wording list for this language: a person reads it
     return d.c.filter((c) => (!on || on(c.n)) && (!c.j || c.j.some((j) => J.includes(j)))).map((c) => { const named = authScope().filter((j) => AUTH[j]).map((j) => AUTH[j][1]), rx = [...(ar && c.ar ? c.ar : c.rx), ...(c.auth ? (named.length ? named : ar ? [] : [authAny]) : [])], h = rx.map((r) => firstHit(r, text)).filter(Boolean); return { k: c.k, t: c.t, n: c.n, st: h.length === rx.length ? "ok" : h.length ? "weak" : "miss", q: h[0] || "", ...(c.auth && named.length && h.length < rx.length && !named.some((r) => r.test(text)) ? { need: authOf(authScope()).join(" or ") } : {}) }; });
   }
   /* The four groups initiatives are delivered in, and the Phase 4 module that produces the work. */
   const GROUPS = [["POL", "Policies", "Governance, policies, notices and rules"], ["SYS", "Systems and technology", "Controls, platforms, data architecture and tools"], ["PRO", "Processes", "How people run the record, assessments, requests, breaches, vendors and transfers"], ["LRN", "Learning", "Training, scripts and awareness"]];
   const GO = { A1: "4.4", A4: "4.4", A8: "4.4", A2: "4.1", B1: "1.4", B3: "4.2", B4: "4.1", B5: "4.1", B6: "4.1", B7: "4.1", B8: "4.1", C1: "4.1", C4: "4.3", C5: "4.3", C11: "4.3", C2: "4.5", C3: "4.5", D1: "4.4", D2: "4.1", D4: "4.1", D5: "4.4" };
-  return { LEGAL, ACTS, SUBJ, DATA, SENS, SYS, VEND, VOL, YNN, flags, RL, SCRM, fits, CLAUSES, isAr, FT, fileType, AREAF, check, GROUPS, GO };
+  return { LEGAL, ACTS, SUBJ, DATA, SENS, SYS, VEND, VOL, YNN, flags, RL, SCRM, fits, CLAUSES, isAr, otherLang, FT, fileType, AREAF, check, GROUPS, GO };
 })();

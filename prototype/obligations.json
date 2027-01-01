@@ -441,6 +441,172 @@
 "why": {
 "any": "The entity sells to consumers online."
 }
+},
+{
+"id": "CL-19628",
+"j": "CL",
+"tier": 1,
+"name": "Law 19.628 on the Protection of Private Life",
+"ref": "1999 law, in force until Law 21.719 takes over on 15 October 2027",
+"url": "https://www.bcn.cl/leychile/navegar?idNorma=141599",
+"applies": {},
+"why": {
+"any": "It is the data protection law in force in Chile today."
+}
+},
+{
+"id": "EU-DSA",
+"j": "EU",
+"tier": 2,
+"name": "Digital Services Act (DSA)",
+"ref": "Regulation (EU) 2022/2065, including Art. 26 and 28 on advertising and minors",
+"url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+"applies": {
+"acts": [
+"platform"
+]
+},
+"why": {
+"any": "The entity runs an online platform, content service or community. Online marketplaces should tick this activity too."
+}
+},
+{
+"id": "UK-OSA",
+"j": "UK",
+"tier": 2,
+"name": "Online Safety Act 2023",
+"ref": "2023 c. 50",
+"url": "https://www.legislation.gov.uk/ukpga/2023/50",
+"applies": {
+"acts": [
+"platform"
+]
+},
+"why": {
+"any": "The entity runs a service with user content or search."
+}
+},
+{
+"id": "EU-CCD",
+"j": "EU",
+"tier": 2,
+"name": "Consumer Credit Directive (CCD2)",
+"ref": "Directive (EU) 2023/2225, applied from 20 November 2026 through national laws",
+"url": "https://eur-lex.europa.eu/eli/dir/2023/2225/oj",
+"applies": {
+"acts": [
+"lend"
+]
+},
+"why": {
+"any": "The entity lends to consumers. Limits the data used for credit checks and gives a right to human review."
+}
+},
+{
+"id": "US-SPAM",
+"j": "US",
+"tier": 2,
+"name": "CAN-SPAM Act and Telephone Consumer Protection Act (TCPA)",
+"ref": "15 U.S.C. 7701 and following; 47 U.S.C. 227",
+"url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+"applies": {
+"acts": [
+"mkt",
+"ads"
+]
+},
+"why": {
+"any": "The entity markets by email, text or phone."
+}
+},
+{
+"id": "US-CPNI",
+"j": "US",
+"tier": 2,
+"name": "Communications Act s. 222: customer proprietary network information (CPNI)",
+"ref": "47 U.S.C. 222; 47 CFR 64.2001 and following",
+"url": "https://www.law.cornell.edu/uscode/text/47/222",
+"applies": {
+"acts": [
+"telco"
+]
+},
+"why": {
+"any": "The entity provides telecom or connected voice services."
+}
+},
+{
+"id": "US-GENE",
+"j": "US",
+"tier": 2,
+"name": "State genetic privacy laws, for example California's Genetic Information Privacy Act",
+"ref": "Cal. Civ. Code 56.18 and following",
+"url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?division=1.&part=2.6.&chapter=2.6.&lawCode=CIV",
+"applies": {
+"acts": [
+"lab"
+],
+"data": [
+"gen"
+]
+},
+"why": {
+"any": "The entity handles genetic data."
+}
+},
+{
+"id": "IN-CICRA",
+"j": "IN",
+"tier": 2,
+"name": "Credit Information Companies (Regulation) Act, 2005",
+"ref": "Act 30 of 2005",
+"url": "https://www.indiacode.nic.in/handle/123456789/2057",
+"applies": {
+"acts": [
+"lend"
+],
+"data": [
+"credit"
+]
+},
+"why": {
+"any": "The entity uses credit data."
+}
+},
+{
+"id": "BR-ECA",
+"j": "BR",
+"tier": 2,
+"name": "ECA Digital: protection of children and adolescents online",
+"ref": "Law 15.211/2025, in force since 17 March 2026",
+"url": "https://www.gov.br/anpd/pt-br/assuntos/eca-digital/eca-digital-english",
+"applies": {
+"subj": [
+"kids"
+],
+"acts": [
+"platform"
+]
+},
+"why": {
+"any": "Children may use the online service."
+}
+},
+{
+"id": "SA-TEL",
+"j": "SA",
+"tier": 2,
+"name": "Telecommunications and Information Technology Act and CST rules on user data",
+"ref": "Royal Decree M/106 of 2/11/1443H",
+"url": "https://www.cst.gov.sa/",
+"applies": {
+"acts": [
+"telco"
+]
+},
+"why": {
+"any": "The entity provides telecom or internet services."
+}
 }
 ],
 "obligations": [

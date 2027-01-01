@@ -1,5 +1,5 @@
 {
-"version": "2.2",
+"version": "2.3",
 "source": "intellect& data compliance assessment methodology (engagement approach, D1-D3 deliverables), applied to any jurisdiction. Citations for Saudi Arabia follow intellect&'s PDPL gap analysis reports; UAE (federal PDPL, DIFC), Qatar, Bahrain, Oman, Kuwait and GDPR citations are taken from the official texts, ADGM section numbers are partial. Confirm all citations before client use.",
 "phases": [
 {
@@ -1502,7 +1502,18 @@
 "QA": "PDPPL Art. 4",
 "BH": "Bahrain PDPL Art. 4, 24",
 "OM": "Oman PDPL Art. 10, 10bis; ER Art. 4",
-"KW": "CITRA DPPR Art. 2-3"
+"KW": "CITRA DPPR Art. 2-3",
+"CH": "FADP Art. 6, 30, 31",
+"BR": "LGPD Art. 7, 8, 10",
+"SG": "PDPA s. 13-17",
+"AU": "Privacy Act APP 3, 6",
+"NZ": "Privacy Act 2020 IPP 1-4, 10, 11",
+"ZA": "POPIA s. 9-12",
+"KR": "PIPA Art. 15, 17, 18, 22",
+"JP": "APPI Art. 17, 18, 20",
+"US": "CCPA § 1798.100",
+"NG": "NDPA 2023 s. 25, 26",
+"CO": "Law 1581 of 2012 Art. 9, 10"
 }
 },
 {
@@ -1531,14 +1542,25 @@
 "cite": {
 "EU": "GDPR Art. 12, 13, 14",
 "UK": "UK GDPR Art. 12, 13, 14",
-"IN": "DPDPA 2023 s.5",
+"IN": "DPDPA 2023 s.5; DPDP Rules r.3",
 "SA": "PDPL Art. 12, 13; IR Art. 4",
 "AE": "UAE PDPL Art. 13",
 "DIFC": "DIFC DPL Art. 29-31",
 "QA": "PDPPL Art. 9",
 "BH": "Bahrain PDPL Art. 17",
 "OM": "Oman PDPL Art. 10; ER Art. 21",
-"KW": "CITRA DPPR Art. 2, 4(1)-(3), 4(14)"
+"KW": "CITRA DPPR Art. 2, 4(1)-(3), 4(14)",
+"CH": "FADP Art. 19-20",
+"BR": "LGPD Art. 6, 9",
+"SG": "PDPA s. 20",
+"AU": "Privacy Act APP 1, 5",
+"NZ": "Privacy Act 2020 IPP 3, 3A",
+"ZA": "POPIA s. 18",
+"KR": "PIPA Art. 20, 30",
+"JP": "APPI Art. 21, 32",
+"US": "CCPA § 1798.100, 1798.130; 11 CCR § 7010-7015",
+"NG": "NDPA 2023 s. 27",
+"CO": "Law 1581 of 2012 Art. 12"
 }
 },
 {
@@ -1574,14 +1596,25 @@
 "cite": {
 "EU": "GDPR Art. 12, 15-22",
 "UK": "UK GDPR Art. 12, 15-22",
-"IN": "DPDPA 2023 s.11-14",
+"IN": "DPDPA 2023 s.11-14; DPDP Rules r.14",
 "SA": "PDPL Art. 4; IR Art. 3",
 "AE": "UAE PDPL Art. 13-19",
 "DIFC": "DIFC DPL Art. 32-40",
 "QA": "PDPPL Art. 5-7",
 "BH": "Bahrain PDPL Art. 18-24; Resolution No. 48 of 2022",
 "OM": "Oman PDPL Art. 11; ER Art. 16-20",
-"KW": "CITRA DPPR Art. 4(8), 4(12)-(13)"
+"KW": "CITRA DPPR Art. 4(8), 4(12)-(13)",
+"CH": "FADP Art. 25-29, 32",
+"BR": "LGPD Art. 17-20",
+"SG": "PDPA s. 21, 22",
+"AU": "Privacy Act APP 12, 13",
+"NZ": "Privacy Act 2020 IPP 6, 7",
+"ZA": "POPIA s. 5, 23-25",
+"KR": "PIPA Art. 4, 35-38",
+"JP": "APPI Art. 32-39",
+"US": "CCPA § 1798.105-1798.121",
+"NG": "NDPA 2023 s. 34-38",
+"CO": "Law 1581 of 2012 Art. 8, 14, 15"
 },
 "jf": "rights"
 },
@@ -1624,7 +1657,15 @@
 "QA": "PDPPL Art. 8, 11(2), 11(8), 12",
 "BH": "Bahrain PDPL Art. 8(3); Resolution No. 43 of 2022 Art. 6, 7",
 "OM": "Oman ER Art. 3",
-"KW": "CITRA DPPR Art. 4(5)"
+"KW": "CITRA DPPR Art. 4(5)",
+"CH": "FADP Art. 9",
+"BR": "LGPD Art. 39, 42",
+"ZA": "POPIA s. 20, 21",
+"KR": "PIPA Art. 26",
+"JP": "APPI Art. 25, 27",
+"US": "CCPA § 1798.100(d); 11 CCR § 7050-7053",
+"NG": "NDPA 2023 s. 29",
+"CO": "Law 1581 of 2012 Art. 17, 18"
 }
 },
 {
@@ -1659,7 +1700,18 @@
 "QA": "PDPPL Art. 10",
 "BH": "Bahrain PDPL Art. 3",
 "OM": "Oman PDPL Art. 10, 13",
-"KW": "CITRA DPPR Art. 2(3), 4(2)"
+"KW": "CITRA DPPR Art. 2(3), 4(2)",
+"CH": "FADP Art. 6, 7",
+"BR": "LGPD Art. 6",
+"SG": "PDPA s. 18",
+"AU": "Privacy Act APP 3, 6",
+"NZ": "Privacy Act 2020 IPP 1, 10",
+"ZA": "POPIA s. 10, 13, 15",
+"KR": "PIPA Art. 3, 16",
+"JP": "APPI Art. 17, 18",
+"US": "CCPA § 1798.100(c); 11 CCR § 7002",
+"NG": "NDPA 2023 s. 24",
+"CO": "Law 1581 of 2012 Art. 4"
 }
 },
 {
@@ -1694,14 +1746,24 @@
 "cite": {
 "EU": "GDPR Art. 5(1)(e), 17",
 "UK": "UK GDPR Art. 5(1)(e), 17",
-"IN": "DPDPA 2023 s.8(7)",
+"IN": "DPDPA 2023 s.8(7); DPDP Rules r.8",
 "SA": "PDPL Art. 11, 18; IR Art. 9",
 "AE": "UAE PDPL Art. 5, 15",
 "DIFC": "DIFC DPL Art. 9(1)(i), 33",
 "QA": "PDPPL Art. 10",
 "BH": "Bahrain PDPL Art. 3",
 "OM": "Oman PDPL Art. 15; ER Art. 27",
-"KW": "CITRA DPPR Art. 4(2), 4(10), 4(13)"
+"KW": "CITRA DPPR Art. 4(2), 4(10), 4(13)",
+"CH": "FADP Art. 6(4)",
+"BR": "LGPD Art. 15, 16",
+"SG": "PDPA s. 25",
+"AU": "Privacy Act APP 11",
+"NZ": "Privacy Act 2020 IPP 9",
+"ZA": "POPIA s. 14",
+"KR": "PIPA Art. 21",
+"JP": "APPI Art. 22",
+"US": "CCPA § 1798.100(a)",
+"NG": "NDPA 2023 s. 24"
 }
 },
 {
@@ -1729,7 +1791,18 @@
 "QA": "PDPPL Art. 6, 10",
 "BH": "Bahrain PDPL Art. 3, 23",
 "OM": "Oman PDPL Art. 11(b)",
-"KW": "CITRA DPPR Art. 4(6), 4(8)"
+"KW": "CITRA DPPR Art. 4(6), 4(8)",
+"CH": "FADP Art. 6(5)",
+"BR": "LGPD Art. 6",
+"SG": "PDPA s. 23",
+"AU": "Privacy Act APP 10",
+"NZ": "Privacy Act 2020 IPP 8",
+"ZA": "POPIA s. 16",
+"KR": "PIPA Art. 3",
+"JP": "APPI Art. 22",
+"US": "CCPA § 1798.106",
+"NG": "NDPA 2023 s. 24",
+"CO": "Law 1581 of 2012 Art. 4"
 }
 },
 {
@@ -1785,14 +1858,25 @@
 "cite": {
 "EU": "GDPR Art. 24, 32",
 "UK": "UK GDPR Art. 24, 32",
-"IN": "DPDPA 2023 s.8(4)-(5)",
+"IN": "DPDPA 2023 s.8(4)-(5); DPDP Rules r.6",
 "SA": "PDPL Art. 19; IR Art. 23",
 "AE": "UAE PDPL Art. 20",
 "DIFC": "DIFC DPL Art. 14(2)(b)",
 "QA": "PDPPL Art. 8, 13",
 "BH": "Bahrain PDPL Art. 8, 9; Resolution No. 43 of 2022 Art. 2, 8",
 "OM": "Oman PDPL Art. 13, 21; ER Art. 26",
-"KW": "CITRA DPPR Art. 5(1)-(3)"
+"KW": "CITRA DPPR Art. 5(1)-(3)",
+"CH": "FADP Art. 8",
+"BR": "LGPD Art. 46, 49",
+"SG": "PDPA s. 24",
+"AU": "Privacy Act APP 11",
+"NZ": "Privacy Act 2020 IPP 5",
+"ZA": "POPIA s. 19",
+"KR": "PIPA Art. 29",
+"JP": "APPI Art. 23, 24",
+"US": "CCPA § 1798.100(e), 1798.150",
+"NG": "NDPA 2023 s. 39",
+"CO": "Law 1581 of 2012 Art. 4, 17"
 }
 },
 {
@@ -1815,14 +1899,25 @@
 "cite": {
 "EU": "GDPR Art. 33, 34",
 "UK": "UK GDPR Art. 33, 34",
-"IN": "DPDPA 2023 s.8(6)",
+"IN": "DPDPA 2023 s.8(6); DPDP Rules r.7",
 "SA": "PDPL Art. 20; IR Art. 24",
 "AE": "UAE PDPL Art. 9",
 "DIFC": "DIFC DPL Art. 41, 42",
 "QA": "PDPPL Art. 13, 14",
 "BH": "Resolution No. 43 of 2022 Art. 4, 5",
 "OM": "Oman PDPL Art. 19; ER Art. 30-33",
-"KW": "CITRA DPPR Art. 6, 4(15)"
+"KW": "CITRA DPPR Art. 6, 4(15)",
+"CH": "FADP Art. 24",
+"BR": "LGPD Art. 48; ANPD Resolution 15/2024",
+"SG": "PDPA s. 26A-26E",
+"AU": "Privacy Act s. 26WA-26WT (Notifiable Data Breaches)",
+"NZ": "Privacy Act 2020 Part 6",
+"ZA": "POPIA s. 22",
+"KR": "PIPA Art. 34",
+"JP": "APPI Art. 26",
+"US": "State breach laws, for example Cal. Civ. Code § 1798.82; HIPAA 45 CFR 164.400-414",
+"NG": "NDPA 2023 s. 40",
+"CO": "Law 1581 of 2012 Art. 17(n), 18(k)"
 },
 "jf": "breach"
 },
@@ -1858,7 +1953,7 @@
 "cite": {
 "EU": "GDPR Art. 35, 36",
 "UK": "UK GDPR Art. 35, 36",
-"IN": "DPDPA 2023 s.10(2) (Significant Data Fiduciaries)",
+"IN": "DPDPA 2023 s.10(2); DPDP Rules r.13 (Significant Data Fiduciaries)",
 "SA": "PDPL Art. 22; IR Art. 25",
 "AE": "UAE PDPL Art. 21",
 "DIFC": "DIFC DPL Art. 20, 21; Schedule 1 (High Risk Processing Activities)",
@@ -1866,7 +1961,13 @@
 "QA": "PDPPL Art. 11(1); NCSA DPIA guidance",
 "BH": "Resolution No. 43 of 2022 Art. 3; Bahrain PDPL Art. 15 (prior authorisation)",
 "OM": "Oman PDPL Art. 13(a)",
-"KW": "CITRA DPPR Art. 4(16), 5(6) (privacy by design)"
+"KW": "CITRA DPPR Art. 4(16), 5(6) (privacy by design)",
+"CH": "FADP Art. 22, 23",
+"BR": "LGPD Art. 38",
+"ZA": "POPIA Regulations (information officer duties)",
+"KR": "PIPA Art. 33",
+"US": "11 CCR § 7150-7157",
+"NG": "NDPA 2023 s. 28"
 },
 "jf": "dpia"
 },
@@ -1894,7 +1995,16 @@
 "DIFC": "DIFC DPL Art. 11",
 "QA": "PDPPL Art. 16",
 "BH": "Bahrain PDPL Art. 5, 15; Resolution No. 45 of 2022",
-"OM": "Oman PDPL Art. 5, 5bis; ER Art. 5-10, 25"
+"OM": "Oman PDPL Art. 5, 5bis; ER Art. 5-10, 25",
+"CH": "FADP Art. 5(c), 6(7)(a)",
+"BR": "LGPD Art. 11",
+"AU": "Privacy Act APP 3",
+"ZA": "POPIA s. 26-33",
+"KR": "PIPA Art. 23, 24, 24-2",
+"JP": "APPI Art. 20(2)",
+"US": "CCPA § 1798.121; 11 CCR § 7027",
+"NG": "NDPA 2023 s. 30",
+"CO": "Law 1581 of 2012 Art. 5, 6"
 },
 "cond": "sensitive"
 },
@@ -1917,12 +2027,18 @@
 "cite": {
 "EU": "GDPR Art. 8",
 "UK": "UK GDPR Art. 8",
-"IN": "DPDPA 2023 s.9",
+"IN": "DPDPA 2023 s.9; DPDP Rules r.10-12",
 "QA": "PDPPL Art. 17",
 "BH": "Bahrain PDPL Art. 24 (guardian for those lacking capacity)",
 "OM": "Oman PDPL Art. 6; ER Art. 11-15",
 "KW": "CITRA DPPR Art. 3(5)",
-"SA": "PDPL Art. 5; IR Art. 13"
+"SA": "PDPL Art. 5; IR Art. 13",
+"BR": "LGPD Art. 14",
+"ZA": "POPIA s. 34, 35",
+"KR": "PIPA Art. 22-2",
+"US": "COPPA Rule, 16 CFR Part 312; CCPA § 1798.120",
+"NG": "NDPA 2023 s. 31",
+"CO": "Law 1581 of 2012 Art. 7"
 },
 "cond": "children"
 },
@@ -1951,7 +2067,13 @@
 "QA": "PDPPL Art. 22",
 "BH": "Bahrain PDPL Art. 19, 20",
 "OM": "Oman PDPL Art. 22; ER Art. 22",
-"KW": "CITRA DPPR Art. 4(11)"
+"KW": "CITRA DPPR Art. 4(11)",
+"SG": "PDPA Part 9 (Do Not Call)",
+"AU": "Privacy Act APP 7",
+"ZA": "POPIA s. 69",
+"KR": "PIPA Art. 22",
+"US": "CCPA § 1798.120, 1798.135; 11 CCR § 7025",
+"NG": "NDPA 2023 s. 36"
 },
 "cond": "marketing"
 },
@@ -1984,7 +2106,13 @@
 "AE": "UAE PDPL Art. 18",
 "DIFC": "DIFC DPL Art. 38",
 "BH": "Bahrain PDPL Art. 22",
-"OM": "Oman PDPL Art. 14"
+"OM": "Oman PDPL Art. 14",
+"CH": "FADP Art. 21",
+"BR": "LGPD Art. 20",
+"ZA": "POPIA s. 71",
+"KR": "PIPA Art. 37-2",
+"US": "11 CCR § 7200-7222",
+"NG": "NDPA 2023 s. 37"
 },
 "cond": "ai"
 },
@@ -2021,14 +2149,25 @@
 "cite": {
 "EU": "GDPR Art. 44-49",
 "UK": "UK GDPR Art. 44-49",
-"IN": "DPDPA 2023 s.16",
+"IN": "DPDPA 2023 s.16; DPDP Rules r.13(4), 15",
 "SA": "PDPL Art. 29; Transfer Regulation (incl. Art. 7)",
 "AE": "UAE PDPL Art. 22, 23",
 "DIFC": "DIFC DPL Art. 26, 27",
 "QA": "PDPPL Art. 15",
 "BH": "Bahrain PDPL Art. 12, 13; Resolution 42 of 2022",
 "OM": "Oman PDPL Art. 23; ER Art. 37-40",
-"KW": "CITRA DPPR Art. 4(7), 4(9), 5(4.4)"
+"KW": "CITRA DPPR Art. 4(7), 4(9), 5(4.4)",
+"CH": "FADP Art. 16-18",
+"BR": "LGPD Art. 33-36; ANPD Resolution 19/2024",
+"SG": "PDPA s. 26",
+"AU": "Privacy Act APP 8",
+"NZ": "Privacy Act 2020 IPP 12",
+"ZA": "POPIA s. 72",
+"KR": "PIPA Art. 28-8 to 28-11",
+"JP": "APPI Art. 28",
+"US": "28 CFR Part 202 (DOJ bulk data rule)",
+"NG": "NDPA 2023 s. 41-43",
+"CO": "Law 1581 of 2012 Art. 26, 27"
 },
 "jf": "xfer",
 "cond": "transfers"
@@ -2065,7 +2204,14 @@
 "QA": "PDPPL Art. 11(2) (persons responsible for data protection)",
 "BH": "Bahrain PDPL Art. 10 (Data Protection Guardian); Resolution No. 46 of 2022",
 "OM": "Oman PDPL Art. 20; ER Art. 34-36",
-"KW": "CITRA DPPR Art. 5(4.1), 6(2.2)"
+"KW": "CITRA DPPR Art. 5(4.1), 6(2.2)",
+"CH": "FADP Art. 10",
+"BR": "LGPD Art. 41",
+"SG": "PDPA s. 11, 12",
+"NZ": "Privacy Act 2020 s. 201",
+"ZA": "POPIA s. 55, 56",
+"KR": "PIPA Art. 31",
+"NG": "NDPA 2023 s. 32"
 },
 "jf": "dpo"
 },
@@ -2094,7 +2240,11 @@
 "QA": "PDPPL Art. 11; NCSA RoPA guideline",
 "BH": "Bahrain PDPL Art. 10, 14",
 "OM": "Oman PDPL Art. 17; ER Art. 28-29",
-"KW": "CITRA DPPR Art. 5(4)-(5)"
+"KW": "CITRA DPPR Art. 5(4)-(5)",
+"CH": "FADP Art. 12",
+"BR": "LGPD Art. 37",
+"ZA": "POPIA s. 17",
+"JP": "APPI Art. 29, 30"
 }
 },
 {
@@ -2118,7 +2268,11 @@
 "DIFC": "DIFC DPL Art. 14(7) (notification to the Commissioner)",
 "QA": "PDPPL Art. 16 (permit for special-nature data)",
 "BH": "Bahrain PDPL Art. 14-16; Resolution No. 44 of 2022",
-"OM": "Oman PDPL Art. 5, 16 (sensitive-data permit; external auditor on request)"
+"OM": "Oman PDPL Art. 5, 16 (sensitive-data permit; external auditor on request)",
+"ZA": "POPIA s. 55, 57, 58",
+"US": "Cal. Civ. Code § 1798.99.80-82 (data brokers)",
+"NG": "NDPA 2023 s. 44, 45",
+"CO": "Law 1581 of 2012 Art. 25"
 },
 "jf": "reg"
 },

@@ -20,13 +20,13 @@ globalThis.DPW_LIB = {
   },
   // Atlas changes since the version this assessment was last reviewed against, for its jurisdictions and sector.
   changes(state, A, log, AL) {
-    const p = state.profile || {}, basis = state.basis || {}, sec = p.sector || "ALL";
+    const p = state.profile || {}, basis = state.basis || {}, sec = [p.sector || "ALL", ...(Array.isArray(p.also) ? p.also : [])];
     const J = this.scope(p, AL.euMembers), rows = new Map(A.R.map((r) => [r[0] + "|" + r[5], r]));
     const ai = (p.flags || {}).ai || ((state.ai || {}).systems || []).length > 0 || (state.ropa || []).some((r) => /\bAI\b|artificial|machine learning|automated/i.test([r.activity, r.purpose].join(" ")));
     const fallback = Object.values(basis).sort()[0] || (Object.keys(basis).length ? A.iso : "2026-11-28");
     return J.flatMap((j) => log.filter((v) => v.to > (basis[j] || fallback)).flatMap((v) => v.items.filter((i) => i.j === j).map((i) => {
       const r = rows.get(j + "|" + i.name) || null, s = r ? r[9] : i.sector;
-      if (s && s !== "ALL" && s !== sec) return null;
+      if (s && s !== "ALL" && !sec.includes(s)) return null;
       if (i.p === "A" && !ai) return null;
       return { ...i, to: v.to, row: r };
     }).filter(Boolean)));

@@ -1,5 +1,26 @@
 # Test report: release 0.3
 
+## Release 0.5.7, 1 January 2027: a hundred business profiles in ten rounds
+
+Profiles were built from public facts about well-known kinds of business in six regions. Names and results per company are not kept here:
+the test is of the tool, not of any company.
+
+| Round | Looked at | Result |
+|---|---|---|
+| 1 | Baseline on ten points | 0 of 100 clean |
+| 2 | Sectors, who a law binds, questions, transfers | 69 of 100 |
+| 3 | Repeated questions, children's rules, communications laws | 97 of 100 |
+| 4 | Saved pages: languages, script-built pages, US opt-out links | 97 of 100 |
+| 5 | Transfer grounds for more countries | 99 of 100 |
+| 6 | Rules selected by default, save and load, every screen | 99 of 100 |
+| 7 | Repeated national questions, file types | 99 of 100 |
+| 8 | Another country's law in reports; transfer results | 99 of 100 |
+| 9 | Permanent tests, Excel round trip, phone | 13 of 13 |
+| 10 | Code review and every suite | see the commit |
+
+The remaining profile has an entity in Lebanon, whose law has no special transfer grounds, so the general list is right.
+Limits: the expected results were written by the same author as the tool, and sites that refuse automated visits were not read.
+
 ## Release 0.5, 1 January 2027
 
 Fictional organisations only ("Dune Clinic (UAT)", "Dune Pay (UAT)", "Meridian Fintech (UAT)").

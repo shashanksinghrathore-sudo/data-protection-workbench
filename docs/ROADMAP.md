@@ -129,6 +129,18 @@ telehealth document has expired, article lists exist for Saudi Arabia only, and 
   decision. A test gap closes only after the new test passes. Review and release moved to step 4.6.
 - Not done: automatic testing of installed apps or of pages behind a sign-in, and a browser on the server that runs page scripts.
 
+## 0.5.7: tested on a hundred business profiles
+- **Several sectors:** an organisation can work in more than one sector, and each adds its rules. Activities suggest a missing sector.
+- **Who a law binds:** laws for brokers, device makers, health bodies or telecoms are kept for reference with the reason when they do not fit.
+  Laws adopted but not yet in force are shown as coming, not as applying.
+- **National content:** article citations for Switzerland, Brazil, Singapore, Australia, New Zealand, South Africa, South Korea, Japan, the
+  United States, Nigeria and Colombia; questions for 12 countries and the Gulf; transfer grounds for 16 countries (`web/countries.js`).
+- **Website check:** US opt-out links and browser signals, policies in languages the tool cannot read, and pages built by scripts.
+- **Corrected:** Chile's new law starts on 15 October 2027, not in December 2026. Consent is no longer treated as an exception in countries
+  where it is an ordinary ground for transfers.
+- Regression tests: `qa/world/run.mjs` (13). All names in them are invented.
+- To confirm: section numbers for Singapore come from the regulator's guides, not the Act. No lawyer has reviewed this content.
+
 ## 0.5.6: one version
 - The separate client page on claude.ai is archived and no longer built. The client's answers, document details and proof are recorded in the
   workbench itself. Client accounts in the hosted app keep their limited view, enforced by the server.

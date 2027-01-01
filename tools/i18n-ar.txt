@@ -1134,3 +1134,10 @@ Regulator and audit findings|ملاحظات الجهات التنظيمية وا
 What did you find?|ما الذي وجدته؟
 Working with the client|العمل مع العميل
 Mark as asked|تحديد كسؤال مُرسل
+Other sectors it also works in|القطاعات الأخرى التي تعمل فيها
+Each one adds its own rules. Example: a ride app that also offers a wallet.|يضيف كل قطاع قواعده. مثال: تطبيق نقل يقدّم محفظة مالية أيضًا.
+Investment or capital markets licence|ترخيص استثمار أو أسواق مالية
+Limits to check|قيود يجب التحقق منها
+Adopted, but not in force yet. Plan for it.|معتمد ولم يدخل حيز النفاذ بعد. استعد له.
+People in the US can opt out of sale, sharing and targeted advertising|يستطيع المقيمون في الولايات المتحدة رفض بيع بياناتهم ومشاركتها والإعلانات الموجهة
+The site obeys a browser opt-out signal|يستجيب الموقع لإشارة الرفض من المتصفح

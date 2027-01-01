@@ -79,6 +79,7 @@ function locCheck(r) {
   if (a === 1) return ["ok", "Adequate country", `${names}: on the ${ADQ_SRC[o][0]} list. No other transfer safeguard is needed.`];
   if (m === "adequacy" && ADQ[o] && !a) return ["s", "Not on the adequacy list", `${cName(r.to)} is not on the ${ADQ_SRC[o][0]} list. Choose another safeguard.`];
   if (a && (!m || m === "adequacy")) return ["f", "Adequate for some recipients", `${cName(r.to)}: ${a}. If the recipient is not covered, choose another safeguard.`];
+  if (!m && XFREE[o]) return ["f", "Limits to check", `${names}: ${XFREE[o]} Record the check.`];
   if (!m) return [r.mech === "none" ? "s" : "f", r.mech === "none" ? "No safeguard in place" : "Safeguard not recorded", `${names}: the law asks for a ground or safeguard before the transfer.`];
   if (["derog", "limited", "exempt"].includes(m) && r.reg === "Yes") return ["s", "Exception used for a regular transfer", `${lab}. Exceptions are for occasional transfers. Look for a standing safeguard.`];
   if (m === "adequacy") return ["f", "Adequacy to confirm", "The workbench has no list for this law. Check the regulator's current list."];

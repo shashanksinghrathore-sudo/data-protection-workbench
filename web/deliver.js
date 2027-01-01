@@ -97,7 +97,7 @@ function selfCheck(w) {
   const o = [], t = docText(w.doc), J = scopeJ(X.c), add = (lv, issue, fix) => o.push({ lv, issue, fix }), type = w.kind === "policy" ? w.tpl : w.tpl === "dpa" || w.tpl === "c2p" ? "dpa" : "";
   if (!S.regOk) add("must", "The regulations in step 1.1 are not confirmed.", "Confirm them, so the draft is checked against the right laws."); else if (S.regOk.sig !== regSig()) add("must", "The list of regulations changed after it was confirmed.", "Confirm it again in step 1.1.");
   if (S.profile.name && !t.toLowerCase().includes(S.profile.name.toLowerCase().replace(/ \(example\)$/, "")) && w.kind !== "report") add("check", "The text does not name the organisation.", "Check that the reader can tell who the document is about.");
-  if (type && IN.CLAUSES[type] && IN.isAr(t) && !IN.check(type, t, areaOn).length) add("check", "The automatic check could not read this Arabic document.", "An Arabic speaker must check it against the points the law requires.");
+  if (type && IN.CLAUSES[type] && (IN.isAr(t) || IN.otherLang(t)) && !IN.check(type, t, areaOn).length) add("check", `The automatic check could not read this ${IN.isAr(t) ? "Arabic " : ""}document.`, "Someone who reads its language must check it against the points the law requires.");
   if (type) IN.check(type, t, areaOn).filter((c) => c.st !== "ok").forEach((c) => add(c.st === "miss" ? "must" : "check", `${c.st === "miss" ? "Missing" : "Covered only in part"}: ${c.t}.`, "Provision: " + docCtx().cite(c.n)));
   LAWRX.forEach(([rx, js, n]) => { if (rx.test(t) && !js.some((j) => J.includes(j))) add("must", `The text refers to ${n}, which is not in scope.`, "Remove the reference, or add the country in step 1.1."); });
   const rb = ropaBlanks(w.doc); if (rb && w.kind !== "report") add("must", `${rb} details are missing because the RoPA is incomplete.`, "Complete the RoPA in step 1.4, then create this draft again.");
@@ -155,7 +155,7 @@ function viewCDocs() {
 /* ---------- Reference library ---------- */
 const RL_TABS = [["pol", "Policies and notices", ["Policies and governance", "Notices and consent"]], ["ropa", "RoPA"], ["dpia", "DPIA"], ["risk", "Risk assessments", ["Assessments"]], ["con", "Contracts", ["Contracts"]], ["tr", "Transfers and residency", ["Transfers and residency"]], ["reg", "Registers", ["Registers and records"]]];
 const rlSector = () => ui.rlSec || S.profile.sector;
-const rlRows = () => { const q = { ...asQ(), acts: S.profile.sector === rlSector() && (asQ().acts || []).length ? asQ().acts : IN.ACTS.filter((a) => a[2].split(" ").includes(rlSector())).map((a) => a[0]) }; return smList(rlSector(), q, M.depts); };
+const rlRows = () => { const q = { ...asQ(), acts: secsOf(S.profile).includes(rlSector()) && (asQ().acts || []).length ? asQ().acts : IN.ACTS.filter((a) => a[2].split(" ").includes(rlSector())).map((a) => a[0]) }; return smList(rlSector(), q, M.depts); };
 // A DPIA on a sample activity: the row is added for the time it takes to build the document.
 function rlDpia() { const l = rlRows(), r0 = l.find((r) => /[SA]/.test(r.scr)) || l[0]; if (!r0) return null; const row = smRow(r0); S.ropa.push(row); try { const d = dpiaDoc(row.id); return { ...d, title: "Sample DPIA: " + r0.activity, meta: d.meta.map((m) => (m[0] === "Status" ? ["Status", "Sample for reference"] : m)) }; } finally { S.ropa.pop(); } }
 function viewLib() {
