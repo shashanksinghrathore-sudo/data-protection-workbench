@@ -71,6 +71,13 @@ existing one, never touching owner, due date, status or progress. A finished act
 initiative still has gaps is flagged `reopened`; actions no longer listed are marked
 `in_latest = false` with a note asking the owner to confirm completion.
 
+## Client and intellect& versions
+
+`web/access.js` is shared by the browser and the server. For a client account the server sends only `clientView` of the state: the client's
+own answers, files and RoPA, questions sent to it, and released documents. What a client saves passes through `mergeClient`, which
+keeps everything that belongs to intellect&. `sealWork` lets only a library reviewer record a legal approval, stamps the name, date and
+SHA-256 of the text, and drops approval and release when the text changes.
+
 ## Access control
 
 Every assessment request loads the row and checks `canAccessOrg` (platform admin: all;

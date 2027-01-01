@@ -3,6 +3,7 @@
 // - DELETE /api/orgs/:id          purge an organisation: database records and evidence files
 // - DELETE /api/users/:id         erase a user account (anonymised, so the audit trail stays intact)
 // - GET    /api/me/data           a signed-in user's own account data (access request)
+import "../../../web/access.js";
 import { Router } from "express";
 import { z } from "zod";
 import { tx } from "../db.js";
@@ -39,6 +40,9 @@ export function governanceRoutes(pool, cfg, storage) {
       evidenceRequestUpdates: await q("SELECT u.* FROM evidence_request_updates u JOIN evidence_requests r ON r.id = u.request_id WHERE r.org_id = $1 ORDER BY u.at"),
       auditTrail: await q("SELECT at, action, target, detail, user_id FROM audit_log WHERE org_id = $1 ORDER BY at"),
     };
+    // A client admin gets what the client version shows. intellect&'s working analysis and drafts are left out, and the README says so.
+    const own = req.user.role !== "platform_admin";
+    if (own) for (const a of [...data.assessments, ...data.checkpoints]) { a.state = globalThis.DPW_ACCESS.clientView(a.state); delete a.gaps; }
     const entries = Object.entries(data).map(([k, v]) => ({ name: `${k}.json`, data: JSON.stringify(v, null, 1) }));
     const missing = [];
     if (storage) {
@@ -51,6 +55,7 @@ export function governanceRoutes(pool, cfg, storage) {
     entries.unshift({ name: "README.txt", data: [
       `Data export for ${org.name}`, `Exported ${new Date().toISOString()} from the ${cfg.dataRegion} deployment of the intellect& Data Protection Workbench.`,
       "Each .json file holds one kind of record. Evidence files are in evidence/, decrypted, named <file id>-<original name>.",
+      ...(own ? ["Assessments hold your answers and the documents released to you. Ask intellect& for its working analysis."] : []),
       missing.length ? `Evidence files that could not be read: ${missing.join(", ")}` : "All evidence files are included.",
     ].join("\n") });
     await audit(pool, req, "org_exported", { orgId: id.data, target: id.data, detail: { files: entries.length } });
@@ -79,7 +84,10 @@ export function governanceRoutes(pool, cfg, storage) {
         remediationActions: await count("SELECT count(*) AS n FROM remediation_actions WHERE org_id = $1"),
       };
       // The audit trail outlives the organisation (it records the deletion), stripped of names and addresses.
-      await c.query("UPDATE audit_log SET detail = '{}'::jsonb, ip = NULL WHERE org_id = $1", [id.data]);
+      // The links are cleared here too: a row changed in this transaction is checked again when the cascade reaches it,
+      // and that check fails if PostgreSQL then deletes the user. The order depends on object numbers, so it differs by database.
+      await c.query(`UPDATE audit_log SET detail = '{}'::jsonb, ip = NULL, org_id = NULL,
+          user_id = CASE WHEN user_id IN (SELECT id FROM users WHERE org_id = $1) THEN NULL ELSE user_id END WHERE org_id = $1`, [id.data]);
       await c.query("DELETE FROM organisations WHERE id = $1", [id.data]); // cascades to users, assessments, evidence rows, actions
       return { keys, counts };
     });

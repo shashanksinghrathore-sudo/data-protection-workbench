@@ -106,7 +106,7 @@ async function scenario({ firm, mix, LAWS, first }) {
   const before = JSON.stringify([X.gaps.map((g) => [g.ref, g.st]), X.inits.map((i) => [i.id, i.pri, i.start])]);
   const st = JSON.stringify(S); S = migrateState(JSON.parse(st)); X = compute();
   if (JSON.stringify([X.gaps.map((g) => [g.ref, g.st]), X.inits.map((i) => [i.id, i.pri, i.start])]) !== before) fail("bug", "reopening a saved assessment changes the result");
-  await DPW_LANG.set("ar"); go("2.1"); await new Promise((r) => setTimeout(r)); if (!/[\u0600-\u06ff]{4}/.test($("#main").innerText)) fail("uat", "Arabic screen shows no Arabic");
+  await DPW_LANG.set("ar"); go("2.2"); await new Promise((r) => setTimeout(r)); if (!/[\u0600-\u06ff]{4}/.test($("#main").innerText)) fail("uat", "Arabic screen shows no Arabic");
   go("1.1"); await new Promise((r) => setTimeout(r)); if (document.documentElement.scrollWidth > innerWidth + 2) fail("uat", "Arabic 1.1 scrolls sideways");
   if (JSON.stringify(S) !== JSON.stringify(JSON.parse(st)) && JSON.stringify(migrateState(JSON.parse(st))) !== JSON.stringify(S)) fail("bug", "switching language changed the saved data");
   await DPW_LANG.set("en"); go("1.1"); if (/[\u0600-\u06ff]{4}/.test($("#main").innerText)) fail("uat", "English does not come back after Arabic");

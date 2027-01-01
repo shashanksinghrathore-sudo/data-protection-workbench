@@ -5,7 +5,7 @@ import { Router } from "express";
 import { z } from "zod";
 import { tx } from "../db.js";
 import { toDate } from "../dates.js";
-import { audit, canAccessOrg } from "../security.js";
+import { audit, canAccessOrg, requireRole } from "../security.js";
 
 const uuid = z.string().uuid();
 const STATUSES = ["not_started", "in_progress", "blocked", "done", "verified", "cancelled"];
@@ -80,7 +80,8 @@ export function remediationRoutes(pool) {
 
   // Called from the workbench (step 3.2): creates or refreshes one action per initiative.
   // Owner, due date, status and progress set in the tracker are never overwritten.
-  r.post("/actions/sync", async (req, res) => {
+  // Initiatives come from the analysis, so only intellect& sends them to the tracker.
+  r.post("/actions/sync", requireRole("platform_admin", "consultant"), async (req, res) => {
     const body = z.object({
       assessmentId: uuid,
       items: z.array(z.object({

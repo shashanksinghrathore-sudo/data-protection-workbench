@@ -49,3 +49,5 @@ jobs:
       - run: node tools/build-prototype.mjs
       - run: node qa/scenarios/run.mjs
       - run: node qa/toolkit/run.mjs
+      - run: node qa/journey/run.mjs
+      - run: node qa/project/run.mjs

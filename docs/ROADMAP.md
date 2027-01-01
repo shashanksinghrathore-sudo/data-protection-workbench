@@ -52,7 +52,21 @@
 - Reminders show in the app, with a text to paste into an email
 - Next: send reminders by email (needs a mail service in each country), Arabic for this page and the tracker
 
-## 0.4 (this release): project delivery
+## 0.5 (this release): assessment in four phases, two versions
+
+- **Steps** follow the assessment, not a project plan. The plan, calendar, sessions and launch check from 0.4 are removed.
+- **Organisation (1.1)** uses drop-downs for type, sector, countries, activities, data, systems and vendors, and lists the Atlas regulations
+  that result, each with a reason and a decision. A person confirms the list.
+- **Questionnaire (1.2)** is answered in the tool or in Excel, with files. Files are matched to articles in step 1.3.
+- **Sample RoPA (1.4)** is suggested from sector, departments and activities. Each suggested row must be confirmed.
+- **Phase 4 documents**: check an existing policy clause by clause, add what the law requires, or write a new draft. Then self-review,
+  legal expert's decision, release. Editing an approved document withdraws the approval and the release.
+- **Client and intellect& versions**, enforced by the server (`web/access.js`, `server/src/routes/assessments.js`).
+
+Open points: article lists exist for Saudi Arabia and the GDPR only; other countries are reviewed by area. The clause check looks for wording and
+does not judge legal quality. Phase 4 drafts are English only. No lawyer has approved the content.
+
+## 0.4: project delivery (plan pages removed in 0.5)
 
 - **Project plan**: eight weeks, four phases, due dates from the start date, sub-deliverables with review rounds, sessions
   and calendar notes. Working days follow the country's weekend and the days marked as off.

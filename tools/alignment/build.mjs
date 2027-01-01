@@ -2,7 +2,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { sets } from "./sets.mjs"; import { selfAssess } from "./selfassess.mjs"; import { ai } from "./ai.mjs"; import { articles } from "./articles.mjs";
+import { sets } from "./sets.mjs"; import { selfAssess } from "./selfassess.mjs"; import { ai } from "./ai.mjs"; import { articles as saArticles } from "./articles.mjs"; import { eu } from "./articles-eu.mjs";
+const articles = [...saArticles, ...eu];
 import * as pr from "./profiles.mjs";
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const M = JSON.parse(fs.readFileSync(root + "/web/methodology.json")), A = JSON.parse(fs.readFileSync(root + "/web/regs.json")), L = JSON.parse(fs.readFileSync(root + "/web/obligations.json"));

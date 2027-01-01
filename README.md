@@ -1,11 +1,14 @@
 # Data Protection Workbench
 
-intellect&'s data compliance assessment tool, as a hosted application. It takes an entity through
-14 steps in four phases: scope and applicable regulations, current-state collection, RoPA, compliance rating,
-data management, gap report, recommendations, initiatives, roadmap, app change list, documents, partner terms,
-registration and launch check. A project plan runs the work over eight weeks. It also includes DPIA,
-breach-notification and transfer templates, with article-level coverage for Saudi Arabia, the UAE
-(including DIFC and ADGM), Qatar, Bahrain, Oman, Kuwait, the EU and the UK.
+intellect&'s data compliance assessment tool, as a hosted application. It works in four phases:
+
+1. **Understand the organisation:** details and applicable regulations (from the Digital Regulation Atlas), questionnaire and files, the articles that apply, RoPA.
+2. **Find the gaps:** open questions and files, gaps for each regulation, gap report.
+3. **Plan the fix:** recommendations, and initiatives grouped as policies, systems and technology, processes, and learning.
+4. **Put it right:** policies, DPIAs, risk assessments and other work. Each document gets a self-review, then a legal expert's decision, then release to the client.
+
+There are two versions. **Client accounts** describe the organisation, answer, upload files, complete the RoPA and add details to
+released documents. **intellect& accounts** do the analysis. The server decides what each one receives and may change.
 
 This repository holds:
 
@@ -13,7 +16,7 @@ This repository holds:
 |---|---|
 | `web/` | The workbench pages served by the hosted app: the workbench itself (`index.html`, `app.js`), sign-in, administration, the remediation tracker, `hosted.js`, which connects the workbench to the server, and `vendor/`, the bundled third-party libraries and font |
 | `server/` | Node.js API: sign-in, client organisations, users and roles, assessment storage with version history, evidence files, remediation tracking, audit trail, and AI document reading on the server |
-| `prototype/` | The browser-only version published as a claude.ai artifact (version 13), kept as the reference and demo copy; workbench changes are made in both |
+| `prototype/` | The browser-only version published on claude.ai, built from `web/` with `node tools/build-prototype.mjs`. The same command builds the client version in `prototype/client/` (not committed) |
 | `qa/uat/` | Scripted user acceptance tests (Playwright) behind the [legal review and UAT report](docs/LEGAL_REVIEW_AND_UAT.md) |
 | `docs/` | [Architecture](docs/ARCHITECTURE.md), [deployment and data residency](docs/DEPLOYMENT.md), [security](docs/SECURITY.md), [roadmap](docs/ROADMAP.md), [legal review and user acceptance test](docs/LEGAL_REVIEW_AND_UAT.md), [legal templates](docs/legal/README.md) |
 
@@ -55,11 +58,11 @@ npm start
 1. **Admin → Client organisations:** add the client. Each deployment holds one country's data (see below).
 2. **Admin → Users:** create accounts for consultants (intellect& staff) and for client staff.
    Client admins can then add their own colleagues. Assign consultants to the clients they work on.
-3. **Workbench:** client staff and consultants work on the same assessment. Changes save
+3. **Workbench:** client staff and consultants work on the same assessment, each in their own version. Changes save
    automatically. **Save** keeps a named version for history and reassessment.
-4. **Evidence:** attach files to each information request (step 1.2) and each law area (step 2.1),
+4. **Evidence:** the client uploads files in step 1.2. Consultants attach them to each law area in step 2.2,
    or tick "Also keep the uploaded files as evidence" when uploading client files for analysis.
-5. **Remediation:** in step 3.2 or 3.3, choose **Send to the remediation tracker**. Each initiative
+5. **Remediation:** in step 3.2, a consultant chooses **Send to the remediation tracker**. Each initiative
    becomes an action in the **Remediation tracker** (link in the top bar), where owners, due dates,
    status, progress notes and evidence are recorded. A client admin or intellect& verifies finished
    actions. Export the tracker as CSV for steering committees.
@@ -73,8 +76,8 @@ npm start
 |---|---|---|
 | Platform admin | intellect& | Everything: organisations, all users, AI switch per client, full audit trail |
 | Consultant | intellect& | Work on assigned clients' assessments; add client users there |
-| Client admin | Client staff | Work on their organisation's assessments; manage its users; read its audit trail |
-| Client user | Client staff | Work on their organisation's assessments; upload evidence; update actions (but not verify them) |
+| Client admin | Client staff | Use the client version; manage its users; read its audit trail |
+| Client user | Client staff | Use the client version; upload evidence; update actions (but not verify them) |
 
 ## Data residency
 
@@ -95,6 +98,6 @@ The test database is wiped on each run. CI runs the same tests against PostgreSQ
 
 ## Status
 
-Release 0.3 adds regulator self-assessment packs, library approvals, law-change flags, sector rules, two-step sign-in, single sign-on, Arabic and an AI assessment module. It is not yet ready for client production
+Release 0.5 rebuilds the workbench around the four phases above, with a client and an intellect& version. It is not yet ready for client production
 use. Read [docs/ROADMAP.md](docs/ROADMAP.md) for what's still needed: legal sign-off of the
 obligations library, live tests of single sign-on, scanning and AI reading, and an external security review.

@@ -4,131 +4,138 @@
 "phases": [
 {
 "n": 1,
-"title": "Data collection and analysis",
+"title": "Understand the organisation",
 "deliverable": "D1",
-"dname": "Compliance baseline report",
+"dname": "Applicable laws, articles and RoPA",
 "steps": [
 {
 "id": "1.1",
-"title": "Scope and applicable regulations",
-"short": "Scope",
-"do": "Profile the entity: where it is established, whose data it processes, its sector and licences. Identify every law, sector rule and standard that applies, and choose which to assess.",
-"produce": "Register of applicable instruments by jurisdiction and tier, each with the reason it applies."
+"title": "Organisation and applicable regulations",
+"short": "Organisation",
+"do": "Answer questions about the organisation: type, sector, activities, people, data, systems and countries. Then confirm the regulations the Atlas finds for it.",
+"produce": "Confirmed list of regulations, each with the reason it applies."
 },
 {
 "id": "1.2",
-"title": "Current-state collection",
-"short": "Current state",
-"do": "Send the request for information and the current-state questionnaire. When they come back, upload the workbook, the RoPA and the entity's documents together: the workbench reads them, files each data point and rates what the evidence shows.",
-"produce": "RFI tracker, completed questionnaire with evidence, and first compliance ratings with the gaps they reveal."
+"title": "Questionnaire and files",
+"short": "Questionnaire",
+"do": "Answer the data protection questionnaire here or in Excel, and upload the organisation's documents.",
+"produce": "Answers on every area of data protection, and a list of files by type."
 },
 {
 "id": "1.3",
-"title": "Records of processing (RoPA)",
+"title": "Articles that apply",
+"short": "Articles",
+"do": "Review which articles of each regulation apply, and what in the answers, RoPA or files triggers them.",
+"produce": "Article list with reasons and the files that relate to each."
+},
+{
+"id": "1.4",
+"title": "Record of processing (RoPA)",
 "short": "RoPA",
-"do": "Create a RoPA template for the functions and products in scope and send it out. Import it when it comes back, then complete the activities, legal bases, transfers, security measures and high-risk triggers.",
-"produce": "RoPA reviewed by each department, and RoPA findings."
+"do": "Start from a sample RoPA for the sector, departments and activities. Edit it here, or download it, have departments complete it and upload it again.",
+"produce": "RoPA for the organisation, with blanks marked."
 }
 ]
 },
 {
 "n": 2,
-"title": "Compliance and gap analysis",
+"title": "Find the gaps",
 "deliverable": "D2",
-"dname": "Compliance gap analysis report",
+"dname": "Gap report",
 "steps": [
 {
 "id": "2.1",
-"title": "Law, sector rule and regulator compliance",
-"short": "Compliance",
-"do": "Rate the entity against the common data protection areas (each shows what every in-scope law requires), the sector laws and standards you selected, and any regulator or audit observations.",
-"produce": "Status and observation for each area and instrument; observation register by pillar."
+"title": "Open questions and files",
+"short": "Open items",
+"do": "Send the client the questions and files that are still missing. The list comes from the Phase 1 answers; add your own questions.",
+"produce": "Complete facts for the gap analysis."
 },
 {
 "id": "2.2",
-"title": "Data management standards",
-"short": "Data management",
-"do": "Optional. Rate data management practices by domain (NDMO standards in Saudi Arabia, DAMA-DMBOK domains elsewhere), starting from the questionnaire answers.",
-"produce": "Data management compliance status by domain."
+"title": "Compliance gaps",
+"short": "Gaps",
+"do": "Rate each requirement of every regulation that applies. Ratings are suggested from the questionnaire; check them against the files.",
+"produce": "Status and finding for each requirement and article."
 },
 {
 "id": "2.3",
-"title": "Gap analysis report",
+"title": "Gap report",
 "short": "Gap report",
-"do": "Review the consolidated gaps across laws, sector rules, standards and observations, and issue the report.",
-"produce": "D2 Compliance gap analysis report."
+"do": "Check the gaps by regulation, then issue the report.",
+"produce": "D2 Gap report."
 }
 ]
 },
 {
 "n": 3,
-"title": "Recommendations and roadmap",
+"title": "Recommend improvements",
 "deliverable": "D3",
-"dname": "Recommendations, initiatives and roadmap report",
+"dname": "Recommendations and initiatives",
 "steps": [
 {
 "id": "3.1",
 "title": "Recommendations",
 "short": "Recommendations",
-"do": "Turn each gap into one or more recommendations, each linked to the gap it closes.",
-"produce": "Recommendation register by pillar, and the key documents to adopt."
+"do": "Review the recommendation for each gap. Change the wording or leave out what does not apply.",
+"produce": "Recommendations linked to the gaps they close."
 },
 {
 "id": "3.2",
-"title": "Initiatives and prioritisation",
+"title": "Initiatives",
 "short": "Initiatives",
-"do": "Group recommendations into initiatives and programmes, then prioritise each by impact and ease of implementation.",
-"produce": "Initiative portfolio with priority and in-house or outsourced delivery."
+"do": "Group the work into policies, systems and technology, processes, and learning. Set the priority of each initiative.",
+"produce": "Initiatives in four groups, with priority."
 },
 {
 "id": "3.3",
-"title": "Implementation roadmap",
+"title": "Roadmap",
 "short": "Roadmap",
-"do": "Schedule initiatives by priority and dependency, assign owners and track progress.",
-"produce": "D3 Recommendations, initiatives and roadmap report."
-},
-{
-"id": "3.4",
-"title": "App and system change list",
-"short": "Change list",
-"do": "List what has to change in the app or system. For each change give the rule behind it and how it will be checked, so the developer can price and plan it.",
-"produce": "Change list with rule, test, price and status."
+"do": "Set the order, owner and timing of each initiative.",
+"produce": "D3 Recommendations and roadmap report."
 }
 ]
 },
 {
 "n": 4,
-"title": "Implementation support",
+"title": "Put it right",
 "deliverable": "D4",
-"dname": "Implementation support report",
+"dname": "Reviewed documents and assessments",
 "steps": [
 {
 "id": "4.1",
-"title": "Documents to put in place",
-"short": "Documents",
-"do": "Draft the privacy policy, consent forms and core procedures, have them reviewed, and put them into use.",
-"produce": "Approved documents and the final RoPA."
+"title": "Policies and notices",
+"short": "Policies",
+"do": "Check each existing document against the law and update it. Draft a new one where none exists.",
+"produce": "Updated or new documents, ready for review."
 },
 {
 "id": "4.2",
-"title": "Data terms with partners",
-"short": "Partner terms",
-"do": "Agree data terms with each supplier, developer and partner, and track open points until they sign.",
-"produce": "Signed terms, or a list of what is still open."
+"title": "Impact assessments (DPIA)",
+"short": "DPIA",
+"do": "Complete a DPIA for each high-risk activity in the RoPA.",
+"produce": "DPIAs, ready for review."
 },
 {
 "id": "4.3",
-"title": "Registration, officer and training",
-"short": "Registration",
-"do": "Prepare the registration file, decide whether a data protection officer is needed, and train staff.",
-"produce": "Registration file, officer decision and training record."
+"title": "Risk assessments",
+"short": "Risk assessments",
+"do": "Assess transfers abroad, legitimate interest, vendors and AI systems.",
+"produce": "Risk assessments, ready for review."
 },
 {
 "id": "4.4",
-"title": "Change check and launch readiness",
-"short": "Launch check",
-"do": "Check the app against the change list on a test version, then confirm each condition that must be met before launch.",
-"produce": "D4 Implementation support report."
+"title": "Contracts, systems and training",
+"short": "Other work",
+"do": "Prepare vendor terms, system changes, registrations, the officer appointment and training.",
+"produce": "Contracts, change list, registration file and training material."
+},
+{
+"id": "4.5",
+"title": "Review and release",
+"short": "Review",
+"do": "Run the self-review, get a legal expert's decision, then release the document to the client.",
+"produce": "Approved documents, released to the client."
 }
 ]
 }
@@ -162,24 +169,24 @@
 ],
 "programs": [
 [
-"A",
-"Operating model",
-"Data strategy, operating model, policy governance, compliance monitoring, registration"
+"POL",
+"Policies",
+"Governance, policies, notices and rules"
 ],
 [
-"B",
-"Data compliance enhancements",
-"RoPA, DPIA, policies, retention, breach response, classification"
+"SYS",
+"Systems and technology",
+"Controls, platforms, data architecture and tools"
 ],
 [
-"C",
-"Platform and systems update",
-"Consent and disclosure controls, security measures, processors, transfers, data platform"
+"PRO",
+"Processes",
+"How people run the record, assessments, requests, breaches, vendors and transfers"
 ],
 [
-"D",
-"Knowledge management and trainings",
-"Data subject rights operations, scripts, documents, training"
+"LRN",
+"Learning",
+"Training, scripts and awareness"
 ]
 ],
 "rfi": [
@@ -984,7 +991,7 @@
 [
 "A1",
 "Establish the data strategy, operating model and DPO",
-"A",
+"POL",
 "OG",
 "H",
 "M",
@@ -995,7 +1002,7 @@
 [
 "A2",
 "Establish policy governance and document control",
-"A",
+"POL",
 "OG",
 "H",
 "L",
@@ -1006,7 +1013,7 @@
 [
 "A3",
 "Establish compliance monitoring, KPIs, SLAs and management reporting",
-"A",
+"PRO",
 "OG",
 "M",
 "M",
@@ -1017,7 +1024,7 @@
 [
 "A4",
 "Complete regulator registrations and notifications",
-"A",
+"PRO",
 "OG",
 "H",
 "L",
@@ -1028,7 +1035,7 @@
 [
 "A5",
 "Develop data operations and storage processes, monitoring and KPIs",
-"A",
+"SYS",
 "OG",
 "L",
 "M",
@@ -1039,7 +1046,7 @@
 [
 "A6",
 "Develop the data sharing and interoperability framework",
-"A",
+"POL",
 "OG",
 "M",
 "M",
@@ -1050,7 +1057,7 @@
 [
 "A7",
 "Develop the data monetisation framework",
-"A",
+"POL",
 "OG",
 "L",
 "H",
@@ -1061,7 +1068,7 @@
 [
 "A8",
 "Close sector-specific regulatory gaps",
-"A",
+"PRO",
 "OG",
 "H",
 "M",
@@ -1072,7 +1079,7 @@
 [
 "B1",
 "Establish RoPA governance and complete the RoPA",
-"B",
+"PRO",
 "DCP",
 "H",
 "L",
@@ -1083,7 +1090,7 @@
 [
 "B3",
 "Establish the DPIA framework and conduct DPIAs",
-"B",
+"PRO",
 "DCP",
 "H",
 "M",
@@ -1094,7 +1101,7 @@
 [
 "B4",
 "Develop the data classification framework",
-"B",
+"POL",
 "RF",
 "M",
 "M",
@@ -1105,7 +1112,7 @@
 [
 "B5",
 "Develop the retention, destruction, anonymisation and minimisation framework",
-"B",
+"POL",
 "RF",
 "H",
 "M",
@@ -1116,7 +1123,7 @@
 [
 "B6",
 "Establish the personal data breach response framework",
-"B",
+"PRO",
 "RF",
 "H",
 "L",
@@ -1127,7 +1134,7 @@
 [
 "B7",
 "Develop data collection, use and special processing rules",
-"B",
+"POL",
 "RF",
 "M",
 "L",
@@ -1138,7 +1145,7 @@
 [
 "B8",
 "Update privacy notices and contact transparency",
-"B",
+"POL",
 "RF",
 "H",
 "L",
@@ -1149,7 +1156,7 @@
 [
 "C1",
 "Operationalise the lawful basis, consent and disclosure framework",
-"C",
+"PRO",
 "TS",
 "H",
 "M",
@@ -1160,7 +1167,7 @@
 [
 "C2",
 "Review and update technical measures on the platform",
-"C",
+"SYS",
 "TS",
 "H",
 "H",
@@ -1171,7 +1178,7 @@
 [
 "C3",
 "Formalise personal data security controls",
-"C",
+"SYS",
 "TS",
 "H",
 "M",
@@ -1182,7 +1189,7 @@
 [
 "C4",
 "Address cross-border transfer compliance gaps",
-"C",
+"PRO",
 "DCP",
 "H",
 "M",
@@ -1193,7 +1200,7 @@
 [
 "C5",
 "Address processor and third-party compliance gaps",
-"C",
+"PRO",
 "DCP",
 "H",
 "M",
@@ -1204,7 +1211,7 @@
 [
 "C6",
 "Design data architecture and models",
-"C",
+"SYS",
 "TS",
 "L",
 "H",
@@ -1215,7 +1222,7 @@
 [
 "C7",
 "Implement analytics use cases and monitor KPIs",
-"C",
+"SYS",
 "TS",
 "L",
 "M",
@@ -1226,7 +1233,7 @@
 [
 "C8",
 "Implement the data catalogue",
-"C",
+"SYS",
 "TS",
 "M",
 "H",
@@ -1237,7 +1244,7 @@
 [
 "C9",
 "Implement data quality tooling, processes and workflows",
-"C",
+"SYS",
 "TS",
 "M",
 "H",
@@ -1248,7 +1255,7 @@
 [
 "C10",
 "Develop the master data plan, hub and KPIs",
-"C",
+"SYS",
 "TS",
 "L",
 "H",
@@ -1259,7 +1266,7 @@
 [
 "C11",
 "Establish AI governance and automated decision controls",
-"C",
+"PRO",
 "TS",
 "M",
 "M",
@@ -1270,7 +1277,7 @@
 [
 "D1",
 "Update call centre scripts",
-"D",
+"LRN",
 "KT",
 "M",
 "L",
@@ -1281,7 +1288,7 @@
 [
 "D2",
 "Operationalise data subject rights handling",
-"D",
+"PRO",
 "KT",
 "H",
 "M",
@@ -1292,7 +1299,7 @@
 [
 "D3",
 "Perform official document inventory and disposal",
-"D",
+"PRO",
 "KT",
 "M",
 "L",
@@ -1303,7 +1310,7 @@
 [
 "D4",
 "Develop the document management plan and policy",
-"D",
+"POL",
 "KT",
 "L",
 "M",
@@ -1314,7 +1321,7 @@
 [
 "D5",
 "Deliver data management and data protection training",
-"D",
+"LRN",
 "KT",
 "H",
 "L",

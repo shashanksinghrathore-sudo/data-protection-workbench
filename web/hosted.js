@@ -55,7 +55,7 @@
     if (rerender) await loadEvidence(true);
     sessionStorage.setItem("dpw.org", a.orgId);
     history.replaceState(null, "", "?a=" + a.id + location.hash);
-    if (rerender) { S = migrateState(a.state); H.current = S; window.upReset && upReset(); go("2.3"); }
+    if (rerender) { S = migrateState(a.state); H.current = S; window.upReset && upReset(); go(isClient() ? "1.1" : "2.3"); }
     renderHostBar();
   }
 
@@ -76,11 +76,11 @@
         if (!H.id) {
           if (!H.orgId) { setStatus("Not saved: no organisation"); toast("Ask an administrator to give you access to an organisation."); return; }
           const a = (await api("POST", "/api/assessments", { orgId: H.orgId, name, state: st, gaps: gapsNow() })).assessment;
-          H.id = a.id; H.version = a.version; takeReasons(a.evOk);
+          H.id = a.id; H.version = a.version; takeReasons(a.evOk, a.wp);
           history.replaceState(null, "", "?a=" + a.id + location.hash);
         } else {
           const a = (await api("PUT", "/api/assessments/" + H.id, { version: H.version, name, state: st, gaps: gapsNow() })).assessment;
-          H.version = a.version; takeReasons(a.evOk);
+          H.version = a.version; takeReasons(a.evOk, a.wp);
         }
         setStatus("Saved");
       } catch (e) {
@@ -91,7 +91,9 @@
     await H.saving; H.saving = null;
   }
   // The server records who accepted a rating without a file, and when. Take its version of each reason.
-  function takeReasons(ok) {
+  function takeReasons(ok, wp) {
+    // Who approved and released a document is also recorded by the server.
+    (wp || []).forEach((w) => { const m = (S.wp || []).find((x) => x.id === w.id); if (!m) return; if (m.legal && w.legal && m.legal.key === w.legal.key) m.legal = w.legal; else if (m.legal && !w.legal && ACC.mark(m.doc) === ACC.mark(w.doc)) delete m.legal; if (m.rel) { if (w.rel) m.rel = w.rel; else delete m.rel; } });
     if (!ok || !S.evOk) return;
     for (const k of Object.keys(S.evOk)) if (ok[k] && ok[k].reason === S.evOk[k].reason) S.evOk[k] = ok[k];
   }
@@ -168,7 +170,7 @@
     try {
       const list = (await api("GET", "/api/assessments" + (H.orgId ? "?org=" + H.orgId : ""))).assessments;
       const canDelete = ["platform_admin", "consultant", "client_admin"].includes(H.me.role);
-      el.innerHTML = list.length ? list.map((x) => `<div class="srow"><div><b>${esc(x.name)}</b>${x.id === H.id ? " (open)" : ""}<br><span>${x.gaps} gaps · ${esc(x.orgName || "")} · updated ${new Date(x.updatedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}${x.updatedBy ? " by " + esc(x.updatedBy) : ""}</span></div><div class="acts"><button class="btn sm" data-act="open" data-id="${x.id}" type="button">Open</button><button class="btn sm" data-act="copy" data-id="${x.id}" type="button" title="Start a new assessment from a copy of this one, for a reassessment">Copy for reassessment</button>${canDelete ? `<button class="btn sm" data-act="del" data-id="${x.id}" type="button">Archive</button>` : ""}</div></div>`).join("") : '<p class="sub">No assessments for this organisation yet. Start one with New assessment.</p>';
+      el.innerHTML = list.length ? list.map((x) => `<div class="srow"><div><b>${esc(x.name)}</b>${x.id === H.id ? " (open)" : ""}<br><span>${x.gaps == null ? "" : x.gaps + " gaps · "}${esc(x.orgName || "")} · updated ${new Date(x.updatedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}${x.updatedBy ? " by " + esc(x.updatedBy) : ""}</span></div><div class="acts"><button class="btn sm" data-act="open" data-id="${x.id}" type="button">Open</button><button class="btn sm" data-act="copy" data-id="${x.id}" type="button" title="Start a new assessment from a copy of this one, for a reassessment">Copy for reassessment</button>${canDelete ? `<button class="btn sm" data-act="del" data-id="${x.id}" type="button">Archive</button>` : ""}</div></div>`).join("") : '<p class="sub">No assessments for this organisation yet. Start one with New assessment.</p>';
     } catch (e) { el.innerHTML = `<p class="sub">${esc(e.message)}</p>`; }
   }
 
@@ -181,6 +183,7 @@
         const src = (await api("GET", "/api/assessments/" + b.dataset.id)).assessment;
         const name = (src.name + " (reassessment " + new Date().toLocaleDateString("en-GB", { month: "short", year: "numeric" }) + ")").slice(0, 200);
         const st = src.state;
+        (st.wp || []).forEach((w) => { delete w.self; delete w.ai; delete w.asked; delete w.legal; delete w.rel; }); st.cdocs = {}; st.regOk = null;
         st.evOk = {}; // a consultant's reason belongs to the assessment it was given for
         const a = (await api("POST", "/api/assessments", { orgId: src.orgId, name, state: st, gaps: src.gaps })).assessment;
         await openAssessment(a.id, true); document.querySelector("#saved-panel").hidden = true;
@@ -313,7 +316,7 @@
     if (!H.evidenceOn || (S && S.example)) return;
     if (!H.ev) { loadEvidence().then(() => { if (H.ev) injectEvidence(); }); return; }
     document.querySelectorAll(".dpw-ev").forEach((el) => el.remove());
-    // Steps 2.1 and 2.2 and the AI assessment: a slot wherever a compliant rating needs evidence.
+    // Steps 2.2 and 2.2 and the AI assessment: a slot wherever a compliant rating needs evidence.
     document.querySelectorAll("[data-supw]").forEach((el) => { const k = el.dataset.supw, i = k.indexOf(":"); el.insertAdjacentHTML("beforeend", evWidget(k.slice(0, i), k.slice(i + 1))); });
     // Step 2.3: ask for everything that is claimed. Step 1.2: ask for every document still outstanding.
     if (canAsk()) {
@@ -357,7 +360,7 @@
     btn.disabled = false;
   }
   async function injectTracker(refresh) {
-    if (!["3.2", "3.3"].includes(ui.step)) return;
+    if (isClient() || ui.step !== "3.2") return;
     const main = document.getElementById("main");
     let box = document.getElementById("dpw-track");
     if (!box) {

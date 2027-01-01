@@ -1,5 +1,24 @@
 # Test report: release 0.3
 
+## Release 0.5, 1 January 2027
+
+Fictional organisations only ("Dune Clinic (UAT)", "Dune Pay (UAT)", "Meridian Fintech (UAT)").
+
+| Suite | Result |
+|---|---|
+| Journey through all four phases, both versions, file exchange, exports, phone width (`node qa/journey/run.mjs`) | 24 of 24 |
+| Country content: articles, transfer routes, flows, wording check (`node qa/project/run.mjs`) | 9 of 9 |
+| Toolkit (`node qa/toolkit/run.mjs`) | 11 of 11 |
+| Sample-firm scenarios | 100 of 100 |
+| Server tests, including what each version may see, change, approve and release | 89 of 89 |
+| Acceptance suites, signed in as each role | 48 and 23, all passed |
+
+Found and fixed: the client's questionnaire file carried internal ratings; several of our own policy drafts failed our own clause check;
+clipped buttons in steps 1.3 and 1.4; and an older fault where permanently deleting a client could fail, depending on the order in which
+the database clears linked records.
+
+Not tested: AI review and redrafting with a live key.
+
 ## Release 0.4, 1 January 2027
 
 Run on a fictional fitness app, "Dune Fit (UAT)".

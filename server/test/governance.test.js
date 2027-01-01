@@ -197,6 +197,11 @@ describe("organisation deletion at the end of the contract", () => {
     const keys = (await pool.query("SELECT storage_key FROM evidence_files WHERE org_id = $1", [orgA])).rows.map((x) => x.storage_key);
     assert.ok(keys.length > 0);
     const admin = await signedIn("admin@intellect.test");
+    // PostgreSQL runs cascades in trigger-name order, which depends on object numbers. Force the order that used to fail:
+    // the audit trail's link to the organisation is cleared first, and the users go last.
+    await pool.query(`DO $$ BEGIN SET LOCAL allow_system_table_mods = on; UPDATE pg_trigger SET tgname = 'RI_ConstraintTrigger_a_zz' WHERE tgconstraint =
+      (SELECT oid FROM pg_constraint WHERE conname = 'users_org_id_fkey') AND tgrelid = 'organisations'::regclass AND tgtype & 8 = 8; END $$`);
+    await pool.query("ALTER TABLE organisations SET (fillfactor = 100)"); // makes open connections reload the order
     const r = await admin.del("/api/orgs/" + orgA, { confirm: "Org A" });
     assert.equal(r.status, 200, r.text);
     assert.equal(r.body.certificate.organisationId, orgA);
