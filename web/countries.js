@@ -77,6 +77,8 @@ const XNATC = { CH: [["ctry", "Each destination country named in the privacy not
 /* ---------- National questions ----------
    [id, country or countries, area, core question it supports, when, statement, rule, priority] */
 const hq = (k, ...v) => (q) => (q[k] || []).some((x) => v.includes(x)), any = (...f) => (q, F) => f.some((x) => x(q, F)), fl = (k) => (q, F) => !!F[k], yesQ = () => true;
+// What US questions rest on when California's act is ruled out in step 1.1. An empty text drops the question.
+const USNOCA = { collect: "", optout: "Most state privacy laws give a right to opt out of sale and targeted advertising", gpc: "Several state privacy laws", limit: "Most state privacy laws ask for opt-in consent", risk: "Several state privacy laws", coppa: "COPPA Rule, 16 CFR Part 312" };
 const QNAT = [
   ["who", "US", 1, "1.0", yesQ, "The organisation has checked which state privacy laws apply to it, by income, number of residents and share of income from selling data.", "Each state sets its own thresholds. California's law covers staff and business contacts too", "H"],
   ["collect", "US", 2, "2.0", yesQ, "People see a notice when data is collected. It lists the types of data, the purposes, how long each is kept and whether it is sold or shared.", "CCPA § 1798.100 and 11 CCR § 7012", "H"],
