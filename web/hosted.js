@@ -35,6 +35,8 @@
   window.DPW_READY = (async function () {
     const me = await api("GET", "/api/auth/me");
     H.me = me.user; H.region = me.region; H.aiConfigured = me.ai; H.evidenceOn = !!me.evidence;
+    // Step 1.5: the server opens the client's public page, because a browser may not read another site.
+    if (me.siteCheck && ["platform_admin", "consultant"].includes(me.user.role)) H.siteCheck = (url) => api("POST", "/api/site-check", { orgId: H.orgId, url, agreed: true });
     H.canApprove = !!me.user.canApprove;
     H.orgs = (await api("GET", "/api/orgs")).orgs;
     H.orgId = (H.me.org && H.me.org.id) || (sessionStorage.getItem("dpw.org") || "") || (H.orgs[0] && H.orgs[0].id) || null;
@@ -184,6 +186,8 @@
         const name = (src.name + " (reassessment " + new Date().toLocaleDateString("en-GB", { month: "short", year: "numeric" }) + ")").slice(0, 200);
         const st = src.state;
         (st.wp || []).forEach((w) => { delete w.self; delete w.ai; delete w.asked; delete w.legal; delete w.rel; }); st.cdocs = {}; st.regOk = null;
+        st.ut = {}; st.utAuto = []; st.sysReq = {}; st.sysA = {}; // a reassessment tests the product again
+        Object.entries(st.chg || {}).forEach(([k, v]) => (k === "own" ? v : [v]).forEach((x) => { delete x.dec; delete x.shots; delete x.ev; }));
         st.evOk = {}; // a consultant's reason belongs to the assessment it was given for
         const a = (await api("POST", "/api/assessments", { orgId: src.orgId, name, state: st, gaps: src.gaps })).assessment;
         await openAssessment(a.id, true); document.querySelector("#saved-panel").hidden = true;

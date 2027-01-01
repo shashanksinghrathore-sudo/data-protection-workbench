@@ -1057,3 +1057,46 @@ Already chosen as established|اختيرت سابقاً كمقر للجهة
 Not in the Atlas yet.|ليست في الأطلس بعد.
 GDPR applies. National law not in the Atlas yet.|تنطبق اللائحة العامة لحماية البيانات. النظام الوطني ليس في الأطلس بعد.
 Nothing matches. Try another spelling.|لا توجد نتائج. جرّب تهجئة أخرى.
+Website and app test|اختبار الموقع والتطبيق
+Website and app|الموقع والتطبيق
+System and app updates|تحديثات الأنظمة والتطبيقات
+System updates|تحديثات الأنظمة
+App and system updates|تحديثات التطبيقات والأنظمة
+Websites and apps|المواقع والتطبيقات
+Add a link|إضافة رابط
+Open link|فتح الرابط
+Website or web app|موقع أو تطبيق ويب
+iPhone or iPad app|تطبيق آيفون أو آيباد
+Android app|تطبيق أندرويد
+Other system people use|نظام آخر يستخدمه الأفراد
+Name and version|الاسم والإصدار
+How to get a test account|كيفية الحصول على حساب تجريبي
+The organisation has no website, app or portal that collects personal data|ليس لدى الجهة موقع أو تطبيق أو بوابة تجمع بيانات شخصية
+Add the links to your websites and apps, and agree to the test.|أضف روابط مواقعك وتطبيقاتك ووافق على الاختبار.
+No link added yet.|لم يُضف أي رابط بعد.
+User test|اختبار المستخدم
+Check files automatically|فحص الملفات آليًا
+Choose files|اختيار الملفات
+Pass|ناجح
+Partly|جزئي
+Fail|غير ناجح
+Not tested|لم يُختبر
+Privacy policy and notice|سياسة الخصوصية والإشعار
+Consent and cookies|الموافقة وملفات تعريف الارتباط
+Sign-up and data collected|التسجيل والبيانات المجموعة
+App permissions and store page|أذونات التطبيق وصفحة المتجر
+Rights and account deletion|الحقوق وحذف الحساب
+Updates that close gaps|التحديثات التي تسد الفجوات
+Log and page checks|فحص السجلات والصفحات
+Add screenshot|إضافة لقطة شاشة
+Add screenshot of the new screen|إضافة لقطة للشاشة الجديدة
+Accept the update|قبول التحديث
+Update accepted|تم قبول التحديث
+Ready to review|جاهز للمراجعة
+What you changed|ما الذي غيّرته
+Release number, log file name or link|رقم الإصدار أو اسم ملف السجل أو الرابط
+The change is live and ready to check|التغيير مفعّل وجاهز للفحص
+How it will be checked:|كيفية الفحص:
+Nothing to change yet.|لا يوجد ما يجب تغييره بعد.
+Accept the suggested ratings|قبول التقييمات المقترحة
+Contracts, registrations and training|العقود والتسجيلات والتدريب

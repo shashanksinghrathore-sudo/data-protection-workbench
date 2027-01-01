@@ -100,6 +100,14 @@ telehealth document has expired, article lists exist for Saudi Arabia only, and 
 - **Compliance map**: eight stages that adapt to the entity and take their status from the assessment.
 - Not done: the templates and registration steps are in English only, and no lawyer has reviewed them.
 
+## 0.5.2: website and app test, system updates
+
+- **Website and app test** (step 1.5): links and agreement from the client, 32 checks in ten topics that follow the product and the scope,
+  file checks for saved pages, recordings and logs, and an optional page check from the server. Problems become gaps in step 2.3.
+- **System and app updates** (step 4.5): each change with its rule, the request to the client, the client's proof, a new test and a
+  decision. A test gap closes only after the new test passes. Review and release moved to step 4.6.
+- Not done: automatic testing of installed apps or of pages behind a sign-in, and a browser on the server that runs page scripts.
+
 ## 0.4: ready for a pilot client
 - Invitation emails with one-time links; password reset by email; due-date reminders by email
 - Object-storage driver for evidence

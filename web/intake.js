@@ -255,6 +255,6 @@ globalThis.DPW_IN = (() => {
   }
   /* The four groups initiatives are delivered in, and the Phase 4 module that produces the work. */
   const GROUPS = [["POL", "Policies", "Governance, policies, notices and rules"], ["SYS", "Systems and technology", "Controls, platforms, data architecture and tools"], ["PRO", "Processes", "How people run the record, assessments, requests, breaches, vendors and transfers"], ["LRN", "Learning", "Training, scripts and awareness"]];
-  const GO = { A1: "4.4", A4: "4.4", A8: "4.4", A2: "4.1", B1: "1.4", B3: "4.2", B4: "4.1", B5: "4.1", B6: "4.1", B7: "4.1", B8: "4.1", C1: "4.1", C4: "4.3", C5: "4.3", C11: "4.3", C2: "4.4", C3: "4.4", D1: "4.4", D2: "4.1", D4: "4.1", D5: "4.4" };
+  const GO = { A1: "4.4", A4: "4.4", A8: "4.4", A2: "4.1", B1: "1.4", B3: "4.2", B4: "4.1", B5: "4.1", B6: "4.1", B7: "4.1", B8: "4.1", C1: "4.1", C4: "4.3", C5: "4.3", C11: "4.3", C2: "4.5", C3: "4.5", D1: "4.4", D2: "4.1", D4: "4.1", D5: "4.4" };
   return { LEGAL, ACTS, SUBJ, DATA, SENS, SYS, VEND, VOL, YNN, flags, RL, SCRM, fits, CLAUSES, FT, fileType, AREAF, check, GROUPS, GO };
 })();

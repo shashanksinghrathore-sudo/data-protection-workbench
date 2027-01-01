@@ -35,6 +35,13 @@
 "short": "RoPA",
 "do": "Start from a sample RoPA for the sector, departments and activities. Edit it here, or download it, have departments complete it and upload it again.",
 "produce": "RoPA for the organisation, with blanks marked."
+},
+{
+"id": "1.5",
+"title": "Website and app test",
+"short": "Website and app",
+"do": "Add the links to the websites and apps, then test them as a normal user: privacy policy, consent, sign-up, permissions, requests, deletion and security. Problems become gaps in step 2.3.",
+"produce": "Test results with what was seen, and the gaps they show."
 }
 ]
 },
@@ -125,13 +132,20 @@
 },
 {
 "id": "4.4",
-"title": "Contracts, systems and training",
+"title": "Contracts, registrations and training",
 "short": "Other work",
-"do": "Prepare vendor terms, system changes, registrations, the officer appointment and training.",
-"produce": "Contracts, change list, registration file and training material."
+"do": "Prepare vendor terms, registrations, the officer appointment and training.",
+"produce": "Contracts, registration file and training material."
 },
 {
 "id": "4.5",
+"title": "System and app updates",
+"short": "System updates",
+"do": "Review each change to screens, consent, logs and other systems that closes a gap. Look at the proof, test again, then accept it or send it back.",
+"produce": "Accepted updates with proof, and a review report."
+},
+{
+"id": "4.6",
 "title": "Review and release",
 "short": "Review",
 "do": "Run the self-review, get a legal expert's decision, then release the document to the client.",

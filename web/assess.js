@@ -4,7 +4,7 @@
 const IN = globalThis.DPW_IN, ACC = globalThis.DPW_ACCESS;
 // The client version: a client account in the hosted app, or the separate client page on claude.ai.
 const isClient = () => !!(window.DPW_CLIENT || (window.DPW && DPW.me && !["platform_admin", "consultant"].includes(DPW.me.role)));
-const CLIENT_STEPS = ["0", "1.1", "1.2", "1.4", "2.1", "C.docs"], CLIENT_VIEWS = [...CLIENT_STEPS, "R.lib"];
+const CLIENT_STEPS = ["0", "1.1", "1.2", "1.4", "1.5", "2.1", "C.docs", "C.sys"], CLIENT_VIEWS = [...CLIENT_STEPS, "R.lib"];
 const asQ = () => (S.profile.q = S.profile.q || {});
 const today = () => new Date().toISOString().slice(0, 10);
 const nm = (l, v) => (l.find((x) => x[0] === v) || [, ""])[1];
@@ -88,7 +88,7 @@ const L_watch = (j) => L.watch.filter((x) => x.j === j).map((x) => `<div class="
 const QA = [["", "Choose"], ["y", "Yes"], ["p", "Partly"], ["n", "No"], ["ns", "Not sure"], ["na", "Does not apply"]], QST = { y: "C", p: "P", n: "N", na: "NA" };
 const qaNorm = (v) => { const t = String(v || "").trim().toLowerCase(); return !t ? "" : /^not sure|don.?t know|unsure/.test(t) ? "ns" : /^(n\/?a\b|does not apply|not applicable)/.test(t) ? "na" : /^(partl|partial|in progress)/.test(t) ? "p" : /^(y(es)?\b|compliant|in place)/.test(t) ? "y" : /^(no\b|n$|non)/.test(t) ? "n" : ""; };
 const dpqItems = () => X.pdpl.flatMap((x) => x.a.checks.map((t, i) => ({ k: x.a.n + "." + i, ref: x.a.n + "." + (i + 1), n: x.a.n, area: x.a.area, t })));
-const dpqSug = (k) => QST[((S.dpq || {})[k] || {}).a] || "";
+const dpqSug = (k) => { const q = QST[((S.dpq || {})[k] || {}).a] || "", u = utSug(k); return u && q !== "N" ? u : q; }; // a failed user test outweighs a "yes" in the questionnaire
 const dpqDone = () => { const l = dpqItems(); return [l.filter((x) => ((S.dpq || {})[x.k] || {}).a).length, l.length]; };
 function dpqPanel() {
   return `<div class="panel"><div class="ph2"><div><h3>Data protection questionnaire</h3><p class="sub">For each statement, choose whether it is true today. Choose "Not sure" rather than guess. Add a note with the document or person that can confirm it.</p></div></div>
@@ -186,11 +186,12 @@ function openAuto() {
   locRows().forEach((r) => { const m = locGaps(r); if (m.length) o.push({ g: "org", id: "loc:" + r.id, tab: "loc", t: `Data flow to ${r.to ? cName(r.to) : "a country not named"}`, d: "Missing " + m.join(", "), go: "1.1" }); });
   dpqItems().forEach((x) => { const a = ((S.dpq || {})[x.k] || {}).a; if (!a || a === "ns") o.push({ g: "dpq", id: "dpq:" + x.ref, t: x.t, d: x.area + (a ? " · answered: not sure" : ""), go: "1.2" }); });
   rfiIdx().forEach((i) => { const r = S.rfi[i] || {}; if (r.status !== "Received" && r.status !== "Not available" && r.avail !== "No") o.push({ g: "rfi", id: "doc:" + (i + 1), t: M.rfi[i], d: r.avail === "Yes" ? "Said to exist, file not received" : "Not received", go: "1.2" }); });
+  if (!alGet().none) { if (!alList().some((x) => alUrl(x.url))) o.push({ g: "app", id: "app:link", t: "Links to the websites and apps", d: "No link given", go: "1.5" }); else if (!alGet().ok) o.push({ g: "app", id: "app:ok", t: "Agreement to test the websites and apps", d: "Not given", go: "1.5" }); }
   const vis = ropaVis().filter((c) => !["comments", "joint", "rep", "xsafe", "pctl", "pcat", "permit", "dpiaref", "notif", "breachlog"].includes(c[0]));
   S.ropa.forEach((r) => { const m = vis.filter((c) => placeholder(r[c[0]]) && !(c[0] === "xdest" && !yes(r.transfer))).map((c) => c[1]); if (m.length || r.sug) o.push({ g: "ropa", id: "ropa:" + r.id, t: r.activity || "Unnamed activity", d: `${r.dept}: ${r.sug ? "suggested row, to confirm. " : ""}${m.length ? "Missing " + m.slice(0, 5).join(", ").toLowerCase() + (m.length > 5 ? ` and ${m.length - 5} more` : "") : ""}`, go: "1.4" }); });
   return o;
 }
-const OG = [["org", "About the organisation"], ["dpq", "Data protection questions"], ["rfi", "Documents and files"], ["ropa", "RoPA rows to complete"]];
+const OG = [["org", "About the organisation"], ["dpq", "Data protection questions"], ["rfi", "Documents and files"], ["ropa", "RoPA rows to complete"], ["app", "Website and app"]];
 const qaState = (x) => (x.ok ? ["ok", "Closed"] : !x.sent ? ["", "Draft"] : x.back && !((S.qaA || {})[x.id] || {}).n ? ["s", "Sent back"] : ((S.qaA || {})[x.id] || {}).a ? ["a", "Answered"] : ["f", "Waiting for the client"]);
 function view21() {
   const l = openAuto(), cl = isClient(), Q = S.qa || [];

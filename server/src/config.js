@@ -22,6 +22,8 @@ export function loadConfig(overrides = {}) {
     termsVersion: env.TERMS_VERSION || "2026-12-28",
     // Audit entries are kept this many days, then deleted (docs/legal/RETENTION_SCHEDULE.md).
     auditRetentionDays: Number(env.AUDIT_RETENTION_DAYS || 730),
+    // Lets intellect& staff open a client's public web page from step 1.5. Off by default: it needs outgoing internet access.
+    siteCheck: env.SITE_CHECK === "true",
     trustProxy: env.TRUST_PROXY || "loopback",
     ai: {
       // AI document reading is off unless a provider key is configured AND the organisation allows it.

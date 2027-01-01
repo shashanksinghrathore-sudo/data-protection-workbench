@@ -40,7 +40,7 @@ await T("Flows: one for each destination, no duplicates, partners follow", async
   await p.evaluate(() => { ui.sub["4.4"] = "ct"; go("4.4"); }); await p.click("#b-pt-flows"); ok((await p.evaluate(() => S.partners.length)) === 1, "partners"); await shot("partners");
 });
 await T("Change list follows the scope", async () => {
-  await p.evaluate(() => { ui.sub["4.4"] = "ap"; go("4.4"); }); await shot("changes"); const r = await p.evaluate(() => [chgList().map((x) => x.id), chgList().every((x) => x.rule && x.test)]); ok(r[0].includes("guardian") && r[0].includes("notmed") && r[1], r[0].join()); return r[0].length + " changes";
+  await p.evaluate(() => { go("4.5"); }); await shot("changes"); const r = await p.evaluate(() => [chgList().map((x) => x.id), chgList().every((x) => x.rule && x.test)]); ok(r[0].includes("guardian") && r[0].includes("notmed") && r[1], r[0].join()); return r[0].length + " changes";
 });
 await T("Officer rule and wording check, in English and Arabic", async () => {
   const r = await p.evaluate(() => { S.proj.dpo = { pub: "No", mon: "No" }; const a = dpoNeed()[0]; S.proj.dpo.sens = "Yes"; const b = dpoNeed()[0]; const h = (t) => claimHits(t).length; return { a, b, bad: ["Corrects muscle imbalances", "Relieves back pain", "Treats injury", "يعالج آلام الظهر", "يمنع الإصابات"].map(h), good: ["Build strength and balance with a weekly plan.", "برنامج لياقة عام لبناء القوة"].map(h), st: claimStmt("Not intended for medical purposes. هذا المنتج غير مخصص للأغراض الطبية.") }; });
@@ -48,7 +48,7 @@ await T("Officer rule and wording check, in English and Arabic", async () => {
 });
 await T("Project file: round trip, and a hostile file is made harmless", async () => {
   const r = await p.evaluate(() => { S.evOk = { "area:1": { reason: "trusted by me", by: "x" } }; const t = JSON.stringify({ kind: "dpw-project", state: S }); const a = pjLoad(t); const same = a.ropa.length === S.ropa.length && a.flows[0].tra.a === S.flows[0].tra.a && a.profile.name === S.profile.name; const e = JSON.parse(t); e.state.ropa[0].id = '"><img src=x onerror=window.pwn=1>'; e.state.partners[0].name = "<script>window.pwn=1</scr" + "ipt>"; e.state.profile.juris["ZZ<b>"] = "est"; let refused = 0; const tr = (x) => { try { pjLoad(JSON.stringify(x)); } catch { refused++; } }; tr(e); delete e.state.profile.juris["ZZ<b>"]; const h = pjLoad(JSON.stringify(e)); tr({}); tr({ kind: "dpw-project", state: { v: 1 } }); tr([]); return { same, ok: Object.keys(a.evOk).length, refused, id: h.ropa[0].id, h: JSON.stringify(h) }; });
-  ok(r.same && r.ok === 0 && r.refused === 4, JSON.stringify(r).slice(0, 200)); await p.evaluate((h) => { S = JSON.parse(h); changed(); for (const v of ["1.4", "4.3", "4.2", "4.4", "4.5", "2.3"]) go(v); }, r.h); ok(!(await p.evaluate(() => window.pwn)), "script ran");
+  ok(r.same && r.ok === 0 && r.refused === 4, JSON.stringify(r).slice(0, 200)); await p.evaluate((h) => { S = JSON.parse(h); changed(); for (const v of ["1.4", "4.3", "4.2", "4.4", "4.5", "4.6", "1.5", "2.3"]) go(v); }, r.h); ok(!(await p.evaluate(() => window.pwn)), "script ran");
   
 });
 await T("Outside Saudi Arabia, and with an old saved assessment", async () => {

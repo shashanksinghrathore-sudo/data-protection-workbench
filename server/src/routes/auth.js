@@ -184,7 +184,7 @@ export function authRoutes(pool, cfg, { oidc, box } = {}) {
   });
 
   r.get("/me", requireUser, (req, res) => {
-    res.json({ user: publicUser(req.user), region: cfg.dataRegion, ai: cfg.ai.enabled, evidence: !!cfg.evidenceOn,
+    res.json({ user: publicUser(req.user), region: cfg.dataRegion, ai: cfg.ai.enabled, evidence: !!cfg.evidenceOn, siteCheck: !!cfg.siteCheck,
       termsVersion: cfg.termsVersion, termsAccepted: !!req.user.terms_ok,
       mfaSetupRequired: !!req.user.mfa_missing, mfaAvailable: !!box });
   });

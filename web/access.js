@@ -4,7 +4,7 @@
 globalThis.DPW_ACCESS = (() => {
   const obj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {}), arr = (v) => (Array.isArray(v) ? v : []);
   // What a client account writes. Everything else in the assessment is intellect&'s.
-  const WRITE = ["profile", "dpq", "rfi", "survey", "ropa", "rt", "collect", "qaA", "cdocs", "visited"];
+  const WRITE = ["profile", "dpq", "rfi", "survey", "ropa", "rt", "collect", "qaA", "cdocs", "visited", "applinks", "sysA"];
   const copy = (v) => JSON.parse(JSON.stringify(v));
   // Key order must not matter: the database reorders the keys of stored objects.
   const canon = (v) => (Array.isArray(v) ? "[" + v.map(canon).join(",") + "]" : v && typeof v === "object" ? "{" + Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => JSON.stringify(k) + ":" + canon(v[k])).join(",") + "}" : JSON.stringify(v ?? null));
@@ -19,6 +19,7 @@ globalThis.DPW_ACCESS = (() => {
     for (const k of [...WRITE, "v", "example", "basis"]) if (s[k] !== undefined) o[k] = copy(s[k]);
     o.files = copy(arr(s.files).filter((f) => obj(f).own !== "staff"));
     o.qa = copy(arr(s.qa).filter((q) => obj(q).sent)).map((q) => ({ id: q.id, q: q.q, kind: q.kind, due: q.due, sent: q.sent, ok: !!q.ok, back: q.back || "" }));
+    o.sysReq = {}; for (const [k, r] of Object.entries(obj(s.sysReq))) { const d = obj(obj(r).dec); o.sysReq[k] = { scr: r.scr, t: r.t, test: r.test, ask: r.ask || "", at: r.at, ...(d.at ? { dec: { ok: !!d.ok, at: d.at, note: d.note || "" } } : {}) }; }
     if (s.regOk) o.regOk = { by: s.regOk.by, at: s.regOk.at, sig: s.regOk.sig };
     o.wp = arr(s.wp).filter(released).map((w) => ({ id: w.id, kind: w.kind, tpl: w.tpl, title: w.title, doc: copy(w.doc), legal: { dec: "ok", h: w.legal.h, at: w.legal.at }, rel: { at: w.rel.at, by: w.rel.by, note: w.rel.note || "" } }));
     return o;
@@ -33,6 +34,8 @@ globalThis.DPW_ACCESS = (() => {
     const wasReleased = new Set(arr(prev.wp).filter(released).map((w) => w.id)), cd = {};
     for (const [k, v] of Object.entries(obj(o.cdocs))) if (wasReleased.has(k)) cd[k] = v;
     o.cdocs = cd;
+    const sa = {}; for (const [k, v] of Object.entries(obj(o.sysA))) if (Object.hasOwn(obj(prev.sysReq), k)) sa[k] = obj(v);
+    o.sysA = sa;
     return o;
   }
   /* Work products. Only an approver can record a legal approval, and only an approved, unchanged document can be released.
