@@ -58,7 +58,7 @@
 - **Organisation (1.1)** uses drop-downs for type, sector, countries, activities, data, systems and vendors, and lists the Atlas regulations
   that result, each with a reason and a decision. A person confirms the list.
 - **Data location and transfers (tab in 1.1)**: countries where data is hosted, backed up, seen from and sent to. Each country abroad becomes
-  a flow with a cross-border result. Flows feed the open items, the Excel questionnaire, the D1 report and the transfer assessment in step 4.3.
+  a flow with a cross-border result. Flows feed the open items, the Excel questionnaire, the D1 report and the transfer assessment in step 4.2.
   Adequacy is checked against the European Commission and gov.uk lists only (read 1 January 2027, `web/location.js`); other lists are not held.
 - **Questionnaire (1.2)** is answered in the tool or in Excel, with files. Files are matched to articles in step 1.3.
 - **Sample RoPA (1.4)** is suggested from sector, departments and activities. Each suggested row must be confirmed.

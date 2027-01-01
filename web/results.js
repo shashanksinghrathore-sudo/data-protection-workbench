@@ -1,9 +1,9 @@
-/* Step 1.4: the current-state review (questions, documents, files, logs). Step 2.1: what passes and what fails,
+/* Step 2.1: what passes and what fails,
    from the website and app test, the questionnaire, the files and the RoPA. Problems found here suggest ratings in step 2.2.
    Nothing here rates a requirement as compliant: a "yes" without evidence stays "said yes, no evidence".
    State: S.logs = the client's own recordings and logs, same shape as S.utAuto (client); S.ut, S.utAuto (intellect&). */
 const RST = { N: ["s", "Fail"], P: ["f", "Partly"], K: ["a", "Said yes, no evidence"], C: ["ok", "Pass"], U: ["", "Not checked"] };
-const RSO = ["N", "P", "K", "U", "C"], RSRC = [["app", "Website and app test"], ["q", "Questionnaire"], ["doc", "Documents and evidence"], ["ropa", "RoPA"]];
+const RSO = ["N", "P", "K", "U", "C"], RSRC = [["app", "Website and app test"], ["q", "Questionnaire"], ["doc", "Files and evidence"], ["ropa", "RoPA"]];
 
 /* A client account can write S.logs, so its shape is checked each time it is read. */
 const logsClean = (l) => (Array.isArray(l) ? l : []).filter((a) => a && typeof a === "object").slice(-30).map((a) => ({ id: String(a.id || ""), name: String(a.name || "File").slice(0, 160), kind: String(a.kind || "").slice(0, 60), at: String(a.at || "").slice(0, 10), own: "client", f: (Array.isArray(a.f) ? a.f : []).filter((x) => x && typeof x === "object").slice(0, 60).map((x) => ({ lv: Object.hasOwn(LVT, x.lv) ? x.lv : "info", ck: String(x.ck || ""), t: String(x.t || "").slice(0, 1500) })) }));
@@ -38,13 +38,15 @@ function ropaRows() {
 
 /* ---------- Files and documents ---------- */
 // The requirement that the wording of each type of document supports.
-const FCK = { notice: "2.0", hrnotice: "2.1", consent: "1.1", dsr: "3.0", retention: "6.1", brp: "9.0", dpa: "4.0", vendor: "4.1", aipol: "14.1" };
+const FCK = { policy: "8.2", notice: "2.0", hrnotice: "2.1", consent: "1.1", dsr: "3.0", retention: "6.1", brp: "9.0", dpa: "4.0", vendor: "4.1", aipol: "14.1", dpia: "10.1", sec: "8.1", org: "16.0", reg: "18.0", cert: "8.5" };
 function docRows() {
-  const out = [], got = new Set();
-  (S.files || []).forEach((f) => { const ck = fileCheck(f); if (!ck.length) return; got.add(f.type); const miss = ck.filter((c) => c.st !== "ok"), k = FCK[f.type];
-    out.push({ src: "doc", k, n: k ? +k.split(".")[0] : 8, t: `${nm(IN.FT, f.type)}: ${f.name}`, st: !miss.length ? "C" : ck.every((c) => c.st === "miss") ? "N" : "P", d: miss.length ? `Does not fully cover: ${listed(miss.map((c) => c.t.charAt(0).toLowerCase() + c.t.slice(1)), 10)}.` : `Has wording for all ${ck.length} required points. Read it to confirm.`, go: "1.4", tab: "up" }); });
-  rfiIdx().forEach((i) => { const r = S.rfi[i] || {}, no = r.avail === "No" || r.status === "Not available", rec = r.status === "Received", sup = evSup("rfi:" + (i + 1));
-    out.push({ src: "doc", t: M.rfi[i], st: no ? "N" : r.avail === "Partial" ? "P" : rec || sup ? "K" : r.avail === "Yes" ? "K" : "U", d: no ? "The organisation does not have it." : r.avail === "Partial" ? "Exists only in part." : rec || sup ? "Received. Nobody has recorded yet that it meets the requirement." : r.avail === "Yes" ? "Said to exist, file not received." : "Not received.", x: [r.doc, r.comment].filter(Boolean).join(". "), go: "1.4", tab: "rfi", lab: !no && (rec || sup) ? "Received, to read" : "" }); });
+  const out = [], low = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+  (S.files || []).forEach((f) => { const r = fileReport(f), k = FCK[f.type], must = r.facts.filter((x) => x.lv === "must"); if (!r.n && !r.facts.length) return; const miss = r.ck.filter((c) => c.st !== "ok"), rest = r.facts.filter((x) => x.lv !== "must");
+    out.push({ src: "doc", k: areaOn(+String(k).split(".")[0]) ? k : undefined, n: k ? +k.split(".")[0] : 8, t: `${nm(IN.FT, f.type) || "File"}: ${f.name}`, st: r.st, d: [miss.length ? `Does not fully cover: ${listed(miss.map((c) => low(c.t)), 10)}.` : r.n ? `Has wording for all ${r.n} required points. Read it to confirm.` : "", ...must.map((x) => x.m + "."), rest.length ? "To check: " + rest.map((x) => low(x.m)).join("; ") + "." : ""].filter(Boolean).join(" "), go: "1.4", tab: "chk" }); });
+  const want = new Map(); allNeed().filter((t) => !filesOf(t).length).forEach((t) => { if (!want.has(RFIT[t])) want.set(RFIT[t], t); });
+  rfiIdx().forEach((i) => { const r = S.rfi[i] || {}, ty = want.get(i); if (!ty && !r.avail && !r.status && !r.doc) return; const no = r.avail === "No" || r.status === "Not available", rec = r.status === "Received", sup = evSup("rfi:" + (i + 1)), k = no && ty && !FOPT.has(ty) && areaOn(+FCK[ty].split(".")[0]) ? FCK[ty] : undefined;
+    if (ty && FOPT.has(ty) && !r.avail && !r.status) return;
+    out.push({ src: "doc", k, n: k ? +k.split(".")[0] : 0, t: ty ? nm(IN.FT, ty) : M.rfi[i], st: no ? "N" : r.avail === "Partial" ? "P" : rec || sup || r.avail === "Yes" ? "K" : "U", d: no ? "The organisation does not have it." : r.avail === "Partial" ? "Exists only in part." : rec || sup ? "Received. Nobody has recorded yet that it meets the requirement." : r.avail === "Yes" ? "Said to exist, file not received." : "Not received.", x: [r.doc, r.comment].filter(Boolean).join(". "), go: "1.4", tab: ty ? "qf" : "rfi", lab: !no && (rec || sup) ? "Received, to read" : "" }); });
   return out;
 }
 
@@ -52,8 +54,8 @@ function docRows() {
 const survBad = () => { const o = {}; survLaw().forEach(([i, k]) => { const v = S.survey[i] || {}, st = suggestNdmo(v.r, v.e); if (st === "P" || st === "N") (o[k] = o[k] || []).push({ st, i, v }); }); return o; };
 function qRows() {
   const ok = {}, sup = (n) => (ok[n] = ok[n] ?? !!(evSup("area:" + n) || artFiles([n]).some((x) => x.st === "ok"))), law = Object.fromEntries(survLaw());
-  const A = dpqItems().filter((x) => !x.dec && dpqA(x.k) !== "na").map((x) => { const a = dpqA(x.k), st = { y: "K", p: "P", n: "N" }[a] || "U"; return { src: "q", k: x.part === "core" ? x.k : x.link, n: x.n, t: x.t, st: st === "K" && x.n && sup(x.n) ? "C" : st, d: [x.ref, a ? "Answered: " + nm(QA, a).toLowerCase() : "Not answered", ((S.dpq || {})[x.k] || {}).n].filter(Boolean).join(" · "), go: "1.2", tab: "dp" }; });
-  const B = survDoms().flatMap(([c, name, qs]) => qs.map((q, i) => { const key = c + "." + i, v = S.survey[key] || {}, s = suggestNdmo(v.r, v.e), k = law[key]; return { src: "q", k, n: k ? +k.split(".")[0] : 0, t: q, st: s === "C" ? "K" : s || (String(v.r || "").trim() ? "P" : "U"), lab: !s && String(v.r || "").trim() ? "Answer to read" : "", d: [name, v.r || "Not answered", v.e].filter(Boolean).join(" · "), go: "1.2", tab: "survey" }; }));
+  const A = dpqItems().filter((x) => !x.dec && dpqRaw(x.k) !== "na" && ((x.part === "sum" && (dpqRaw(x.k) || !x.cov.some(dpqRaw))) || x.own || (x.part !== "sum" && dpqRaw(x.k)))).map((x) => { const a = dpqRaw(x.k), st = x.inst && a === "n" ? "U" : { y: "K", p: "P", n: "N" }[a] || "U"; return { src: "q", k: x.part === "core" ? x.k : x.part === "sum" ? x.cov[0] : x.link, n: x.n, t: x.t, st: st === "K" && x.n && sup(x.n) ? "C" : st, d: [x.ref, a ? "Answered: " + nm(QA, a).toLowerCase() : "Not answered", ((S.dpq || {})[x.k] || {}).n].filter(Boolean).join(" · "), go: "1.4", tab: x.part === "sum" || x.own ? "qf" : "dp" }; });
+  const B = survDoms().flatMap(([c, name, qs]) => qs.map((q, i) => { if (!String((S.survey[c + "." + i] || {}).r || "").trim()) return null; const key = c + "." + i, v = S.survey[key] || {}, s = suggestNdmo(v.r, v.e), k = law[key]; return { src: "q", k, n: k ? +k.split(".")[0] : 0, t: q, st: s === "C" ? "K" : s || (String(v.r || "").trim() ? "P" : "U"), lab: !s && String(v.r || "").trim() ? "Answer to read" : "", d: [name, v.r || "Not answered", v.e].filter(Boolean).join(" · "), go: "1.4", tab: "survey" }; })).filter(Boolean);
   return [...A, ...B];
 }
 
@@ -69,26 +71,20 @@ const resCnt = (l) => { const o = { C: 0, K: 0, P: 0, N: 0, U: 0 }; l.forEach((x
 
 /* ---------- Into step 2.2 ---------- */
 // Worked out once for each time the assessment is calculated. Only problems are passed on: a clean record is not proof of compliance.
+/* The requirement behind each common regulator observation, by its place in the list. N where the observation says that nothing exists. */
+const OBSK = [["8.3"], ["16.0"], ["16.1"], ["3.0"], ["9.1", "N"], ["8.5", "N"], ["9.2"], ["3.0"], ["7.0"], ["10.0"], ["2.0"], ["8.2"], ["1.1"], ["6.1"], ["8.1"], ["17.0"], ["10.1", "N"], ["17.0"], ["4.2", "N"], ["8.1"], ["8.1"], ["8.1"], ["8.1"], ["8.1"], ["8.1"], ["2.2"], ["3.3", "N"], ["1.1"], ["6.2", "N"], ["8.2"], ["3.1"], ["8.4"], ["3.2", "N"], ["3.1"]];
 let resMemo = { x: null, m: {} };
 function resBad(k) {
   if (!X) return []; if (resMemo.x !== X) { const m = {}, put = (k, s, st, t) => { if (k) (m[k] = m[k] || []).push({ s, st, t }); };
     ropaRows().filter((r) => r.k && "PN".includes(r.st)).forEach((r) => put(r.k, "RoPA", r.st, r.d)); docRows().filter((r) => r.k && "PN".includes(r.st)).forEach((r) => put(r.k, "File", r.st, r.t + ". " + r.d));
-    Object.entries(survBad()).forEach(([k, l]) => l.forEach((x) => put(k, "Questionnaire", x.st, String(x.v.r).trim() + (x.v.e ? " · " + x.v.e : "")))); resMemo = { x: X, m }; }
+    Object.entries(survBad()).forEach(([k, l]) => l.forEach((x) => put(k, "Questionnaire", x.st, String(x.v.r).trim() + (x.v.e ? " · " + x.v.e : "")))); if (X.c.fw.obs) (S.sama || []).forEach((o, i) => { const z = OBSK[o.lib]; if (z) put(z[0], "Observation", z[1] || "P", `OBS ${i + 1}, ${M.sama[o.lib][1]}`); }); resMemo = { x: X, m }; }
   return resMemo.m[k] || [];
 }
 const resHint = (k) => resBad(k).map((x) => `<span class="resp">${x.s}: ${esc(cutAt(x.t, 320))}</span>`).join("");
 // Combines the questionnaire's suggestion with what the record and the files show. A "yes" that they contradict becomes "partly".
 const resSug = (k, s) => { const b = resBad(k); if (!b.length || s === "N" || s === "NA") return s; return !s && b.some((x) => x.st === "N") ? "N" : "P"; };
 // When a suggested rating is accepted, the finding behind it goes into the observation, so the gap report can show it.
-function resObs(k) { const n = k.split(".")[0], b = resBad(k); if (!b.length) return; const l = b.map((x) => `${n}.${+k.split(".")[1] + 1}: ${x.t} (${x.s})`).filter((t) => !(S.pdplObs[n] || "").includes(t)); if (l.length) S.pdplObs[n] = [S.pdplObs[n], ...l].filter(Boolean).join("\n"); }
-
-/* ---------- 1.4 Current-state review ---------- */
-function view14() {
-  const cl = isClient(), rf = rfiIdx(), sub = ["ask", "rfi", "up", "log"].includes(ui.sub["1.4"]) ? ui.sub["1.4"] : "ask", nL = cl ? logsClean(S.logs).length : autoAll().length;
-  const tab = (v, l, n) => `<button type="button" data-sub="1.4" data-v="${v}" aria-pressed="${sub === v}">${l}<small>${n}</small></button>`;
-  const b = sub === "rfi" ? rfiPanel() : sub === "up" ? upPanel() + filesPanel() : sub === "log" ? autoPanel("Upload log extracts, recordings of a visit and saved pages. They show how the systems work today.") : openPanel();
-  return head("1.4", sub === "ask" ? '<button class="btn sm primary" data-export="open-xlsx" type="button">Excel</button>' : "") + `<div class="subnav">${tab("ask", "Questions", openAuto().length + (S.qa || []).filter((x) => !x.ok).length)}${tab("rfi", "Documents and evidence", rf.filter((i) => (S.rfi[i] || {}).avail).length + "/" + rf.length)}${tab("up", "Upload files", (S.files || []).length)}${tab("log", "Logs and recordings", nL)}</div>` + b + nav("1.4");
-}
+function resObs(k) { const n = k.split(".")[0], b = [...resBad(k), ...utLinked(k).filter((u) => ["P", "N"].includes(utRes(u.id))).map((u) => ({ s: "Website and app test", t: `${utRef(u)}, ${utRes(u.id) === "N" ? "not met" : "partly met"}: ${u.t}` }))]; if (!b.length) return; const l = b.map((x) => `${n}.${+k.split(".")[1] + 1}: ${x.t} (${x.s})`).filter((t) => !(S.pdplObs[n] || "").includes(t)); if (l.length) S.pdplObs[n] = [S.pdplObs[n], ...l].filter(Boolean).join("\n"); }
 
 /* ---------- 2.1 Current-state results ---------- */
 function view21() {
@@ -106,7 +102,7 @@ function view21() {
   <div class="confirm"><div><b>${c.N + c.P} results fail or pass only in part</b><span class="sub">They suggest ratings in ${areas} law area${areas === 1 ? "" : "s"}. Check each suggestion in step 2.2 and decide.</span></div><button class="btn primary" type="button" data-step="2.2">Identify the gaps</button></div>` + nav("2.1");
 }
 const resArea = (r) => { const a = r.n && M.areas.find((x) => x.n === r.n); return a ? `Area ${a.n}: ${a.area}` : ""; };
-function resRow(r) { const v = RST[r.st], t = r.tab ? (r.go === "1.2" ? "data-tab12" : r.go === "1.4" ? "data-tab14" : "data-tab21") + `="${r.tab}"` : ""; return `<div class="qrow"><div class="q"><small>${esc(resArea(r))}</small><b>${esc(r.t)}</b>${esc(r.d)}${r.x ? `<span class="resp">${esc(r.x)}</span>` : ""}</div><div class="acts"><span class="tag ${v[0]}">${esc(r.lab || v[1])}</span><button class="btn sm" type="button" data-step="${r.go}" ${t}>Open</button></div></div>`; }
+function resRow(r) { const v = RST[r.st], t = r.tab ? (r.go === "1.4" ? "data-tab14" : "data-tab21") + `="${r.tab}"` : ""; return `<div class="qrow"><div class="q"><small>${esc(resArea(r))}</small><b>${esc(r.t)}</b>${esc(r.d)}${r.x ? `<span class="resp">${esc(r.x)}</span>` : ""}</div><div class="acts"><span class="tag ${v[0]}">${esc(r.lab || v[1])}</span><button class="btn sm" type="button" data-step="${r.go}" ${t}>Open</button></div></div>`; }
 
 /* ---------- Report ---------- */
 const resSum = (R) => ({ table: { head: ["Source", "Fail", "Partly", "Said yes, no evidence", "Pass", "Not checked"], rows: RSRC.map(([k, l]) => { const s = resCnt(R.filter((r) => r.src === k)); return [l, s.N, s.P, s.K, s.C, s.U]; }) } });
@@ -116,6 +112,6 @@ function resDoc() { const R = resRows(); return { file: "Current_state_results",
 const resBlocks = () => { const R = resRows(), b = R.filter((r) => r.src !== "app" && "PN".includes(r.st)); return [{ h: "Current-state results" }, { p: RESNOTE }, resSum(R), ...(b.length ? [resTab(b)] : [])]; };
 
 function wireResults() {
-  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-tab12],[data-tab14],[data-tab21]"); if (b) { const d = b.dataset; if (d.tab12) ui.sub["1.2"] = d.tab12; if (d.tab14) ui.sub["1.4"] = d.tab14; if (d.tab21) { ui.sub["2.1"] = d.tab21; } } }, true);
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-tab42],[data-tab14],[data-tab21]"); if (b) { const d = b.dataset; if (d.tab42) ui.sub["4.2"] = d.tab42; if (d.tab14) ui.sub["1.4"] = d.tab14; if (d.tab21) { ui.sub["2.1"] = d.tab21; } } }, true);
   document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-resf]"); if (b) { ui.resF = b.dataset.resf; render(); } });
 }

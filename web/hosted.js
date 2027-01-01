@@ -141,6 +141,14 @@
       return i0(files);
     };
 
+    // A file added to a slot in step 1.4 is read for the check, and its original is kept as evidence for that document request.
+    const c0 = window.csAdd;
+    if (c0) window.csAdd = async function (list, type) {
+      const files = [...list], i = RFIT[type], take = files.filter((f) => DPWEvidence.ACCEPT.split(",").some((x) => f.name.toLowerCase().endsWith(x.trim())));
+      if (H.evidenceOn && !S.example && take.length) await uploadFiles(take, i == null ? [] : [{ kind: "rfi", ref: String(i + 1) }]);
+      return c0(files, type);
+    };
+
     // Assessments list replaces the browser "Saved" panel.
     window.renderSaved = renderSavedHosted;
     const w0 = window.wire;

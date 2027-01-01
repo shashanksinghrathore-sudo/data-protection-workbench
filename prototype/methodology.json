@@ -17,24 +17,24 @@
 },
 {
 "id": "1.2",
-"title": "Questionnaire",
-"short": "Questionnaire",
-"do": "Answer the data protection questionnaire here or in Excel. It follows the answers in step 1.1.",
-"produce": "Answers on every area of data protection."
+"title": "Questions that decide the articles",
+"short": "Scoping questions",
+"do": "Answer the scoping questions, here or in Excel. They follow step 1.1, and each answer adds or removes articles.",
+"produce": "Answers that settle which articles apply."
 },
 {
 "id": "1.3",
 "title": "Articles that apply",
 "short": "Articles",
-"do": "Review which articles of each regulation apply, and what in the answers, RoPA or files triggers them.",
-"produce": "Article list with reasons and the files that relate to each."
+"do": "Review the articles that apply under each regulation, and why. Then open the summary, which groups them into key areas.",
+"produce": "Article list for each regulation, and a summary by key area."
 },
 {
 "id": "1.4",
-"title": "Current-state review",
+"title": "Current state: questions and evidence",
 "short": "Current state",
-"do": "Ask the questions that are still open, collect the documents and evidence, and upload files, logs and recordings. They show how things work today.",
-"produce": "Answers, files and logs that show the current state."
+"do": "Answer a few questions for each key area and add the files, evidence and logs that show it. Do it here, or use the Excel file and upload everything together. The workbench checks each file against the articles.",
+"produce": "Answers and checked files for every key area."
 },
 {
 "id": "1.5",
@@ -55,21 +55,21 @@
 "id": "2.1",
 "title": "Current-state results",
 "short": "Results",
-"do": "Run the website and app test, then see what passes and what fails across the test, the questionnaire, the files and the RoPA.",
+"do": "See what passes and what fails. The results come from the website and app test, the answers and files in step 1.4, and the RoPA in step 1.5.",
 "produce": "One list of results: pass, partly, fail, no evidence or not checked."
 },
 {
 "id": "2.2",
-"title": "Compliance gaps",
+"title": "Gaps by regulation and article",
 "short": "Gaps",
-"do": "Rate each requirement of every regulation that applies. Ratings are suggested from the results in step 2.1; check them against the files.",
-"produce": "Status and finding for each requirement and article."
+"do": "Rate each article of every regulation that applies. Ratings are suggested from the results in step 2.1; check them against the files.",
+"produce": "Status and finding for each article and requirement."
 },
 {
 "id": "2.3",
 "title": "Gap report",
 "short": "Gap report",
-"do": "Check the gaps by regulation, then issue the report.",
+"do": "Check the gaps, grouped into the key areas to resolve, then issue the report.",
 "produce": "D2 Gap report."
 }
 ]
@@ -84,15 +84,15 @@
 "id": "3.1",
 "title": "Recommendations",
 "short": "Recommendations",
-"do": "Review the recommendation for each gap. Change the wording or leave out what does not apply.",
-"produce": "Recommendations linked to the gaps they close."
+"do": "Review the recommendation that closes each gap. Change the wording or leave out what does not apply.",
+"produce": "Recommendations that cover every gap."
 },
 {
 "id": "3.2",
-"title": "Initiatives",
+"title": "Initiatives and priority",
 "short": "Initiatives",
-"do": "Group the work into policies, systems and technology, processes, and learning. Set the priority of each initiative.",
-"produce": "Initiatives in four groups, with priority."
+"do": "Review the initiatives that carry out the recommendations, and set the priority of each one.",
+"produce": "Initiatives in order of priority."
 },
 {
 "id": "3.3",
@@ -107,47 +107,54 @@
 "n": 4,
 "title": "Put it right",
 "deliverable": "D4",
-"dname": "Reviewed documents and assessments",
+"dname": "Reviewed documents, assessments and changes",
 "steps": [
 {
 "id": "4.1",
-"title": "Policies and notices",
+"title": "Policies, notices and agreements",
 "short": "Policies",
-"do": "Check each existing document against the law and update it. Draft a new one where none exists.",
+"do": "Check each existing policy, notice, consent form and agreement against the law and update it. Draft a new one where none exists.",
 "produce": "Updated or new documents, ready for review."
 },
 {
 "id": "4.2",
-"title": "Impact assessments (DPIA)",
-"short": "DPIA",
-"do": "Complete a DPIA for each high-risk activity in the RoPA.",
-"produce": "DPIAs, ready for review."
+"title": "Assessments",
+"short": "Assessments",
+"do": "Complete the assessments the gaps and the RoPA call for: DPIA, transfers, legitimate interest, vendors and AI.",
+"produce": "Assessments, ready for review."
 },
 {
 "id": "4.3",
-"title": "Risk assessments",
-"short": "Risk assessments",
-"do": "Assess transfers abroad, legitimate interest, vendors and AI systems.",
-"produce": "Risk assessments, ready for review."
+"title": "Operations",
+"short": "Operations",
+"do": "Put the operating model in place: roles, registrations, records, monitoring and reporting, data storage and breach response.",
+"produce": "Plans, registrations and proof for each operational change."
 },
 {
 "id": "4.4",
-"title": "Contracts, registrations and training",
-"short": "Other work",
-"do": "Prepare vendor terms, registrations, the officer appointment and training.",
-"produce": "Contracts, registration file and training material."
+"title": "Systems, apps and technology",
+"short": "Systems",
+"do": "Close the gaps in security controls, vendors, data architecture, apps and logs. Test each change again before you accept it.",
+"produce": "Accepted changes with proof, and a review report."
 },
 {
 "id": "4.5",
-"title": "System and app updates",
-"short": "System updates",
-"do": "Review each change to screens, consent, logs and other systems that closes a gap. Look at the proof, test again, then accept it or send it back.",
-"produce": "Accepted updates with proof, and a review report."
+"title": "Knowledge management and training",
+"short": "Training",
+"do": "Set up rights handling, call centre scripts, document management and disposal, and training.",
+"produce": "Scripts, document rules, training plan and attendance records."
 },
 {
 "id": "4.6",
-"title": "Review and release",
-"short": "Review",
+"title": "Other updates",
+"short": "Other updates",
+"do": "Handle what the other steps do not cover, such as sector rules, AI governance and the use of data for income.",
+"produce": "Plans and proof for the remaining changes."
+},
+{
+"id": "4.7",
+"title": "Final review and legal approval",
+"short": "Legal approval",
 "do": "Run the self-review, get a legal expert's decision, then release the document to the client.",
 "produce": "Approved documents, released to the client."
 }
@@ -1513,7 +1520,21 @@
 "JP": "APPI Art. 17, 18, 20",
 "US": "CCPA § 1798.100",
 "NG": "NDPA 2023 s. 25, 26",
-"CO": "Law 1581 of 2012 Art. 9, 10"
+"CO": "Law 1581 of 2012 Art. 9, 10",
+"CN": "PIPL Art. 13-16, 23, 25",
+"PH": "DPA s. 11, 12",
+"TW": "PDPA Art. 7, 19, 20",
+"TH": "PDPA s. 19, 24, 27",
+"KE": "DPA s. 30, 32",
+"MX": "LFPDPPP Art. 6, 7, 9",
+"AR": "Law 25.326 Art. 4, 5, 11",
+"UY": "Law 18.331 Art. 9, 17",
+"EG": "PDPL Art. 2, 6",
+"ID": "PDP Law Art. 20-24",
+"PE": "Law 29733 Art. 5, 13, 14",
+"CA": "PIPEDA s. 5-7; Sched. 1 cl. 4.3",
+"HK": "PDPO Sched. 1, DPP 1, 3",
+"MY": "PDPA s. 6, 8"
 }
 },
 {
@@ -1560,7 +1581,21 @@
 "JP": "APPI Art. 21, 32",
 "US": "CCPA § 1798.100, 1798.130; 11 CCR § 7010-7015",
 "NG": "NDPA 2023 s. 27",
-"CO": "Law 1581 of 2012 Art. 12"
+"CO": "Law 1581 of 2012 Art. 12",
+"CN": "PIPL Art. 7, 17, 18, 30",
+"PH": "DPA s. 16, 34",
+"TW": "PDPA Art. 8, 9",
+"TH": "PDPA s. 23, 25",
+"KE": "DPA s. 28, 29",
+"MX": "LFPDPPP Art. 14-17",
+"AR": "Law 25.326 Art. 6",
+"UY": "Law 18.331 Art. 13",
+"EG": "PDPL Art. 2, 3",
+"ID": "PDP Law Art. 5, 21",
+"PE": "Law 29733 Art. 18",
+"CA": "PIPEDA Sched. 1 cl. 4.2, 4.8",
+"HK": "PDPO Sched. 1, DPP 1, 5",
+"MY": "PDPA s. 7"
 }
 },
 {
@@ -1614,7 +1649,21 @@
 "JP": "APPI Art. 32-39",
 "US": "CCPA § 1798.105-1798.121",
 "NG": "NDPA 2023 s. 34-38",
-"CO": "Law 1581 of 2012 Art. 8, 14, 15"
+"CO": "Law 1581 of 2012 Art. 8, 14, 15",
+"CN": "PIPL Art. 44-50",
+"PH": "DPA s. 16-18",
+"TW": "PDPA Art. 3, 10, 13, 14",
+"TH": "PDPA s. 30-34, 36",
+"KE": "DPA s. 26, 27, 34, 36, 38, 40",
+"MX": "LFPDPPP Art. 21-34",
+"AR": "Law 25.326 Art. 14-17, 19",
+"UY": "Law 18.331 Art. 14, 15",
+"EG": "PDPL Art. 2, 10",
+"ID": "PDP Law Art. 5-14, 30, 32, 40-45",
+"PE": "Law 29733 Art. 18-24",
+"CA": "PIPEDA s. 8, 9; Sched. 1 cl. 4.9, 4.10",
+"HK": "PDPO s. 18-25",
+"MY": "PDPA s. 12, 30-38"
 },
 "jf": "rights"
 },
@@ -1665,7 +1714,20 @@
 "JP": "APPI Art. 25, 27",
 "US": "CCPA § 1798.100(d); 11 CCR § 7050-7053",
 "NG": "NDPA 2023 s. 29",
-"CO": "Law 1581 of 2012 Art. 17, 18"
+"CO": "Law 1581 of 2012 Art. 17, 18",
+"CN": "PIPL Art. 20, 21, 59",
+"PH": "DPA s. 14",
+"TW": "PDPA Art. 4",
+"TH": "PDPA s. 40",
+"KE": "DPA s. 42",
+"AR": "Law 25.326 Art. 25",
+"UY": "Law 18.331 Art. 30",
+"EG": "PDPL Art. 5",
+"ID": "PDP Law Art. 18, 51, 52",
+"PE": "Law 29733 Art. 30",
+"CA": "PIPEDA Sched. 1 cl. 4.1",
+"HK": "PDPO s. 65; Sched. 1, DPP 2, 4",
+"MY": "PDPA s. 9"
 }
 },
 {
@@ -1711,7 +1773,21 @@
 "JP": "APPI Art. 17, 18",
 "US": "CCPA § 1798.100(c); 11 CCR § 7002",
 "NG": "NDPA 2023 s. 24",
-"CO": "Law 1581 of 2012 Art. 4"
+"CO": "Law 1581 of 2012 Art. 4",
+"CN": "PIPL Art. 5, 6",
+"PH": "DPA s. 11",
+"TW": "PDPA Art. 5, 20",
+"TH": "PDPA s. 21, 22",
+"KE": "DPA s. 25",
+"MX": "LFPDPPP Art. 11, 12",
+"AR": "Law 25.326 Art. 4",
+"UY": "Law 18.331 Art. 7, 8",
+"EG": "PDPL Art. 3",
+"ID": "PDP Law Art. 16, 27, 28",
+"PE": "Law 29733 Art. 6, 7",
+"CA": "PIPEDA Sched. 1 cl. 4.4",
+"HK": "PDPO Sched. 1, DPP 1",
+"MY": "PDPA s. 6"
 }
 },
 {
@@ -1763,7 +1839,21 @@
 "KR": "PIPA Art. 21",
 "JP": "APPI Art. 22",
 "US": "CCPA § 1798.100(a)",
-"NG": "NDPA 2023 s. 24"
+"NG": "NDPA 2023 s. 24",
+"CN": "PIPL Art. 19, 47",
+"PH": "DPA s. 11",
+"TW": "PDPA Art. 11",
+"TH": "PDPA s. 37",
+"KE": "DPA s. 39",
+"MX": "LFPDPPP Art. 10, 24",
+"AR": "Law 25.326 Art. 4",
+"UY": "Law 18.331 Art. 8",
+"EG": "PDPL Art. 3, 4",
+"ID": "PDP Law Art. 42-44",
+"PE": "Law 29733 Art. 8, 28",
+"CA": "PIPEDA Sched. 1 cl. 4.5",
+"HK": "PDPO s. 26; Sched. 1, DPP 2",
+"MY": "PDPA s. 10"
 }
 },
 {
@@ -1802,7 +1892,21 @@
 "JP": "APPI Art. 22",
 "US": "CCPA § 1798.106",
 "NG": "NDPA 2023 s. 24",
-"CO": "Law 1581 of 2012 Art. 4"
+"CO": "Law 1581 of 2012 Art. 4",
+"CN": "PIPL Art. 8, 46",
+"PH": "DPA s. 11, 16",
+"TW": "PDPA Art. 11",
+"TH": "PDPA s. 35, 36",
+"KE": "DPA s. 25, 40",
+"MX": "LFPDPPP Art. 10, 23",
+"AR": "Law 25.326 Art. 4, 16",
+"UY": "Law 18.331 Art. 7, 15",
+"EG": "PDPL Art. 3, 4",
+"ID": "PDP Law Art. 29, 30",
+"PE": "Law 29733 Art. 8, 20",
+"CA": "PIPEDA Sched. 1 cl. 4.6",
+"HK": "PDPO s. 22, 23; Sched. 1, DPP 2",
+"MY": "PDPA s. 11, 34"
 }
 },
 {
@@ -1876,7 +1980,21 @@
 "JP": "APPI Art. 23, 24",
 "US": "CCPA § 1798.100(e), 1798.150",
 "NG": "NDPA 2023 s. 39",
-"CO": "Law 1581 of 2012 Art. 4, 17"
+"CO": "Law 1581 of 2012 Art. 4, 17",
+"CN": "PIPL Art. 9, 51",
+"PH": "DPA s. 20",
+"TW": "PDPA Art. 20-1",
+"TH": "PDPA s. 37",
+"KE": "DPA s. 41, 42",
+"MX": "LFPDPPP Art. 18, 20",
+"AR": "Law 25.326 Art. 9, 10",
+"UY": "Law 18.331 Art. 10, 11",
+"EG": "PDPL Art. 4, 5, 13",
+"ID": "PDP Law Art. 35, 36, 38, 39",
+"PE": "Law 29733 Art. 9, 16, 17",
+"CA": "PIPEDA Sched. 1 cl. 4.7",
+"HK": "PDPO Sched. 1, DPP 4",
+"MY": "PDPA s. 9"
 }
 },
 {
@@ -1917,7 +2035,17 @@
 "JP": "APPI Art. 26",
 "US": "State breach laws, for example Cal. Civ. Code § 1798.82; HIPAA 45 CFR 164.400-414",
 "NG": "NDPA 2023 s. 40",
-"CO": "Law 1581 of 2012 Art. 17(n), 18(k)"
+"CO": "Law 1581 of 2012 Art. 17(n), 18(k)",
+"CN": "PIPL Art. 57",
+"PH": "DPA s. 20, 30",
+"TW": "PDPA Art. 12",
+"TH": "PDPA s. 37",
+"KE": "DPA s. 43",
+"MX": "LFPDPPP Art. 19",
+"EG": "PDPL Art. 7",
+"ID": "PDP Law Art. 46",
+"CA": "PIPEDA s. 10.1-10.3",
+"MY": "PDPA s. 12B"
 },
 "jf": "breach"
 },
@@ -1967,7 +2095,10 @@
 "ZA": "POPIA Regulations (information officer duties)",
 "KR": "PIPA Art. 33",
 "US": "11 CCR § 7150-7157",
-"NG": "NDPA 2023 s. 28"
+"NG": "NDPA 2023 s. 28",
+"CN": "PIPL Art. 55, 56",
+"KE": "DPA s. 31",
+"ID": "PDP Law Art. 34"
 },
 "jf": "dpia"
 },
@@ -2004,7 +2135,19 @@
 "JP": "APPI Art. 20(2)",
 "US": "CCPA § 1798.121; 11 CCR § 7027",
 "NG": "NDPA 2023 s. 30",
-"CO": "Law 1581 of 2012 Art. 5, 6"
+"CO": "Law 1581 of 2012 Art. 5, 6",
+"CN": "PIPL Art. 28-30, 32",
+"PH": "DPA s. 13",
+"TW": "PDPA Art. 6",
+"TH": "PDPA s. 26",
+"KE": "DPA s. 44-47",
+"MX": "LFPDPPP Art. 8",
+"AR": "Law 25.326 Art. 7, 8",
+"UY": "Law 18.331 Art. 18, 18-BIS, 19",
+"EG": "PDPL Art. 12, 13",
+"ID": "PDP Law Art. 4, 34",
+"PE": "Law 29733 Art. 13",
+"MY": "PDPA s. 40"
 },
 "cond": "sensitive"
 },
@@ -2038,7 +2181,12 @@
 "KR": "PIPA Art. 22-2",
 "US": "COPPA Rule, 16 CFR Part 312; CCPA § 1798.120",
 "NG": "NDPA 2023 s. 31",
-"CO": "Law 1581 of 2012 Art. 7"
+"CO": "Law 1581 of 2012 Art. 7",
+"CN": "PIPL Art. 31",
+"TH": "PDPA s. 20",
+"KE": "DPA s. 33",
+"EG": "PDPL Art. 12",
+"ID": "PDP Law Art. 25"
 },
 "cond": "children"
 },
@@ -2073,7 +2221,15 @@
 "ZA": "POPIA s. 69",
 "KR": "PIPA Art. 22",
 "US": "CCPA § 1798.120, 1798.135; 11 CCR § 7025",
-"NG": "NDPA 2023 s. 36"
+"NG": "NDPA 2023 s. 36",
+"TW": "PDPA Art. 20",
+"TH": "PDPA s. 32",
+"KE": "DPA s. 37",
+"AR": "Law 25.326 Art. 27",
+"UY": "Law 18.331 Art. 21",
+"EG": "PDPL Art. 17, 18",
+"HK": "PDPO s. 35A-35M",
+"MY": "PDPA s. 43"
 },
 "cond": "marketing"
 },
@@ -2112,7 +2268,13 @@
 "ZA": "POPIA s. 71",
 "KR": "PIPA Art. 37-2",
 "US": "11 CCR § 7200-7222",
-"NG": "NDPA 2023 s. 37"
+"NG": "NDPA 2023 s. 37",
+"CN": "PIPL Art. 24",
+"KE": "DPA s. 35",
+"AR": "Law 25.326 Art. 20",
+"UY": "Law 18.331 Art. 16",
+"ID": "PDP Law Art. 10",
+"PE": "Law 29733 Art. 23"
 },
 "cond": "ai"
 },
@@ -2167,7 +2329,19 @@
 "JP": "APPI Art. 28",
 "US": "28 CFR Part 202 (DOJ bulk data rule)",
 "NG": "NDPA 2023 s. 41-43",
-"CO": "Law 1581 of 2012 Art. 26, 27"
+"CO": "Law 1581 of 2012 Art. 26, 27",
+"CN": "PIPL Art. 36, 38-43",
+"TW": "PDPA Art. 21",
+"TH": "PDPA s. 28, 29",
+"KE": "DPA s. 48-50",
+"MX": "LFPDPPP Art. 35, 36",
+"AR": "Law 25.326 Art. 12",
+"UY": "Law 18.331 Art. 23",
+"EG": "PDPL Art. 14-16",
+"ID": "PDP Law Art. 55, 56",
+"PE": "Law 29733 Art. 11, 15",
+"CA": "PIPEDA Sched. 1 cl. 4.1",
+"MY": "PDPA s. 129"
 },
 "jf": "xfer",
 "cond": "transfers"
@@ -2211,7 +2385,18 @@
 "NZ": "Privacy Act 2020 s. 201",
 "ZA": "POPIA s. 55, 56",
 "KR": "PIPA Art. 31",
-"NG": "NDPA 2023 s. 32"
+"NG": "NDPA 2023 s. 32",
+"CN": "PIPL Art. 52-54, 58",
+"PH": "DPA s. 21",
+"TH": "PDPA s. 41, 42",
+"KE": "DPA s. 24",
+"MX": "LFPDPPP Art. 13, 29",
+"UY": "Law 18.331 Art. 12",
+"EG": "PDPL Art. 8, 9",
+"ID": "PDP Law Art. 37, 47, 53, 54",
+"PE": "Law 29733 Art. 28",
+"CA": "PIPEDA Sched. 1 cl. 4.1",
+"MY": "PDPA s. 12A"
 },
 "jf": "dpo"
 },
@@ -2244,7 +2429,12 @@
 "CH": "FADP Art. 12",
 "BR": "LGPD Art. 37",
 "ZA": "POPIA s. 17",
-"JP": "APPI Art. 29, 30"
+"JP": "APPI Art. 29, 30",
+"TH": "PDPA s. 39",
+"EG": "PDPL Art. 4, 5",
+"ID": "PDP Law Art. 31",
+"HK": "PDPO s. 27",
+"MY": "PDPA s. 44"
 }
 },
 {
@@ -2272,7 +2462,13 @@
 "ZA": "POPIA s. 55, 57, 58",
 "US": "Cal. Civ. Code § 1798.99.80-82 (data brokers)",
 "NG": "NDPA 2023 s. 44, 45",
-"CO": "Law 1581 of 2012 Art. 25"
+"CO": "Law 1581 of 2012 Art. 25",
+"KE": "DPA s. 18-21",
+"AR": "Law 25.326 Art. 21, 24",
+"UY": "Law 18.331 Art. 6, 28, 29",
+"EG": "PDPL Art. 26, 27",
+"PE": "Law 29733 Art. 29, 34",
+"MY": "PDPA s. 14-16"
 },
 "jf": "reg"
 },
@@ -2610,5 +2806,16 @@ null,
 null
 ]
 }
-]
+],
+"citeNote": {
+"CA": "Canada: written from general knowledge of the Act, not read for this tool. Quebec, British Columbia and Alberta have their own laws. Check each reference against the official text.",
+"HK": "Hong Kong: written from general knowledge of the Ordinance, not read for this tool. Check each reference against the official text. Section 33 on transfers is not in force, and breach notice is voluntary.",
+"MY": "Malaysia: written from general knowledge of the Act as amended in 2024, not read for this tool. Check each reference against the official text.",
+"TW": "Taiwan: the text was amended in November 2025. Confirm which amended articles have started.",
+"MX": "Mexico: the 2025 law applies. Check its regulations for processor duties.",
+"PH": "Philippines: the rules on breach notice, registration and impact assessments are in the Implementing Rules and the Commission circulars.",
+"EG": "Egypt: the 2025 Executive Regulations add detail on licences, officers and breach notice.",
+"UY": "Uruguay: Law 19.670, Articles 37 to 40, adds breach notice and the data protection officer. Check them in that law.",
+"PE": "Peru: the 2025 Regulation adds breach notice, the officer and impact assessments. Check them in that text."
+}
 }

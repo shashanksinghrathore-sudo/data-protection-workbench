@@ -21,8 +21,8 @@ Phase 2|المرحلة 2
 Phase 3|المرحلة 3
 Step 1.1|الخطوة 1.1
 Step 1.2|الخطوة 1.2
-Step 1.4|الخطوة 1.3
-Step 2.2|الخطوة 2.1
+Step 1.4|الخطوة 1.4
+Step 2.2|الخطوة 2.2
 Step 2.3|الخطوة 2.3
 Step 3.1|الخطوة 3.1
 Step 3.2|الخطوة 3.2
@@ -1042,7 +1042,6 @@ Regular or continuous|منتظم أو مستمر
 Once or from time to time|مرة واحدة أو من حين لآخر
 The organisation itself|الجهة نفسها
 3. Cross-border check by country|3. فحص النقل عبر الحدود حسب الدولة
-Assess these flows in step 4.3|تقييم هذه التدفقات في الخطوة 4.3
 Facts missing|معلومات ناقصة
 Details missing|تفاصيل ناقصة
 Stays in the country|تبقى داخل الدولة
@@ -1172,3 +1171,55 @@ Open step 1.1|فتح الخطوة 1.1
 Add every website, app and customer portal that collects personal data.|أضف كل موقع وتطبيق وبوابة عملاء تجمع بيانات شخصية.
 The organisation has no website or app.|لا يوجد لدى الجهة موقع أو تطبيق.
 The organisation has not agreed to the test yet.|لم توافق الجهة على الاختبار بعد.
+Questions that decide the articles|أسئلة تحدد المواد المنطبقة
+Scoping questions|أسئلة تحديد النطاق
+Current state: questions and evidence|الوضع الراهن: الأسئلة والأدلة
+Gaps by regulation and article|الفجوات حسب النظام والمادة
+Initiatives and priority|المبادرات والأولوية
+Policies, notices and agreements|السياسات والإشعارات والاتفاقيات
+Operations|العمليات التشغيلية
+Systems, apps and technology|الأنظمة والتطبيقات والتقنية
+Systems|الأنظمة التقنية
+Knowledge management and training|إدارة المعرفة والتدريب
+Knowledge and training|المعرفة والتدريب
+Other updates|تحديثات أخرى
+Final review and legal approval|المراجعة النهائية والاعتماد القانوني
+Legal approval|الاعتماد القانوني
+Already settled by step 1.1|محسوم في الخطوة 1.1
+Applies to this organisation|ينطبق على هذه المنشأة
+Because of|بسبب
+Articles it brings in|المواد التي يضيفها
+See the articles|عرض المواد
+Summary by key area|ملخص حسب المجال الرئيسي
+Key areas|المجالات الرئيسية
+Key area|المجال الرئيسي
+Main rule|القاعدة الرئيسية
+Questions and files|الأسئلة والملفات
+File check|فحص الملفات
+Follow-up|المتابعة
+Detailed questions|أسئلة تفصيلية
+Upload everything at once|رفع كل الملفات دفعة واحدة
+Add another|إضافة ملف آخر
+We don't have it|غير متوفر لدينا
+Not received|لم يُستلم
+If you have one|إن وُجد
+Evidence for each key area|الأدلة لكل مجال رئيسي
+Files received|الملفات المستلمة
+Still missing|ما زال ناقصًا
+Partly complete|مكتمل جزئيًا
+By regulation and article|حسب النظام والمادة
+By key area|حسب المجال الرئيسي
+Key areas to resolve|المجالات الرئيسية المطلوب معالجتها
+Fix first|يُعالج أولًا
+See recommendations|عرض التوصيات
+Agreements|الاتفاقيات
+Registrations and officer|التسجيلات ومسؤول حماية البيانات
+What it closes|ما الذي تعالجه
+Tasks|المهام
+Measures|المؤشرات
+Proof|الإثبات
+Add an item|إضافة بند
+Prepare the implementation plan|إعداد خطة التنفيذ
+Open the plan|فتح الخطة
+Update the plan|تحديث الخطة
+Assess these flows in step 4.2|تقييم هذه التدفقات في الخطوة 4.2

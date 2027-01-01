@@ -83,7 +83,7 @@ function locCheck(r) {
   if (!m) return [r.mech === "none" ? "s" : "f", r.mech === "none" ? "No safeguard in place" : "Safeguard not recorded", `${names}: the law asks for a ground or safeguard before the transfer.`];
   if (["derog", "limited", "exempt"].includes(m) && r.reg === "Yes") return ["s", "Exception used for a regular transfer", `${lab}. Exceptions are for occasional transfers. Look for a standing safeguard.`];
   if (m === "adequacy") return ["f", "Adequacy to confirm", "The workbench has no list for this law. Check the regulator's current list."];
-  return ["a", "Safeguard recorded", `${lab}. Check the signed document and complete the transfer risk assessment in step 4.3.`];
+  return ["a", "Safeguard recorded", `${lab}. Check the signed document and complete the transfer risk assessment in step 4.2.`];
 }
 const locSens = (r) => (r.data || []).some((d) => IN.SENS.includes(d));
 /* What does not fit together. */
@@ -113,7 +113,7 @@ function locPanel() {
   const s = (r, k, l, L1) => `<div class="f"><label for="loc-${r.id}-${k}">${l}</label><select id="loc-${r.id}-${k}" data-loc="${r.id}" data-k="${k}">${opts(L1, r[k])}</select></div>`;
   const yn = (k, l, h) => sel1("q-" + k, l, IN.YNN, q[k], `data-q="${k}"`, h);
   const card = (r) => { const c = locCheck(r), g = locGaps(r), cr = locCross(r), t = cl ? (g.length ? ["f", "Details missing"] : ["ok", "Complete"]) : c; return `<details class="acc loc" data-keep="loc-${r.id}"><summary><span class="n">${esc(r.to ? r.to : "?")}</span><span class="t"><b>${esc(r.from ? ojn(r.from) : "Whose data?")} → ${esc(r.to ? cName(r.to) : "Where?")}</b><span>${esc(r.how ? nm(LOC_HOW, r.how) : "How is not recorded")}${r.sys ? " · " + esc(nm(IN.SYS, r.sys)) : ""}${locSens(r) ? " · " + esc(sensTerm()) : ""}</span></span><span class="r"><span class="tag ${t[0]}">${esc(t[1])}</span></span></summary><div class="accb">
-   ${cl ? "" : `<div class="hint"><b>${esc(c[1])}.</b> ${esc(c[2])}${cr && oReg(r.from) === "SA" && locSens(r) ? " Saudi law adds a risk assessment for sensitive data. Step 4.3 tests the flow in detail." : ""}</div>`}
+   ${cl ? "" : `<div class="hint"><b>${esc(c[1])}.</b> ${esc(c[2])}${cr && oReg(r.from) === "SA" && locSens(r) ? " Saudi law adds a risk assessment for sensitive data. Step 4.2 tests the flow in detail." : ""}</div>`}
    <div class="fields">${s(r, "from", "Whose data: people in", O)}${s(r, "to", "Country the data goes to", D)}${s(r, "how", "How", LOC_HOW)}${s(r, "sys", "System", [["", "Choose"], ...IN.SYS])}${s(r, "who", "Who keeps, sees or receives it", [["", "Choose"], ["own", "The organisation itself"], ...IN.VEND.slice(1)])}${ms("ld:" + r.id, "Types of data", IN.DATA, r.data || [])}${s(r, "reg", "How often", LOC_YN)}${cr && !(inEEA(r.from) && inEEA(r.to)) ? s(r, "mech", "Legal safeguard in place", locMech(r)) : ""}</div>
    <div class="acts">${g.length ? `<span class="sub">Still to add: ${esc(g.join(", "))}.</span>` : ""}<button class="btn sm" type="button" data-ldel="${r.id}">Remove</button></div></div></details>`; };
   return `<div class="panel"><div class="ph2"><div><h3>1. Where personal data is</h3><p class="sub">Choose every country, also when a vendor or group company holds the data. Each country abroad gets its own row in part 2.</p></div>${EXP("loc", ["docx", "xlsx"])}</div><div class="fields">
@@ -121,10 +121,10 @@ function locPanel() {
    ${notes.map((n) => `<div class="watch">${esc(n)}</div>`).join("")}</div>
   <div class="panel"><div class="ph2"><div><h3>2. Data that crosses a border <span class="tag">${R.length}</span></h3><p class="sub">One row for each country and use. Complete the details: who receives the data, which data, and the safeguard.</p></div><div class="acts">${mis.length ? `<button class="btn sm primary" type="button" id="b-loc-sync">Add ${mis.length} missing</button>` : ""}<button class="btn sm" type="button" id="b-loc-add">Add a row</button></div></div>
    ${R.map(card).join("") || '<div class="empty">No data goes abroad according to the answers so far.</div>'}</div>
-  ${cl ? "" : `<div class="panel"><div class="ph2"><div><h3>3. Cross-border check by country</h3><p class="sub">The rule of each country whose people's data is used. Adequacy is checked against the lists of the <a href="${ADQ_SRC.EU[1]}" target="_blank" rel="noopener">European Commission</a> and <a href="${ADQ_SRC.UK[1]}" target="_blank" rel="noopener">gov.uk</a> only. Confirm every result with a lawyer.</p></div>${R.some(locCross) ? '<button class="btn sm primary" type="button" id="b-loc-43">Assess these flows in step 4.3</button>' : ""}</div>
+  ${cl ? "" : `<div class="panel"><div class="ph2"><div><h3>3. Cross-border check by country</h3><p class="sub">The rule of each country whose people's data is used. Adequacy is checked against the lists of the <a href="${ADQ_SRC.EU[1]}" target="_blank" rel="noopener">European Commission</a> and <a href="${ADQ_SRC.UK[1]}" target="_blank" rel="noopener">gov.uk</a> only. Confirm every result with a lawyer.</p></div>${R.some(locCross) ? '<button class="btn sm primary" type="button" id="b-loc-43">Assess these flows in step 4.2</button>' : ""}</div>
    ${O.length > 1 ? `<div class="tbl-scroll"><table style="min-width:760px"><thead><tr>${RULEHEAD.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${locRules().map((r) => `<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : '<div class="empty">Choose a country in the first tab.</div>'}</div>`}` + nav("1.1");
 }
-/* Copies flows that cross a border into the transfer risk assessment (step 4.3). */
+/* Copies flows that cross a border into the transfer risk assessment (step 4.2). */
 function flowsFromLoc() {
   const F = pj("flows"); let n = 0;
   locRows().filter((r) => locCross(r) && !(inEEA(r.from) && inEEA(r.to)) && !F.some((f) => f.loc === r.id)).forEach((r) => {
@@ -166,7 +166,7 @@ function wireLocation() {
     if ((b = t.closest("[data-go11]"))) { ui.sub["1.1"] = b.dataset.go11; render(); window.scrollTo(0, 0); return; }
     if (t.id === "b-loc-sync") { locMissing().forEach(([to, how]) => locRows().push(locNew({ to, how, auto: 1 }))); changed(); return; }
     if (t.id === "b-loc-add") { locRows().push(locNew({})); changed(); return; }
-    if (t.id === "b-loc-43") { const n = flowsFromLoc(); toast(n ? `${n} ${n === 1 ? "flow" : "flows"} added to step 4.3` : "These flows are already in step 4.3"); if (n) changed(); ui.sub["4.3"] = "xf"; go("4.3"); return; }
+    if (t.id === "b-loc-43") { const n = flowsFromLoc(); toast(n ? `${n} ${n === 1 ? "flow" : "flows"} added to step 4.2` : "These flows are already in step 4.2"); if (n) changed(); ui.sub["4.2"] = "xf"; go("4.2"); return; }
     if ((b = t.closest("[data-ldel]"))) { if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = "Confirm remove"; return; } asQ().loc = locRows().filter((r) => r.id !== b.dataset.ldel); changed(); return; }
   });
   document.addEventListener("change", (e) => { const t = e.target, d = t.dataset; if (!d.loc) return; const r = locRows().find((x) => x.id === d.loc); if (!r) return; if (d.k === "from" && oReg(r.from || "") !== oReg(t.value || "")) r.mech = ""; r[d.k] = t.value; changed(); });

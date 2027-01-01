@@ -54,3 +54,4 @@ jobs:
       - run: node qa/quest/run.mjs
       - run: node qa/sources/run.mjs
       - run: node qa/world/run.mjs
+      - run: node qa/flow/run.mjs
