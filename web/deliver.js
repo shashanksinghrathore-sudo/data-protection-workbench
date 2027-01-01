@@ -82,7 +82,7 @@ function view44() {
 }
 /* Builds or rebuilds a draft. A rebuilt draft starts the review again. */
 function wpMake(kind, tpl) {
-  if (kind === "tra" && !pj("flows").length) flowsFromRopa(); // one flow for each destination in the RoPA
+  if (kind === "tra" && !pj("flows").length && !flowsFromLoc()) flowsFromRopa(); // the flows from step 1.1, or one for each destination in the RoPA
   const r = S.ropa.find((x) => x.id === tpl), rep = { d1, d2, d3 }[tpl];
   const spec = { lia: () => ["Legitimate interest assessment: " + r.activity, liaBlocks(r)], vendor: () => ["Vendor risk assessment", vendBlocks()], airisk: () => ["AI risk assessment", aiRiskBlocks()], tra: () => ["Transfer risk assessment", traBlk()], dpia: () => { const d = dpiaDoc(tpl); return ["DPIA: " + r.activity, [{ kv: d.meta.filter((m) => !["Status", "Prepared"].includes(m[0])) }, ...d.blocks]]; }, doc: () => { const t = tplOf(tpl); return [t.t, t.b(docCtx())]; }, report: () => { const d = rep(); return [d.title, d.blocks]; } }[kind]();
   const old = wpFor(kind, tpl)[0]; if (!old) return wpNew(kind, tpl, spec[0], spec[1]);

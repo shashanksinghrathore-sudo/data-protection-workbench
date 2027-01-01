@@ -76,5 +76,5 @@ export const clocks = {
 RS:[["Commissioner","h",72]],MU:[["Data Protection Office","h",72]],UY:[["URCDP","h",72]],EC:[["Superintendency of Personal Data Protection","d",5,"Atlas: 5 days; confirm whether working days"]],JM:[["Information Commissioner","h",72]],
 JO:nt("Personal Data Protection Council"),GE:nt("Personal Data Protection Service"),MN:nt("National Human Rights Commission"),ET:nt("Ethiopian Communications Authority"),TZ:nt("Personal Data Protection Commission"),UG:nt("Personal Data Protection Office"),BW:nt("Information and Data Protection Commission"),PA:nt("ANTAI"),MW:nt("MACRA"),SZ:nt("ESCCOM"),BF:nt("CIL"),SC:nt("Information Commission"),
 };
-export const euMembers = ["DE","FR","IT","ES","IE","NL","PL","SE"];
+export const euMembers = ["DE","FR","IT","ES","IE","NL","PL","SE","AT","BE","BG","HR","CY","CZ","DK","EE","FI","GR","HU","LV","LT","LU","MT","PT","RO","SK","SI"];
 export const noLaw = { PK:"The Personal Data Protection Bill 2023 has not been enacted", KH:"A draft law was prepared in 2025", NA:"A Data Protection Bill awaits tabling", SL:"The Atlas lists no data protection law", GN:"The Atlas lists no binding data protection law; confirm locally", MZ:"The Atlas lists no binding data protection law; confirm locally" };

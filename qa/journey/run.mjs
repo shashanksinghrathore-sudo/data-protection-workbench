@@ -29,7 +29,7 @@ await T("Client version shows only the client's steps and no analysis", async ()
 });
 await T("1.1 in the client version: dropdowns only, and the laws follow the answers", async () => {
   await go(C0, "1.1"); await C0.fill("#p-name", "Dune Clinic (UAT)"); await C0.selectOption("#q-legal", "pvt"); await C0.selectOption("#p-sector", "HLT"); await pick(C0, "est", ["SA"]); await pick(C0, "res", ["EU"]).catch(async () => pick(C0, "res", ["DE"]));
-  await pick(C0, "acts", ["clin", "mkt"]); await pick(C0, "subj", ["pat", "emp", "kids"]); await pick(C0, "data", ["id", "hlt"]); await pick(C0, "sys", ["ehr", "crm"]); await pick(C0, "host", ["SA", "DE"]); await pick(C0, "vend", ["cloud"]); await C0.selectOption("#q-xb", "y");
+  await pick(C0, "acts", ["clin", "mkt"]); await pick(C0, "subj", ["pat", "emp", "kids"]); await pick(C0, "data", ["id", "hlt"]); await pick(C0, "sys", ["ehr", "crm"]); await pick(C0, "vend", ["cloud"]); await C0.click("[data-go11=loc]"); await pick(C0, "host", ["SA", "DE"]); await C0.selectOption("#q-xb", "y"); await shot(C0, "client-1.1-loc"); await C0.click('[data-sub="1.1"][data-v="org"]');
   const r = await C0.evaluate(() => ({ txt: $("#regs-panel").innerText, fl: Object.keys(X.c.flags).filter((k) => X.c.flags[k]), rd: !!$("[data-rd]"), ro: !!$("#b-ro") })); await shot(C0, "client-1.1");
   ok(/Personal Data Protection Law/.test(r.txt) && /GDPR|General Data Protection/i.test(r.txt), "laws missing"); ok(["sensitive", "children", "transfers", "processors", "marketing"].every((k) => r.fl.includes(k)), r.fl); ok(!r.rd && !r.ro, "client can decide the regulations");
 });
@@ -52,6 +52,43 @@ let ret;
 await T("The client's file opens in the intellect& version and keeps only the client's parts", async () => {
   await go(C0, "1.2"); await C0.evaluate(() => go("C.docs")); ret = await file(C0, () => C0.click("#b-pack"), "return.json"); const j = JSON.parse(fs.readFileSync(ret)); j.state.pdpl = { "1.0": "C" }; j.state.wp = [{ id: "evil", title: "x", doc: { title: "x", blocks: [] }, legal: { dec: "ok" } }]; fs.writeFileSync(ret, JSON.stringify(j));
   await A0.evaluate(() => { S = blank(); changed(); go("0"); }); await A0.setInputFiles("#f-pack", ret); await A0.waitForFunction(() => S.profile.name === "Dune Clinic (UAT)"); const r = await A0.evaluate(() => ({ p: Object.keys(S.pdpl).length, w: S.wp.length, n: S.ropa.length, f: S.files.length })); ok(!r.p && !r.w && r.n > 5 && r.f >= 3, r);
+});
+/* ---------- Countries, and where the data is ---------- */
+await T("1.1 the client's data location export holds facts only, not the result of the check", async () => { const r = await C0.evaluate(() => ({ d: JSON.stringify(locDoc()), n: locRows().length, h: $("#layout").innerText })); ok(r.n === 1 && /Germany/.test(r.d), r.n); ok(!/Result|Rule for transfers|screen based/.test(r.d), r.d); });
+const UN = "AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KP KR KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PA PG PY PE PH PL PT QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA SS ES LK SD SR SE CH SY TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE UK US UY UZ VU VE VN YE ZM ZW VA PS TW HK".split(" ");
+const L0 = await open("");
+const blankOrg = (est, res = []) => L0.evaluate(([est, res]) => { S = blank(); S.profile.name = "Dune Fit (UAT)"; est.forEach((j) => (S.profile.juris[j] = "est")); res.forEach((j) => (S.profile.juris[j] = "res")); changed(); ui.sub["1.1"] = "org"; go("1.1"); }, [est, res]);
+const box = (p, id) => p.locator(`details.ms:has([data-ms="${id}"])`).first(), seen = (d) => d.evaluate((e) => ({ l: [...e.querySelectorAll("label")].filter((x) => !x.hidden).map((x) => x.querySelector("input").value), g: [...e.querySelectorAll(".ms-g")].filter((x) => !x.hidden).length, none: !e.querySelector(".ms-0").hidden }));
+await T("1.1 both country lists show every country, also those already chosen as established", async () => {
+  await blankOrg(["SA"]); for (const id of ["est", "res"]) { const v = (await seen(box(L0, id))).l, miss = UN.filter((c) => !v.includes(c)); ok(!miss.length, id + " lacks " + miss); ok(new Set(v).size === v.length, "repeated"); }
+  const d = box(L0, "res"), sa = d.locator('input[value="SA"]'); ok(await sa.isDisabled(), "SA can be ticked twice"); ok((await sa.locator("xpath=..").textContent()).includes("Already chosen"), "no reason shown"); return UN.length + " countries checked";
+});
+await T("1.1 country search finds other names, hides empty headings, and resets when the list closes", async () => {
+  const d = box(L0, "res"); await d.locator("summary").click(); const all = (await seen(d)).l.length, s = d.locator("input[type=search]");
+  for (const [q, c] of [["uae", "AE"], ["holland", "NL"], ["usa", "US"], ["uk", "UK"], ["austria", "AT"]]) { await s.fill(q); const r = await seen(d); ok(r.l.includes(c) && r.l.length < 6, [q, r.l]); ok(r.g <= 2, "empty headings for " + q); }
+  await s.fill("zzz"); ok((await seen(d)).none, "no message"); await s.fill("austria"); await d.locator('input[value="AT"]').check(); await L0.mouse.click(4, 4); ok(!(await d.evaluate((e) => e.open)), "still open"); await d.locator("summary").click(); const r = await seen(d); ok(r.l.length === all, r.l.length + " of " + all); await L0.keyboard.press("Escape");
+});
+await T("1.1 a member state outside the Atlas brings in the GDPR; another country says a lawyer must check", async () => {
+  await blankOrg(["AT"], ["IQ"]); const r = await L0.evaluate(() => ({ t: $("#regs-panel").innerText, eu: X.regs.EU.some((x) => /GDPR|2016\/679/.test(x.name + x.ref) && x.tier === 1), iq: citeLines(X.pdpl[0].a, X.c, X.regs).find((l) => l.j === "IQ").cite })); ok(r.eu, "no GDPR"); ok(/Austria/.test(r.t) && /Iraq/.test(r.t) && /not in the Atlas yet/.test(r.t), r.t.slice(0, 300)); ok(/local lawyer/.test(r.iq), r.iq);
+  await blankOrg(["IS"]); ok(await L0.evaluate(() => !!X.regs.EU), "Iceland without the GDPR");
+});
+await T("1.1 data location: each country abroad becomes a flow with the right result", async () => {
+  await blankOrg(["UK"]); await L0.click("[data-go11=loc]"); await pick(L0, "host", ["UK", "FR", "US"]); await pick(L0, "bak", ["CH"]); await pick(L0, "acc", ["IN"]); await pick(L0, "snd", ["none"]);
+  const R = () => L0.evaluate(() => Object.fromEntries(locRows().map((r) => [r.to, [r.from, r.how, locCheck(r)[1]]]))); let r = await R();
+  ok(Object.keys(r).sort().join() === "CH,FR,IN,US", r); ok(r.FR[2] === "Covered by UK adequacy" && r.CH[2] === "Adequate country" && r.US[2] === "Adequate for some recipients" && r.IN[2] === "Safeguard not recorded" && r.IN[1] === "remote", r); ok(await L0.evaluate(() => X.c.flags.transfers), "transfer rules not switched on");
+  const id = await L0.evaluate(() => locRows().find((r) => r.to === "IN").id), set = async (k, v) => { await L0.evaluate((id) => ($(`[data-keep="loc-${id}"]`).open = true), id); await L0.locator(`#loc-${id}-${k}`).selectOption(v); }; await set("mech", "derog"); await set("reg", "Yes"); ok((await R()).IN[2] === "Exception used for a regular transfer", await R()); await set("mech", "idta"); ok((await R()).IN[2] === "Safeguard recorded", await R());
+  await L0.evaluate((id) => ($(`[data-keep="loc-${id}"]`).open = true), id); await pick(L0, "ld:" + id, ["hlt"]); ok(await L0.evaluate((id) => locSens(locRows().find((r) => r.id === id)), id), "data types not kept");
+  await L0.selectOption("#q-xb", "n"); ok((await L0.locator(".watch").allInnerTexts()).some((t) => /Correct one/.test(t)), "contradiction not shown"); await L0.selectOption("#q-xb", "y");
+  await box(L0, "bak").locator("summary").click(); await box(L0, "bak").locator('input[value="CH"]').uncheck(); ok(!(await R()).CH, "unused flow stays"); await L0.keyboard.press("Escape"); await shot(L0, "admin-1.1-loc");
+});
+await T("1.1 the flows reach the open items, the transfer assessment and the reports", async () => {
+  const r = await L0.evaluate(() => ({ o: openAuto().filter((x) => x.id.startsWith("loc:")).length, doc: JSON.stringify(locDoc()), d1: JSON.stringify(d1()) })); ok(r.o >= 1, "no open item"); ok(/France/.test(r.doc) && /Data location and cross-border check/.test(r.d1), "missing in the reports");
+  await L0.click("#b-loc-43"); const f = await L0.evaluate(() => ({ st: ui.step, f: S.flows.map((x) => [x.origin, x.to, x.sens, x.how]), again: flowsFromLoc() })); ok(f.st === "4.3" && f.f.some((x) => x.join() === "UK,India,Yes,remote") && !f.again, f);
+});
+await T("1.1 the flows go out and come back in the questionnaire workbook", async () => {
+  await go(L0, "1.2"); const f = await file(L0, () => L0.click('[data-export="survey-xlsx"]')); await edit(L0, f, 'XLSX.utils.sheet_add_aoa(wb.Sheets["Data location"], [[99, "United Kingdom", "Brazil", "Sent", "HR system", "Payroll or benefits provider", "Employment records; Health data", "Regular"], [100, "", "Atlantis", "Stored"]], { origin: -1 });');
+  await blankOrg(["UK"]); await go(L0, "1.2"); await L0.setInputFiles("#f-up", f); await L0.waitForSelector("#b-up-apply"); ok(/Atlantis/.test(await L0.locator(".up-files").innerText()), "unknown country not reported"); await L0.click("#b-up-apply");
+  const r = await L0.evaluate(() => ({ b: locRows().find((x) => x.to === "BR"), n: locRows().length, snd: S.profile.q.snd, h: S.profile.q.host })); ok(r.b && r.b.from === "UK" && r.b.how === "send" && r.b.sys === "hris" && r.b.who === "payroll" && r.b.data.join() === "emp,hlt" && r.b.reg === "Yes", r); ok(r.snd.includes("BR") && r.h.includes("US") && r.n === 4, r);
 });
 await T("1.1 intellect& decides and confirms the regulations; a change reopens it", async () => {
   await go(A0, "1.1"); if (await A0.locator("#b-rd-sug").count()) await A0.click("#b-rd-sug"); await A0.fill("#ro-by", "Test Consultant"); await A0.click("#b-ro"); ok(await A0.evaluate(() => S.regOk.sig === regSig()), "not confirmed");

@@ -11,10 +11,10 @@ globalThis.DPW_LIB = {
     AL.ai.reqs.forEach((r) => out.push({ key: `AI|${r[0]}`, group: "INT", kind: "AI requirement", ref: Object.values(r[4]).join("; "), text: `${r[1]}: ${r[2]}` }));
     return out;
   },
-  // Jurisdictions whose law is in scope: EU members and Norway (EEA) bring in EU law.
+  // Jurisdictions whose law is in scope: EU members, Norway, Iceland and Liechtenstein (EEA) bring in EU law.
   scope(profile, euMembers) {
     const J = Object.keys((profile || {}).juris || {});
-    if (!J.includes("EU") && J.some((j) => j === "NO" || euMembers.includes(j))) J.push("EU");
+    if (!J.includes("EU") && J.some((j) => ["NO", "IS", "LI"].includes(j) || euMembers.includes(j))) J.push("EU");
     if (((profile || {}).fw || {}).int && !J.includes("INT")) J.push("INT");
     return J;
   },

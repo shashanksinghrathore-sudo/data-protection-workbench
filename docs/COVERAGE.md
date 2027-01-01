@@ -3,6 +3,9 @@
 Generated from the library on 28 December 2026 against the Digital Regulation Atlas (5 December 2026 edition).
 The Atlas lists 101 jurisdictions plus international instruments. All can be assessed; the depth differs. The same key is shown in step 1.1.
 
+Step 1.1 also offers the countries the Atlas does not hold (`web/location.js`). For EU and EEA members among them the GDPR applies and the
+national act must be checked. For the others the workbench says that a local lawyer must identify the law.
+
 No entry has been approved by a lawyer yet.
 
 ## Article-level citations (18)

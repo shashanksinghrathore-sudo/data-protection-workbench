@@ -9,7 +9,7 @@ function setupAlignment(al,ch){AL=al;CH=ch||[];
   Object.entries(AL.profileFixes).forEach(([j,p])=>{if(JP[j])Object.assign(JP[j],p)});
   Object.entries(AL.clocks).forEach(([j,c])=>{BCLK[j]=c;BREG[j]=c[0][0]});
   AL.euMembers.forEach(j=>{if(!EUM.includes(j))EUM.push(j);if(!GDPRJ.includes(j))GDPRJ.push(j);if(!CITEJ.includes(j))CITEJ.push(j)});
-  ["NO"].forEach(j=>{EUM.push(j);GDPRJ.push(j);CITEJ.push(j)})}
+  EEA3.forEach(j=>{EUM.push(j);GDPRJ.push(j);CITEJ.push(j)});addPlaces()}
 /* Older saved assessments: follow instrument renames in the Atlas and add the new parts. */
 function migrateState(s){const base0=blank();Object.keys(base0).forEach(k=>{if(s[k]==null)s[k]=base0[k]});const ren=A.renames||{};["inst","instSt","instObs"].forEach(k=>{const o=s[k]=s[k]||{};Object.keys(o).forEach(key=>{let n=ren[key];for(let g=0;n&&ren[n]&&ren[n]!==n&&g<20;g++)n=ren[n];if(n&&n!==key){if(o[n]==null)o[n]=o[key];delete o[key]}})});
   s.req=s.req||{};s.reqEv=s.reqEv||{};s.sa=s.sa||{};s.ai=s.ai||{systems:[],req:{},ev:{}};s.ai.systems=s.ai.systems||[];s.ai.req=s.ai.req||{};s.ai.ev=s.ai.ev||{};
@@ -72,8 +72,8 @@ function evBlocks(){const l=evClaims(),r=evReasons();const out=[];
   if(r.length)out.push({h:"Accepted without a file"},{p:"A consultant accepted these ratings without a file or link, for the reason given."},{table:{head:["Ref","Requirement or area","Reason","Accepted by","Date"],rows:r.map(u=>[u.ref,u.name,u.sup.ok.reason,u.sup.ok.by,evDate(u.sup.ok.at)])}});
   return out}
 /* ---------- Coverage ---------- */
-function covLevel(j){if(j==="INT")return"int";if(CITEJ.includes(j))return"article";if((AL.noLaw||{})[j])return"none";const p=JP[j];return p&&Object.entries(p).some(([k,v])=>["breach","dpo","reg","xfer","rights","dpia","fines","local"].includes(k)&&v)?"profile":"names"}
-const COVT={article:["★","Article-level citations"],profile:["◐","Headline rules (breach, registration, transfers)"],names:["○","Laws named, no rules in the library"],none:["–","No data protection law in force"],int:["","International"]};
+function covLevel(j){if(j==="INT")return"int";if(CITEJ.includes(j))return"article";if((AL.noLaw||{})[j])return"none";if(NOATLAS.has(j))return"out";const p=JP[j];return p&&Object.entries(p).some(([k,v])=>["breach","dpo","reg","xfer","rights","dpia","fines","local"].includes(k)&&v)?"profile":"names"}
+const COVT={article:["★","Article-level citations"],profile:["◐","Headline rules (breach, registration, transfers)"],names:["○","Laws named, no rules in the library"],out:["–","Not in the Atlas yet"],none:["–","No data protection law in force"],int:["","International"]};
 /* ---------- Sector requirements ---------- */
 const setFor=key=>AL.sets.find(s=>s.key===key);
 const areaSt=n=>{const x=(X&&X.pdpl||[]).find(p=>p.a.n===n);return x?x.st:"NA"};

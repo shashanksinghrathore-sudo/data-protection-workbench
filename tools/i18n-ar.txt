@@ -1011,3 +1011,49 @@ This list updates as answers, files and RoPA rows come in.|تتحدّث هذه �
 Exchange with intellect&|التبادل مع intellect&
 Save file for intellect&|حفظ ملف لـ intellect&
 Open file from intellect&|فتح ملف من intellect&
+Organisation and regulations|الجهة والأنظمة
+Data location and transfers|مواقع البيانات ونقلها
+Next, say where the data is kept, seen from and sent.|الخطوة التالية: حدِّد أين تُحفظ البيانات ومن أين يُطّلع عليها وإلى أين تُرسل.
+Open data location and transfers|فتح مواقع البيانات ونقلها
+1. Where personal data is|1. أماكن البيانات الشخصية
+Choose every country, also when a vendor or group company holds the data. Each country abroad gets its own row in part 2.|اختر كل دولة، حتى لو كانت البيانات لدى مورد أو شركة في المجموعة. لكل دولة خارجية صف في الجزء 2.
+Countries where systems or data are hosted|الدول التي تُستضاف فيها الأنظمة أو البيانات
+Where the main systems and databases are.|مكان الأنظمة وقواعد البيانات الرئيسية.
+Countries where backups or copies are kept|الدول التي تُحفظ فيها النسخ الاحتياطية
+Include disaster recovery sites.|بما فيها مواقع التعافي من الكوارث.
+Countries from which data can be seen|الدول التي يمكن الاطلاع على البيانات منها
+Include remote staff, group companies and vendor support teams.|بما فيها الموظفون عن بُعد وشركات المجموعة وفرق دعم الموردين.
+Countries to which data is sent|الدول التي تُرسل إليها البيانات
+Include files, reports, emails and automatic feeds.|بما فيها الملفات والتقارير والبريد والربط الآلي.
+Must any data stay in one country?|هل يجب أن تبقى أي بيانات داخل دولة واحدة؟
+By law, licence or contract.|بموجب نظام أو ترخيص أو عقد.
+2. Data that crosses a border|2. البيانات التي تعبر الحدود
+One row for each country and use. Complete the details: who receives the data, which data, and the safeguard.|صف لكل دولة واستخدام. أكمل التفاصيل: من يستلم البيانات، وما هي، والضمان القانوني.
+Add a row|إضافة صف
+No data goes abroad according to the answers so far.|لا تخرج أي بيانات إلى الخارج وفق الإجابات حتى الآن.
+Whose data: people in|بيانات أشخاص في
+Country the data goes to|الدولة التي تذهب إليها البيانات
+Who keeps, sees or receives it|من يحفظها أو يطّلع عليها أو يستلمها
+Types of data|أنواع البيانات
+How often|معدل التكرار
+Legal safeguard in place|الضمان القانوني القائم
+Stored there|تُخزَّن هناك
+Backup or copy kept there|تُحفظ نسخة احتياطية هناك
+Seen from there (remote access or support)|يُطّلع عليها من هناك (وصول أو دعم عن بُعد)
+Sent there (file, report or feed)|تُرسل إلى هناك (ملف أو تقرير أو ربط آلي)
+Regular or continuous|منتظم أو مستمر
+Once or from time to time|مرة واحدة أو من حين لآخر
+The organisation itself|الجهة نفسها
+3. Cross-border check by country|3. فحص النقل عبر الحدود حسب الدولة
+Assess these flows in step 4.3|تقييم هذه التدفقات في الخطوة 4.3
+Facts missing|معلومات ناقصة
+Details missing|تفاصيل ناقصة
+Stays in the country|تبقى داخل الدولة
+Adequate country|دولة ذات مستوى حماية ملائم
+Safeguard not recorded|الضمان غير مسجّل
+No safeguard in place|لا يوجد ضمان
+Safeguard recorded|الضمان مسجّل
+Already chosen as established|اختيرت سابقاً كمقر للجهة
+Not in the Atlas yet.|ليست في الأطلس بعد.
+GDPR applies. National law not in the Atlas yet.|تنطبق اللائحة العامة لحماية البيانات. النظام الوطني ليس في الأطلس بعد.
+Nothing matches. Try another spelling.|لا توجد نتائج. جرّب تهجئة أخرى.
