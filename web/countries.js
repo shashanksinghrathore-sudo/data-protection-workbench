@@ -3,7 +3,8 @@
    South Korea, Nigeria, South Africa, Colombia, California); the rest is from the regulators' own guides. Draft: a lawyer confirms it. */
 
 /* ---------- Sectors: a main one, and any others the organisation also works in ---------- */
-const secsOf = (p) => [...new Set([(p && p.sector) || "ALL", ...((p && Array.isArray(p.also) && p.also) || [])])].filter((s, i) => i === 0 || (s !== "ALL" && A.SECTORS[s]));
+const isSec = (s) => typeof s === "string" && Object.hasOwn(A.SECTORS, s);
+const secsOf = (p) => [...new Set([p && isSec(p.sector) ? p.sector : "ALL", ...((p && Array.isArray(p.also) && p.also) || [])])].filter((s, i) => i === 0 || (s !== "ALL" && isSec(s)));
 const secLabel = (c) => c.sectors.map((s, i) => (i ? A.SECTORS[s].charAt(0).toLowerCase() + A.SECTORS[s].slice(1) : A.SECTORS[s] || A.SECTORS.ALL)).join(", ");
 // Activities that usually mean a second sector has rules to add.
 const SECHINT = [["FIN", ["pay", "lend", "bank", "ins", "invest"]], ["HLT", ["clin", "tele", "lab", "trial"]], ["EDU", ["teach", "exam", "lms"]], ["TEL", ["telco"]], ["MED", ["platform"]], ["TRN", ["deliver"]], ["REA", ["tenancy"]], ["ENR", ["meter"]]];

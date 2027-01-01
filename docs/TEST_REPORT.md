@@ -15,8 +15,8 @@ the test is of the tool, not of any company.
 | 6 | Rules selected by default, save and load, every screen | 99 of 100 |
 | 7 | Repeated national questions, file types | 99 of 100 |
 | 8 | Another country's law in reports; transfer results | 99 of 100 |
-| 9 | Permanent tests, Excel round trip, phone | 13 of 13 |
-| 10 | Code review and every suite | see the commit |
+| 9 | Permanent tests, Excel round trip, phone | 13 of 13 (19 of 19 after round 10) |
+| 10 | Code review (10 problems, all fixed) and every suite | 99 of 100 |
 
 The remaining profile has an entity in Lebanon, whose law has no special transfer grounds, so the general list is right.
 Limits: the expected results were written by the same author as the tool, and sites that refuse automated visits were not read.

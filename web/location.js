@@ -75,7 +75,7 @@ function locCheck(r) {
   if (r.from.split(":")[0] === r.to) return ["f", "Check the free zone rule", "The free zone has its own data protection law, so data that leaves the zone can be a transfer even inside the United Arab Emirates."];
   if (inEEA(r.from) && inEEA(r.to)) return ["ok", "Inside the EEA", "The GDPR has no transfer restriction between EEA countries."];
   if (o === "UK" && inEEA(r.to)) return ["ok", "Covered by UK adequacy", "The UK treats EEA countries as adequate."];
-  const m = r.mech && r.mech !== "none" ? r.mech : "", lab = m ? nm(locMech(r), m) : "", a = (ADQ[o] || {})[r.to];
+  const m = r.mech && r.mech !== "none" && locMech(r).some((x) => x[0] === r.mech) ? r.mech : "", lab = m ? nm(locMech(r), m) : "", a = (ADQ[o] || {})[r.to];
   if (a === 1) return ["ok", "Adequate country", `${names}: on the ${ADQ_SRC[o][0]} list. No other transfer safeguard is needed.`];
   if (m === "adequacy" && ADQ[o] && !a) return ["s", "Not on the adequacy list", `${cName(r.to)} is not on the ${ADQ_SRC[o][0]} list. Choose another safeguard.`];
   if (a && (!m || m === "adequacy")) return ["f", "Adequate for some recipients", `${cName(r.to)}: ${a}. If the recipient is not covered, choose another safeguard.`];
