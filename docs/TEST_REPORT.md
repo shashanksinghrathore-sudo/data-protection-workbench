@@ -1,5 +1,20 @@
 # Test report: release 0.3
 
+## Release 0.4, 1 January 2027
+
+Run on a fictional fitness app, "Dune Fit (UAT)".
+
+| Suite | Result |
+|---|---|
+| Project delivery: plan dates, article review, transfer routes, flows, change list, launch check, wording check, exports, project file, phone and Arabic (`node qa/project/run.mjs`) | 11 of 11 |
+| Toolkit (`node qa/toolkit/run.mjs`) | 11 of 11 |
+| Sample-firm scenarios | 100 of 100 |
+| Server tests | 82 of 82 |
+| Acceptance suites | 48 and 21, all passed |
+
+Found and fixed: assessments saved by older versions stopped on the new pages; the under-18s area had no Saudi article reference.
+
+
 28 December 2026. Fictional firms only. Rerun commands are at the end.
 
 ## Results

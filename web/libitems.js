@@ -7,6 +7,7 @@ globalThis.DPW_LIB = {
     M.areas.forEach((a) => Object.entries(a.cite || {}).forEach(([law, cite]) => out.push({ key: `CITE|${a.n}|${law}`, group: law, kind: "Citation", ref: cite, text: `Area ${a.n} ${a.area}: ${cite}` })));
     L.obligations.forEach((o) => { const i = L.instruments.find((x) => x.id === o.inst); out.push({ key: `OBL|${o.id}`, group: i ? i.j : "SA", kind: "Obligation", ref: `${i ? i.name : o.inst}, ${o.art}`, text: String(o.req) }); });
     AL.sets.forEach((s) => s.reqs.forEach((r) => out.push({ key: `REQ|${s.id}|${r[0]}`, group: s.key.split("|")[0], kind: "Sector requirement", ref: `${s.src} ${r[0]}`, text: `${r[1]}: ${r[2]}` })));
+    (AL.articles || []).forEach((s) => s.arts.forEach((r) => out.push({ key: `ART|${s.id}|${r[0]}`, group: s.j, kind: "Article", ref: `${s.short} ${r[0]}`, text: `${r[1]}: ${r[2]}` })));
     AL.ai.reqs.forEach((r) => out.push({ key: `AI|${r[0]}`, group: "INT", kind: "AI requirement", ref: Object.values(r[4]).join("; "), text: `${r[1]}: ${r[2]}` }));
     return out;
   },

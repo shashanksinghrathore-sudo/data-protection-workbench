@@ -22,16 +22,18 @@ function docCtx() {
     rows: (f, n) => pick(ropa, f, n), xrows: (f, n) => pick(ropa.filter((r) => yes(r.transfer)), f, n),
     scc: () => { const o = [...new Set(J.flatMap((j) => (j === "AE" ? aezList().map((z) => (z === "ON" ? "AE" : z)) : [EUM.includes(j) ? "EU" : j])))]; return o.map((j) => [j === "EU" ? "European Union" : jn(j), ...(SCC_SRC[j] || ["Check local law", (JP[j] || {}).xfer || "", ""])]); } };
 }
+const docActs = (d) => EXP("doc_" + d.id, d.x ? ["xlsx"] : d.rtl ? ["docx"] : ["docx", "pdf"]) + (d.ar ? EXP("doc_" + d.ar, ["docx"]).replace(">Word<", ">Word, Arabic draft<").replace(" primary", "") : "");
+const docCard = (d, c, st) => `<div class="doc"><b>${esc(d.t)}</b><span class="sub">${esc(d.d)}</span>${d.when(c) ? "" : '<span class="tag">Not triggered by this scope</span>'}<div class="acts">${d.go ? `<button class="btn sm" type="button" data-step="${d.go}">Open</button>` : `${docActs(d)}<select data-docst="${d.id}" aria-label="Status of ${esc(d.t)}">${opts(TK_ST, st[d.id])}</select>`}</div></div>`;
 function tkDoc(base) {
   const d = base.startsWith("doc_") && DPW_DOCS.docs.find((x) => x.id === base.slice(4) && x.b); if (!d) return null;
   const J = X.c.J;
-  return { file: d.t.replace(/[^A-Za-z]+/g, "_").replace(/_+$/, ""), title: d.t, sub: S.profile.name, english: true, meta: [["Status", "Draft template. Complete the text in brackets and have it reviewed before use"], ["Jurisdictions", J.map(jn).join(", ") || "None selected in step 1.1"], ["Prepared", nowStr()]], blocks: d.b(docCtx()) };
+  return { ...(d.rtl ? { rtl: true } : {}), file: d.file || d.t.replace(/[^A-Za-z]+/g, "_").replace(/_+$/, ""), title: d.t, sub: S.profile.name, english: true, meta: d.rtl ? [["الحالة", "مسودة بحاجة إلى مراجعة قانونية قبل الاستخدام. Arabic draft: needs legal review"], ["تاريخ الإعداد", nowStr()]] : [["Status", "Draft template. Complete the text in brackets and have it reviewed before use"], ["Jurisdictions", J.map(jn).join(", ") || "None selected in step 1.1"], ["Prepared", nowStr()]], blocks: d.b(docCtx()) };
 }
 function toolDocs() {
   const c = tkCtx(), st = S.docs || {}, q = (ui.docQ || "").toLowerCase();
-  const all = DPW_DOCS.docs.filter((d) => !q || (d.t + " " + d.d).toLowerCase().includes(q)), own = DPW_DOCS.docs.filter((d) => d.b);
+  const all = DPW_DOCS.docs.filter((d) => !d.rtl).filter((d) => !q || (d.t + " " + d.d).toLowerCase().includes(q)), own = DPW_DOCS.docs.filter((d) => d.b && !d.rtl);
   return toolHead("Document library", "Templates for the policies, notices, assessments, contracts and registers a data protection programme needs. Each one uses this entity's name, laws and RoPA. Complete the text in brackets and have it reviewed before use.") + `<div class="panel"><div class="kpis"><div class="kpi"><b>${own.filter((d) => st[d.id] === "use").length} of ${own.filter((d) => st[d.id] !== "na").length} in use</b><span class="sub">${own.filter((d) => st[d.id] === "draft").length} being drafted</span></div></div><div class="f"><label for="doc-q">Find a document</label><input type="search" id="doc-q" value="${esc(ui.docQ || "")}" placeholder="For example: sharing, consent, transfer"></div></div>
-  ${DPW_DOCS.cats.map((cat) => { const l = all.filter((d) => d.cat === cat); return l.length ? `<div class="panel"><h3>${esc(cat)}</h3><div class="docs">${l.map((d) => `<div class="doc"><b>${esc(d.t)}</b><span class="sub">${esc(d.d)}</span>${d.when(c) ? "" : '<span class="tag">Not triggered by this scope</span>'}<div class="acts">${d.go ? `<button class="btn sm" type="button" data-step="${d.go}">Open</button>` : `${EXP("doc_" + d.id, d.x ? ["xlsx"] : ["docx", "pdf"])}<select data-docst="${d.id}" aria-label="Status of ${esc(d.t)}">${opts(TK_ST, st[d.id])}</select>`}</div></div>`).join("")}</div></div>` : ""; }).join("") || '<div class="empty">No document matches.</div>'}`;
+  ${DPW_DOCS.cats.map((cat) => { const l = all.filter((d) => d.cat === cat); return l.length ? `<div class="panel"><h3>${esc(cat)}</h3><div class="docs">${l.map((d) => docCard(d, c, st)).join("")}</div></div>` : ""; }).join("") || '<div class="empty">No document matches.</div>'}`;
 }
 
 /* ---------- Registrations ---------- */

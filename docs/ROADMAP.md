@@ -52,7 +52,26 @@
 - Reminders show in the app, with a text to paste into an email
 - Next: send reminders by email (needs a mail service in each country), Arabic for this page and the tracker
 
-## 0.3.3 (this release): RoPA builder, document library, registrations and compliance map
+## 0.4 (this release): project delivery
+
+- **Project plan**: eight weeks, four phases, due dates from the start date, sub-deliverables with review rounds, sessions
+  and calendar notes. Working days follow the country's weekend and the days marked as off.
+- **Phase 4, Implementation support**: documents, partner data terms, registration file, officer test, training, and a launch
+  check read from the project's records. New report D4. Step 3.4 adds the app change list.
+- **Article review** for Saudi Arabia: 25 PDPL, 24 Implementing Regulation and 6 Transfer Regulation entries. Article gaps attach
+  to the matching law area, so nothing is counted twice.
+- **Data flows and roles**: one record per recipient and place, a test against the Transfer Regulation, and a risk assessment
+  with the six elements of Art. 7(2). Roles and open points per RoPA activity.
+- **Digital health and online sales (Saudi Arabia)**: SFDA MDS-G027, telehealth, practitioner registration, E-Commerce Law, and a
+  wording check in English and Arabic.
+- **Templates**: member and guardian consent, marketing opt-in, wellness statement, partner terms, training, letter to an
+  authority. Consent forms, opt-in, statement and privacy policy also have Arabic drafts (Word).
+- **Project file**: download and open a whole assessment. Files are cleaned on opening, and consultant approvals are dropped.
+
+Open points: the Implementing Regulation list was written from article summaries, no official SCFHS text was read, the published
+telehealth document has expired, article lists exist for Saudi Arabia only, and no lawyer has approved the new entries.
+
+## 0.3.3: RoPA builder, document library, registrations and compliance map
 
 - **RoPA template builder** (step 1.3): asks for the person completing it, functions and products, then builds a workbook
   with a definitions sheet, an input sheet, and one sheet for each function and product.

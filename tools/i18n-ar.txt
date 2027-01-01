@@ -690,7 +690,7 @@ Design data sharing policies, templates, channels and processes, with training.|
 Plan the classification of data and documents across departments and record it in the catalogue.|التخطيط لتصنيف البيانات والوثائق في الإدارات وتسجيله في الدليل.
 Design and socialise classification processes and handling rules.|تصميم عمليات التصنيف وقواعد التعامل والتعريف بها.
 Monitor classification KPIs and keep a classification register.|متابعة مؤشرات أداء التصنيف والاحتفاظ بسجل للتصنيف.
-The workbench follows intellect&'s data compliance assessment method for any entity in any jurisdiction: three phases, nine steps and three deliverables. Step 1.1 identifies every law, sector rule and standard that applies to the entity; the rest of the method assesses against them. The rail shows your progress.|تتبع المنصة منهجية intellect& لتقييم الامتثال لحماية البيانات لأي جهة في أي ولاية قضائية: ثلاث مراحل وتسع خطوات وثلاثة مخرجات. تحدد الخطوة 1.1 كل قانون وقاعدة قطاعية ومعيار ينطبق على الجهة، ثم تقيّم بقية المنهجية الجهة وفقها. ويعرض الشريط الجانبي تقدمك.
+The workbench follows intellect&'s data compliance assessment method for any entity in any jurisdiction: four phases, 14 steps and four deliverables. Step 1.1 identifies every law, sector rule and standard that applies to the entity; the rest of the method assesses against them. The rail shows your progress.|تتبع المنصة منهجية intellect& لتقييم الامتثال لحماية البيانات لأي جهة في أي ولاية قضائية: أربع مراحل و14 خطوة وأربعة مخرجات. تحدد الخطوة 1.1 كل قانون وقاعدة قطاعية ومعيار ينطبق على الجهة، ثم تقيّم بقية المنهجية الجهة وفقها. ويعرض الشريط الجانبي تقدمك.
 Click once where the entity is|انقر مرة واحدة على مكان
 , twice where it only|، ومرتين حيث تقتصر على أنها
 serves or monitors residents|تخدم المقيمين أو تراقبهم
@@ -841,3 +841,51 @@ Governance|الحوكمة
 Registrations and regulators|التسجيلات والجهات التنظيمية
 Third parties and transfers|الأطراف الخارجية والنقل
 Systems and data|الأنظمة والبيانات
+Project|المشروع
+Project plan|خطة المشروع
+Data flows and roles|تدفقات البيانات والأدوار
+Article review|مراجعة المواد
+Wording check|فحص الصياغة
+Change list|قائمة التغييرات
+Partner terms|شروط الشركاء
+Registration|التسجيل
+Launch check|فحص الإطلاق
+Timeline|الجدول الزمني
+Deliverables|المخرجات
+In review|قيد المراجعة
+Sent for review|أُرسل للمراجعة
+Comments due|موعد الملاحظات
+Approved by|اعتمده
+Project name|اسم المشروع
+First day of week 1|أول يوم في الأسبوع الأول
+Product or service in scope|المنتج أو الخدمة ضمن النطاق
+Client sponsor|الراعي لدى العميل
+Daily contact|جهة التواصل اليومية
+Project file|ملف المشروع
+Download project file|تنزيل ملف المشروع
+Open project file|فتح ملف المشروع
+Calendar notes|ملاحظات التقويم
+Add session|إضافة جلسة
+Add note|إضافة ملاحظة
+Data analysis and RoPA|تحليل البيانات وسجل أنشطة المعالجة
+Implementation support|دعم التنفيذ
+Implementation support report|تقرير دعم التنفيذ
+Documents to put in place|الوثائق المطلوب اعتمادها
+Data terms with partners|شروط البيانات مع الشركاء
+Registration, officer and training|التسجيل ومسؤول حماية البيانات والتدريب
+Change check and launch readiness|فحص التغييرات والجاهزية للإطلاق
+App and system change list|قائمة تغييرات التطبيق والنظام
+Flows and transfer risk|التدفقات ومخاطر النقل
+Roles and open points|الأدوار والنقاط المفتوحة
+Flows abroad|التدفقات إلى الخارج
+Add flow|إضافة تدفق
+Add partner|إضافة شريك
+Accept suggestions|قبول الاقتراحات
+Ranked recommendations|التوصيات مرتبة
+Before launch|قبل الإطلاق
+Can wait|يمكن تأجيله
+Cost|التكلفة
+Timing|التوقيت
+Depends on|يعتمد على
+Health, fitness or wellness product|منتج صحي أو رياضي أو للعافية
+Online sales to consumers|البيع للمستهلكين عبر الإنترنت

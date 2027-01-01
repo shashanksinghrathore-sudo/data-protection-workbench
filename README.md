@@ -1,8 +1,9 @@
 # Data Protection Workbench
 
 intellect&'s data compliance assessment tool, as a hosted application. It takes an entity through
-nine steps: scope and applicable regulations, current-state collection, RoPA, compliance rating,
-data management, gap report, recommendations, initiatives and roadmap. It also includes DPIA,
+14 steps in four phases: scope and applicable regulations, current-state collection, RoPA, compliance rating,
+data management, gap report, recommendations, initiatives, roadmap, app change list, documents, partner terms,
+registration and launch check. A project plan runs the work over eight weeks. It also includes DPIA,
 breach-notification and transfer templates, with article-level coverage for Saudi Arabia, the UAE
 (including DIFC and ADGM), Qatar, Bahrain, Oman, Kuwait, the EU and the UK.
 

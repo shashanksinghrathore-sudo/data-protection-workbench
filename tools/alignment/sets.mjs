@@ -3,6 +3,26 @@
 // "verified": structure and content read in the official document. "summary": built from the Atlas summary and
 // general knowledge of the instrument; confirm each row against the official text before relying on it.
 export const sets = [
+{ id:"SA-SFDA-DH", key:"SA|SFDA Guidance on Digital Health Products (MDS-G027)", src:"SFDA MDS-G027, version 1.0 (11 August 2025)", status:"verified", basis:"Read in the official English text; requirement wording is ours.", reqs:[
+["1.1","Intended use is defined","A written statement says what the product is for. Labels, instructions and marketing all match it.",[16],"A8","Intended-use statement"],
+["1.2.1","Software qualification recorded","The software is tested against Figure 1 of the guidance and the result is recorded: medical device, accessory, or neither.",[16],"A8","Qualification record with reasons"],
+["1.2.3","No treatment of injury, pain or a condition","The product does not claim to treat, manage or relieve a disease, disorder, condition or injury. The guidance lists an exercise app for chronic low back pain as digital therapeutics, which are generally regulated as medical devices.",[2,16],"A8","Wording review of app, reports and marketing"],
+["1.2.8","Scoring and AI stay non-medical","Automated scoring or AI does not serve a medical purpose. If it does, the medical device rules for AI apply.",[14],"C11","Description of the scoring logic and human review"],
+["2 (claims)","General wellness claim","Claims name no medical condition, or mention a chronic disease only in the sense of living well with it.",[2],"A8","Approved claims list"],
+["2 (medical use)","Medical use by others is reported","If professionals use the product for a medical purpose and the maker knows, it is assessed, and the use is reported to SFDA promptly.",[16],"A8","Reporting procedure"],
+["2.1","Not for medical purposes, in two languages","The labelling states clearly, in Arabic and in English, that the product is not intended for medical purposes.",[2],"B8","Screenshots and report template"]]},
+{ id:"SA-MOH-TEL", key:"SA|Ministry of Health Legal Regulations for Telehealth Services", src:"MoH Legal Regulations for Telehealth Services (Digital Health Centre of Excellence)", status:"verified", basis:"Read in the Ministry's English document. That document says it was in force until 31 December 2021 and valid until March 2022: ask the Ministry for the current rules before relying on it.", reqs:[
+["3-4","Is the service telehealth?","The entity has recorded whether its remote advice is a telehealth service. Only licensed facilities may provide one.",[18],"A8","Ministry's written reply; analysis"],
+["5","Licence before the service starts","If it is telehealth, a licence or approval is in place before the service starts.",[18],"A4","Licence"],
+["6-7","Licensed professionals","If it is telehealth, a physician leads diagnosis and treatment, and only credentialed professionals take part.",[16],"A8","List of professionals and licences"]]},
+{ id:"SA-SCFHS", key:"SA|SCFHS practitioner classification and registration", src:"Saudi Commission for Health Specialties", status:"summary", basis:"Written from general knowledge; no official text was read. Confirm the rule for each profession.", reqs:[
+["P-1","Who needs registration","Each person who assesses people or approves programs is listed with their profession and whether it must be registered.",[16],"A8","List of roles and professions"],
+["P-2","Registration is valid","Health practitioners, such as physiotherapists and dietitians, hold a valid classification and registration.",[16,18],"A4","Registration records"]]},
+{ id:"SA-ECOM", key:"SA|E-Commerce Law", src:"E-Commerce Law", status:"verified", basis:"Articles 5 to 8 read in the official English text; the Implementing Regulation was not read.", reqs:[
+["5(1)","Retention and protection","Customer data is kept only as long as the transaction needs or as agreed, and is protected, also at agents.",[6,8],"B5","Retention schedule"],
+["5(2)","Use and disclosure","Customer data is not used for unauthorised purposes or disclosed without consent or a legal requirement.",[1],"C1","Consent and disclosure records"],
+["6","Seller information","The shop shows the seller's name, address, contacts and commercial registration.",[2],"B8","Screenshots"],
+["7-8","Contract terms and invoice","Customers get the terms, the main features, the total price and an itemised invoice.",[2],"B8","Terms; sample invoice"]]},
 { id:"SAMA-CSF", key:"SA|SAMA Cyber Security Framework", src:"SAMA Cyber Security Framework v1.0 (May 2017)", status:"verified", basis:"Domain and subdomain numbering read in the SAMA rulebook; requirement wording is ours.", scale:"SAMA maturity 0 to 5; level 3 is the minimum. C here means level 3 or above, P level 2, N level 0 or 1.", reqs:[
 ["3.1.1","Cyber security governance","A cyber security committee mandated by the board and an independent cyber security function oversee protection of information, including customer data.",[16],"A1","Committee charter; CISO appointment"],
 ["3.1.3","Cyber security policy","An approved, communicated and periodically reviewed cyber security policy covers the protection of customer and other confidential data.",[8],"A2","Policy with approval and review dates"],

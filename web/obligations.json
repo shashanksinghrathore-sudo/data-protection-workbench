@@ -343,6 +343,70 @@
 "why": {
 "any": "CITRA's establishing law, which sets the penalties for breaching the DPPR."
 }
+},
+{
+"id": "SA-SFDA-DH",
+"j": "SA",
+"tier": 2,
+"name": "SFDA Guidance on Digital Health Products (MDS-G027)",
+"ref": "MDS-G-027-V1/250811, 11 August 2025",
+"atlas": null,
+"url": "https://www.sfda.gov.sa/sites/default/files/2026-08/MDS-G027.pdf",
+"applies": {
+"sa": true,
+"flag": "wellness"
+},
+"why": {
+"any": "Separates a wellness product from a regulated medical device."
+}
+},
+{
+"id": "SA-MOH-TEL",
+"j": "SA",
+"tier": 2,
+"name": "Ministry of Health Legal Regulations for Telehealth Services",
+"ref": "Ministry of Health, Digital Health Centre of Excellence",
+"atlas": null,
+"url": "https://www.moh.gov.sa/en/Ministry/Rules/Documents/Legal-Regulations-for-Telehealth-Services.pdf",
+"applies": {
+"sa": true,
+"flag": "wellness"
+},
+"why": {
+"any": "Check whether remote advice to people counts as telehealth. The published document has expired: ask for the current rules."
+}
+},
+{
+"id": "SA-SCFHS",
+"j": "SA",
+"tier": 2,
+"name": "SCFHS practitioner classification and registration",
+"ref": "Saudi Commission for Health Specialties",
+"atlas": null,
+"url": "https://scfhs.org.sa/en",
+"applies": {
+"sa": true,
+"flag": "wellness"
+},
+"why": {
+"any": "Health practitioners who assess people or approve programs may need registration."
+}
+},
+{
+"id": "SA-ECOM",
+"j": "SA",
+"tier": 2,
+"name": "E-Commerce Law",
+"ref": "Ministry of Commerce",
+"atlas": null,
+"url": "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf",
+"applies": {
+"sa": true,
+"flag": "ecom"
+},
+"why": {
+"any": "The entity sells to consumers online."
+}
 }
 ],
 "obligations": [

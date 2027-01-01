@@ -86,6 +86,49 @@
 "short": "Roadmap",
 "do": "Schedule initiatives by priority and dependency, assign owners and track progress.",
 "produce": "D3 Recommendations, initiatives and roadmap report."
+},
+{
+"id": "3.4",
+"title": "App and system change list",
+"short": "Change list",
+"do": "List what has to change in the app or system. For each change give the rule behind it and how it will be checked, so the developer can price and plan it.",
+"produce": "Change list with rule, test, price and status."
+}
+]
+},
+{
+"n": 4,
+"title": "Implementation support",
+"deliverable": "D4",
+"dname": "Implementation support report",
+"steps": [
+{
+"id": "4.1",
+"title": "Documents to put in place",
+"short": "Documents",
+"do": "Draft the privacy policy, consent forms and core procedures, have them reviewed, and put them into use.",
+"produce": "Approved documents and the final RoPA."
+},
+{
+"id": "4.2",
+"title": "Data terms with partners",
+"short": "Partner terms",
+"do": "Agree data terms with each supplier, developer and partner, and track open points until they sign.",
+"produce": "Signed terms, or a list of what is still open."
+},
+{
+"id": "4.3",
+"title": "Registration, officer and training",
+"short": "Registration",
+"do": "Prepare the registration file, decide whether a data protection officer is needed, and train staff.",
+"produce": "Registration file, officer decision and training record."
+},
+{
+"id": "4.4",
+"title": "Change check and launch readiness",
+"short": "Launch check",
+"do": "Check the app against the change list on a test version, then confirm each condition that must be met before launch.",
+"produce": "D4 Implementation support report."
 }
 ]
 }
@@ -1857,7 +1900,8 @@
 "QA": "PDPPL Art. 17",
 "BH": "Bahrain PDPL Art. 24 (guardian for those lacking capacity)",
 "OM": "Oman PDPL Art. 6; ER Art. 11-15",
-"KW": "CITRA DPPR Art. 3(5)"
+"KW": "CITRA DPPR Art. 3(5)",
+"SA": "PDPL Art. 5; IR Art. 13"
 },
 "cond": "children"
 },
