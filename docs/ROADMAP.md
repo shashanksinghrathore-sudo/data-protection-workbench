@@ -100,6 +100,18 @@ telehealth document has expired, article lists exist for Saudi Arabia only, and 
 - **Compliance map**: eight stages that adapt to the entity and take their status from the assessment.
 - Not done: the templates and registration steps are in English only, and no lawyer has reviewed them.
 
+## 0.5.4: tested with a real client's material
+
+- Saudi payment licensees now get SAMA's 2023 Implementing Regulations of the Law of Payments and Payment Services (Arts. 27, 37, 38, 121). Article 131 replaced the 2020 regulations the library cited. Also new: SAMA's two PDPL circulars, with the half-yearly status report, and the Financial Consumer Protection Principles and Rules. The Atlas entry for the 2020 regulations still says "in force" and needs correcting at source.
+- Optional rules (accreditation certificates, legal opinions, secondary use) are listed for reference, not as applying.
+- Transfers stay in scope while the answer is "not sure", or when a recording points to a provider abroad.
+- RoPA import: example text left in a template counts as blank. New ratings for missing impact assessments, balancing assessments and blank fields.
+- Questionnaire: "yes" with work still to come is partial; questions passed to another team stay open.
+- `web/crosscheck.js` lists answers that do not agree (step 2.1). It never picks a side.
+- Website recordings: proxied analytics, cookies and their life, fingerprinting, monitoring tools, regions in host names, missing https header. Store privacy pages are read too.
+- Privacy notices must name the authority of the country, say how to withdraw consent and, in Saudi Arabia, how data is collected, stored and destroyed. Arabic notices are checked; other Arabic documents are left to a person.
+- Tests: `qa/sources/run.mjs`, with invented data only.
+
 ## 0.5.3: questionnaire built from step 1.1
 
 - `web/quest.js` builds the questionnaire from the organisation, countries, sector, activities, data, systems and vendors. Each question shows its law and article, why it is asked, its priority and what to send.

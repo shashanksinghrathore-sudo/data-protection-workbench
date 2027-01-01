@@ -52,3 +52,4 @@ jobs:
       - run: node qa/journey/run.mjs
       - run: node qa/project/run.mjs
       - run: node qa/quest/run.mjs
+      - run: node qa/sources/run.mjs

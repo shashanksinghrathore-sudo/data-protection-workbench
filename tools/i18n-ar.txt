@@ -1117,3 +1117,13 @@ All countries and rules|جميع الدول والقواعد
 Open questionnaire|فتح الاستبيان
 Other questions|أسئلة أخرى
 Add a question|إضافة سؤال
+Answers that do not agree|إجابات غير متطابقة
+Does personal data leave the country?|هل تخرج البيانات الشخصية من الدولة؟
+Do cookies wait for consent?|هل تنتظر ملفات تعريف الارتباط الموافقة؟
+Answers that say yes to something still to come|إجابات بنعم عن أعمال لم تكتمل بعد
+Legitimate interest used for sensitive data|الاستناد إلى المصلحة المشروعة في معالجة بيانات حساسة
+The same answer on almost every RoPA row|الإجابة نفسها في معظم صفوف سجل أنشطة المعالجة
+Payment services or electronic money licence|ترخيص خدمات المدفوعات أو النقود الإلكترونية
+Saved page, store page, recording of a visit, log extract|صفحة محفوظة، صفحة المتجر، تسجيل زيارة، مستخرج من السجلات
+How to withdraw consent|كيفية سحب الموافقة
+How data is collected, stored and destroyed|كيفية جمع البيانات وتخزينها وإتلافها

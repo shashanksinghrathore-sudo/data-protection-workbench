@@ -23,7 +23,7 @@ globalThis.DPW_IN = (() => {
     q = q || {}; const has = (k, ...v) => (q[k] || []).some((x) => v.includes(x)), F = {};
     if (has("data", ...SENS) || has("subj", "pat") || has("acts", "clin", "tele", "lab", "trial")) F.sensitive = "data types or activities";
     if (has("subj", "kids")) F.children = "children among the people";
-    if (q.xb === "y") F.transfers = "data stored or seen abroad";
+    if (q.xb === "y") F.transfers = "data stored or seen abroad"; else if (q.xb === "ns") F.transfers = "not yet known whether data goes abroad, so the transfer rules stay in scope until it is";
     if ((q.vend || []).some((v) => v !== "none")) F.processors = "outside vendors";
     if (has("acts", "mkt", "ads", "loyal")) F.marketing = "marketing activities";
     if (has("acts", "ai", "prof", "exam") || has("sys", "ai")) F.ai = "AI, profiling or scoring";
@@ -123,7 +123,12 @@ globalThis.DPW_IN = (() => {
 
   /* ---------- Clause checks ----------
      For each document type: how to recognise it, and the clauses it needs. [key, title, law area, patterns, text to insert] */
-  const C = (k, t, n, rx, txt) => ({ k, t, n, rx, txt });
+  const C = (k, t, n, rx, txt, x) => ({ k, t, n, rx, txt, ...x });
+  /* The authority a person can complain to. A notice that only says "the regulator" leaves the reader guessing. */
+  const AUTH = { SA: ["SDAIA", /\bSDAIA\b|Saudi Data (and|&) A|سدايا|الهيئة السعودية للبيانات/i], UK: ["the Information Commission (ICO)", /\bICO\b|Information Commission/i], QA: ["the National Cyber Security Agency", /NCSA|National Cyber ?Security Agency|الأمن السيبراني/i], BH: ["the Personal Data Protection Authority", /Personal Data Protection Authority|هيئة حماية البيانات/i], OM: ["the Ministry of Transport, Communications and Information Technology", /MTCIT|Ministry of Transport/i], KW: ["CITRA", /CITRA|Communication and Information Technology Regulatory/i], IN: ["the Data Protection Board of India", /Data Protection Board/i] };
+  const authAny = /supervisory authority|data protection (authority|commission|commissioner|board|office)|data office|information commission/i;
+  const authOf = (J) => J.filter((j) => AUTH[j]).map((j) => AUTH[j][0]);
+  const inScope = () => (typeof X !== "undefined" && X && X.c ? X.c.J : []);
   const CLAUSES = {
     policy: { rx: /(data (protection|privacy)|privacy) (policy|framework)/i, c: [
       C("scope", "Scope and laws that apply", 8, [/scope/i, /appl(y|ies) to/i], (k) => `This policy applies to all staff, contractors and processors of ${k.e}, and to personal data in any format. The laws that apply are: ${k.laws}.`),
@@ -148,20 +153,22 @@ globalThis.DPW_IN = (() => {
       C("ctrl", "Owner, approval and review", 8, [/approved by|approval/i, /review(ed)? (date|annually|every|at least)|next review|version/i], () => "Document owner: [Name, title]. Approved by: [Name, title]. Version and date: [1.0, date]. Next review: [Date]."),
     ] },
     notice: { rx: /privacy (notice|statement)|notice to (customers|individuals)|how we use your (data|information)/i, c: [
-      C("who", "Who is responsible, and how to contact them", 2, [/contact/i, /controller|who we are|about us|company/i], (k) => `${k.e}, [address], decides how your data is used. Contact: [privacy email and phone].`),
-      C("dpo", "Data Protection Officer contact", 16, [/data protection officer|\bDPO\b/i], (k) => `Data Protection Officer: ${k.rt.dpo || "[Name or function, email]"}.`),
-      C("data", "Data collected", 2, [/(data|information) we collect|collect/i], (k) => `We collect: ${k.uniq("cats") || "[list the data]"}.`),
-      C("why", "Purposes", 2, [/purpose|why we use|we use (your|the)/i], (k) => `We use your data to: ${k.uniq("purpose") || "[list the purposes]"}.`),
-      C("basis", "Legal basis for each purpose", 1, [/(legal|lawful) bas[ie]s|legitimate interest/i], () => "For each purpose we rely on this legal basis: [match each purpose to consent, agreement, legal duty or another basis]."),
-      C("opt", "What is optional, and what happens if it is not given", 2, [/optional|mandatory|required to provide|if you do not provide/i], () => "Fields marked as required are needed to [purpose]. Without them we cannot [service]. Other fields are optional."),
-      C("recip", "Who receives the data", 4, [/share|disclos|recipient|third part/i], (k) => `We share data with: ${k.uniq("recipients") || "[categories of recipients]"}.`),
-      C("xfer", "Transfers abroad", 15, [/transfer/i, /abroad|outside|another country|international/i], (k) => `Some data is stored in or seen from: ${k.uniq("xdest") || "[countries, or state that none is]"}. We protect it by [mechanism].`),
-      C("ret", "How long data is kept", 6, [/retain|retention|how long|keep your/i], () => "We keep your data for [period for each purpose, or how it is set]. Then we delete or anonymise it."),
-      C("rights", "Rights, and how to use them", 3, [/your rights|right to/i, /access|correct|delet|eras/i], () => "You can ask to access, correct, copy or delete your data, and withdraw consent at any time. Write to [contact]. We reply within the legal time limit."),
-      C("complain", "Right to complain to the regulator", 3, [/complain|supervisory authority|regulator|lodge/i], () => "You can complain to [name and website of the regulator]."),
-      C("auto", "Automated decisions", 14, [/automated|profil|artificial intelligence/i], () => "We use automated decisions for [purpose]. You can ask for an explanation and for a person to review the decision."),
-      C("sec", "How data is protected", 8, [/secur|protect your/i], () => "We protect data with access controls, encryption and monitoring."),
-      C("chg", "Date and changes", 2, [/last updated|effective (date|from)|changes to this/i], () => "Last updated: [date]. We tell you about important changes by [channel]."),
+      C("who", "Who is responsible, and how to contact them", 2, [/contact/i, /controller|who we are|about us|company/i], (k) => `${k.e}, [address], decides how your data is used. Contact: [privacy email and phone].`, { ar: [/جهة التحكم|من نحن|الشركة/, /تواصل|البريد|الاتصال/] }),
+      C("dpo", "Data Protection Officer contact", 16, [/data protection officer|\bDPO\b/i], (k) => `Data Protection Officer: ${k.rt.dpo || "[Name or function, email]"}.`, { ar: [/مسؤول حماية البيانات/] }),
+      C("data", "Data collected", 2, [/(data|information) we collect|collect/i], (k) => `We collect: ${k.uniq("cats") || "[list the data]"}.`, { ar: [/البيانات (الشخصية )?التي (يتم جمعها|نجمع)|جمع/] }),
+      C("why", "Purposes", 2, [/purpose|why we use|we use (your|the)/i], (k) => `We use your data to: ${k.uniq("purpose") || "[list the purposes]"}.`, { ar: [/غرض|أغراض/] }),
+      C("basis", "Legal basis for each purpose", 1, [/(legal|lawful) bas[ie]s|legitimate interest/i], () => "For each purpose we rely on this legal basis: [match each purpose to consent, agreement, legal duty or another basis].", { ar: [/المسوغ|الأساس النظامي|الأساس القانوني|المصلحة المشروعة/] }),
+      C("opt", "What is optional, and what happens if it is not given", 2, [/optional|mandatory|required to provide|if you do not provide/i], () => "Fields marked as required are needed to [purpose]. Without them we cannot [service]. Other fields are optional.", { ar: [/اختياري|إلزامي/] }),
+      C("recip", "Who receives the data", 4, [/share|disclos|recipient|third part/i], (k) => `We share data with: ${k.uniq("recipients") || "[categories of recipients]"}.`, { ar: [/مشاركة|الإفصاح|أطراف/] }),
+      C("xfer", "Transfers abroad", 15, [/transfer/i, /abroad|outside|another country|international/i], (k) => `Some data is stored in or seen from: ${k.uniq("xdest") || "[countries, or state that none is]"}. We protect it by [mechanism].`, { ar: [/نقل/, /خارج/] }),
+      C("ret", "How long data is kept", 6, [/retain|retention|how long|keep your/i], () => "We keep your data for [period for each purpose, or how it is set]. Then we delete or anonymise it.", { ar: [/الاحتفاظ|مدة/] }),
+      C("rights", "Rights, and how to use them", 3, [/your rights|right to/i, /access|correct|delet|eras/i], () => "You can ask to access, correct, copy or delete your data, and withdraw consent at any time. Write to [contact]. We reply within the legal time limit.", { ar: [/حق|حقوق/, /الوصول|تصحيح|إتلاف/] }),
+      C("complain", "Right to complain to the regulator", 3, [/complain|lodge/i], () => `You can complain to ${authOf(inScope()).join(" or ") || "the data protection authority, [name]"}: [website].`, { ar: [/شكوى|شكاوى/], auth: 1 }),
+      C("auto", "Automated decisions", 14, [/automated|profil|artificial intelligence/i], () => "We use automated decisions for [purpose]. You can ask for an explanation and for a person to review the decision.", { ar: [/آلي|الذكاء الاصطناعي/] }),
+      C("sec", "How data is protected", 8, [/security (measure|control)|secure|protect(ed)? (your|data|personal)|encrypt/i], () => "We protect data with access controls, encryption and monitoring.", { ar: [/أمن|حماية/] }),
+      C("chg", "Date and changes", 2, [/last updated|effective (date|from)|changes to this/i], () => "Last updated: [date]. We tell you about important changes by [channel].", { ar: [/تاريخ|تحديث/] }),
+      C("wd", "How to withdraw consent", 1, [/withdraw/i], () => "Where we rely on consent, you can withdraw it at any time at [screen or address]. This does not affect earlier use.", { ar: [/سحب|العدول/] }),
+      C("means", "How data is collected, stored and destroyed", 2, [/collect/i, /stor(e|age|ing)/i, /destr|delet|dispos|eras|anonymi/i], () => "We collect data [directly, from your device, from third parties], store it in [place], and destroy it by [method] when the period ends.", { j: ["SA"], ar: [/جمع/, /تخزين|حفظ/, /إتلاف/] }),
     ] },
     dsr: { rx: /(data subject|rights?|access) requests?( |-)?(procedure|policy|handling|process)|\bDSA?R\b/i, c: [
       C("rights", "Every right the law gives", 3, [/access/i, /correct|rectif/i, /eras|delet|destr/i], () => "This procedure covers information, access, a copy, correction, destruction, withdrawal of consent and any other right listed in the laws that apply."),
@@ -249,12 +256,14 @@ globalThis.DPW_IN = (() => {
   const AREAF = { 1: ["consent"], 2: ["notice", "hrnotice"], 3: ["dsr"], 4: ["dpa", "vendor"], 6: ["retention"], 8: ["policy", "sec", "cert"], 9: ["brp"], 10: ["dpia"], 14: ["aipol"], 16: ["org"], 17: ["ropa"], 18: ["reg"] };
   const firstHit = (rx, text) => { const m = rx.exec(text); if (!m) return ""; const a = Math.max(0, text.lastIndexOf(" ", Math.max(0, m.index - 50)) + 1); return text.slice(a, m.index + m[0].length + 70).replace(/\s+/g, " ").trim(); };
   /* Present: every pattern is found. Weak: some are. Missing: none is. This finds wording; a person judges whether it is enough. */
+  const isAr = (t) => { const a = (t.match(/[\u0621-\u064A]/g) || []).length; return a > 200 && a > (t.match(/[a-z]/gi) || []).length; };
   function check(type, text, on) {
     const d = CLAUSES[type]; if (!d) return [];
-    return d.c.filter((c) => !on || on(c.n)).map((c) => { const h = c.rx.map((r) => firstHit(r, text)).filter(Boolean); return { k: c.k, t: c.t, n: c.n, st: h.length === c.rx.length ? "ok" : h.length ? "weak" : "miss", q: h[0] || "" }; });
+    const J = inScope(), ar = isAr(text); if (ar && !d.c.some((c) => c.ar)) return []; // no Arabic wording list for this document: a person reads it
+    return d.c.filter((c) => (!on || on(c.n)) && (!c.j || c.j.some((j) => J.includes(j)))).map((c) => { const named = J.filter((j) => AUTH[j]).map((j) => AUTH[j][1]), rx = [...(ar && c.ar ? c.ar : c.rx), ...(c.auth ? (named.length ? named : ar ? [] : [authAny]) : [])], h = rx.map((r) => firstHit(r, text)).filter(Boolean); return { k: c.k, t: c.t, n: c.n, st: h.length === rx.length ? "ok" : h.length ? "weak" : "miss", q: h[0] || "", ...(c.auth && named.length && h.length < rx.length && !named.some((r) => r.test(text)) ? { need: authOf(J).join(" or ") } : {}) }; });
   }
   /* The four groups initiatives are delivered in, and the Phase 4 module that produces the work. */
   const GROUPS = [["POL", "Policies", "Governance, policies, notices and rules"], ["SYS", "Systems and technology", "Controls, platforms, data architecture and tools"], ["PRO", "Processes", "How people run the record, assessments, requests, breaches, vendors and transfers"], ["LRN", "Learning", "Training, scripts and awareness"]];
   const GO = { A1: "4.4", A4: "4.4", A8: "4.4", A2: "4.1", B1: "1.4", B3: "4.2", B4: "4.1", B5: "4.1", B6: "4.1", B7: "4.1", B8: "4.1", C1: "4.1", C4: "4.3", C5: "4.3", C11: "4.3", C2: "4.5", C3: "4.5", D1: "4.4", D2: "4.1", D4: "4.1", D5: "4.4" };
-  return { LEGAL, ACTS, SUBJ, DATA, SENS, SYS, VEND, VOL, YNN, flags, RL, SCRM, fits, CLAUSES, FT, fileType, AREAF, check, GROUPS, GO };
+  return { LEGAL, ACTS, SUBJ, DATA, SENS, SYS, VEND, VOL, YNN, flags, RL, SCRM, fits, CLAUSES, isAr, FT, fileType, AREAF, check, GROUPS, GO };
 })();

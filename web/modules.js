@@ -11,7 +11,7 @@ function setupAlignment(al,ch){AL=al;CH=ch||[];
   AL.euMembers.forEach(j=>{if(!EUM.includes(j))EUM.push(j);if(!GDPRJ.includes(j))GDPRJ.push(j);if(!CITEJ.includes(j))CITEJ.push(j)});
   EEA3.forEach(j=>{EUM.push(j);GDPRJ.push(j);CITEJ.push(j)});addPlaces()}
 /* Older saved assessments: follow instrument renames in the Atlas and add the new parts. */
-function migrateState(s){const base0=blank();Object.keys(base0).forEach(k=>{if(s[k]==null)s[k]=base0[k]});const ren=A.renames||{};["inst","instSt","instObs"].forEach(k=>{const o=s[k]=s[k]||{};Object.keys(o).forEach(key=>{let n=ren[key];for(let g=0;n&&ren[n]&&ren[n]!==n&&g<20;g++)n=ren[n];if(n&&n!==key){if(o[n]==null)o[n]=o[key];delete o[key]}})});
+function migrateState(s){const base0=blank();Object.keys(base0).forEach(k=>{if(s[k]==null)s[k]=base0[k]});const ren={"SA|Payment Services Provider Regulations (Customer Protection: 11.6 Data protection and confidentiality)":"SA|Implementing Regulations of the Law of Payments and Payment Services",...(A.renames||{})};["inst","instSt","instObs"].forEach(k=>{const o=s[k]=s[k]||{};Object.keys(o).forEach(key=>{let n=ren[key];for(let g=0;n&&ren[n]&&ren[n]!==n&&g<20;g++)n=ren[n];if(n&&n!==key){if(o[n]==null)o[n]=o[key];delete o[key]}})});
   s.req=s.req||{};s.reqEv=s.reqEv||{};s.sa=s.sa||{};s.ai=s.ai||{systems:[],req:{},ev:{}};s.ai.systems=s.ai.systems||[];s.ai.req=s.ai.req||{};s.ai.ev=s.ai.ev||{};
   if(!s.basis){s.basis={};Object.keys((s.profile||{}).juris||{}).forEach(j=>s.basis[j]=s.example?A.iso:"2026-11-28")}
   s.lawReview=s.lawReview||[];s.evOk=s.evOk||{};return s}

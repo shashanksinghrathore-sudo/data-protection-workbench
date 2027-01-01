@@ -42,14 +42,30 @@ export const sets = [
 ["3.4.3","Cloud computing","Cloud use is risk-assessed and approved, with data location, deletion and audit rights settled before contracting.",[4,15],"C4","Cloud risk assessment; SAMA approval"]]},
 { id:"SAMA-OUT", key:"SA|SAMA Rules on Outsourcing", src:"SAMA Rules on Outsourcing (No. 41027017, December 2019)", status:"summary", basis:"Written from the Atlas summary of the Rules; article numbers not shown.", reqs:[
 ["O-1","SAMA no-objection","SAMA's no-objection is obtained before any material outsourcing.",[4,18],"C5","No-objection letters"],
-["O-2","Contract terms","A binding contract gives the bank, its auditors and SAMA access to the provider's records and premises.",[4],"C5","Contracts with access clause"],
+["O-2","Contract terms","A binding contract gives the entity, its auditors and SAMA access to the provider's records and premises.",[4],"C5","Contracts with access clause"],
 ["O-3","Contingency","Each material arrangement has a contingency plan.",[4,8],"C5","Contingency and exit plans"],
 ["O-4","Annual return","An annual outsourcing return is sent to SAMA.",[18],"A4","Filed returns"],
 ["O-5","Customer data","Customer data held by the provider is protected and stays confidential, and transfers abroad meet the PDPL Transfer Regulation.",[4,15],"C4","Transfer risk assessment"]]},
-{ id:"SAMA-PSP", key:"SA|Payment Services Provider Regulations (Customer Protection: 11.6 Data protection and confidentiality)", src:"SAMA Payment Services Provider Regulations, s. 11.6", status:"verified", basis:"Section 11.6 as summarised in the Atlas.", reqs:[
-["11.6-a","Protection of client data","Client and consumer data is protected and kept confidential.",[8],"C3","Data protection controls"],
-["11.6-b","Agents and third parties","The same duty covers data held by agents and other third parties.",[4],"C5","Agent agreements"],
-["11.6-c","Disclosure","Data is disclosed only under one of the listed exceptions.",[1,5],"C1","Disclosure policy and log"]]},
+{ id:"SAMA-PSP", key:"SA|Implementing Regulations of the Law of Payments and Payment Services", src:"Implementing Regulations of the Law of Payments and Payment Services (SAMA, 2023)", status:"verified", basis:"Articles read in English in the SAMA rulebook; requirement wording is ours. Article 131 replaced the 2020 Payment Services Provider Regulations.", reqs:[
+["Art. 27","Outsourcing","SAMA's non-objection is obtained before contracting out a material function, SAMA is told of changes, and the licensee stays liable to clients.",[4],"C5","SAMA non-objection letters; outsourcing register"],
+["Art. 37(1)","Data protection law","The licensee follows data protection law and SAMA's own instructions.",[16],"A3","Compliance register"],
+["Art. 37(2)","Client data","Client data stays confidential, including at agents and third parties, and only authorised staff use it.",[4,8],"C3","Access controls; agent agreements"],
+["Art. 37(3)","Disclosure","Client data is disclosed only to SAMA or another competent authority, or with the client's prior specific written consent.",[1,5],"C1","Disclosure policy, consents and log"],
+["Art. 37(4)","Policies and training","Policies, procedures, controls and staff training protect client data from security risks.",[8],"D1","Training records; security policies"],
+["Art. 38(2)","Required records","Records include consents to payments, security and sign-in logs, complaints, and reports on data protection measures.",[8,17],"B1","Record index; sample logs"],
+["Art. 38(3)","Ten-year retention","The records SAMA requires are kept for at least ten years from creation.",[6],"B6","Retention schedule"],
+["Art. 121(2)","Incident notice to SAMA","SAMA is told at once of a cyber incident classed medium or higher, and of an operational incident that may affect clients.",[9],"B7","Incident procedure; notices sent"]]},
+{ id:"SAMA-PDPL", key:"SA|SAMA circulars on adherence to the PDPL (Nos. 43045328 and 45015218)", src:"SAMA circulars No. 43045328 (23 December 2021) and No. 45015218 (18 September 2023)", status:"verified", basis:"Read in English in the SAMA rulebook; requirement wording is ours.", reqs:[
+["43045328-2","Gap analysis to the board","Gaps against the PDPL and the national data governance rules are assessed, and the board approves a dated plan to close them.",[16],"A3","Gap analysis; board minutes"],
+["43045328-3","Only necessary data","Customers are not made to disclose personal data that the service does not need, directly or through a third party.",[5],"B5","Form and journey review"],
+["45015218-1","Policies aligned","Internal policies and procedures have been changed to match the PDPL as amended and its regulations.",[2,8],"A2","Policy register with review dates"],
+["45015218-2","Half-yearly status to SAMA","The compliance status form goes to SAMA in mid-January and mid-July each year.",[18],"A4","Submitted forms"],
+["45015218-3","SAMA as channel","Questions about applying the PDPL go through SAMA. Confirm with SAMA how breach notices to SDAIA are copied to it.",[9,18],"A4","Correspondence with SAMA"]]},
+{ id:"SAMA-FCP", key:"SA|SAMA Financial Consumer Protection Principles and Rules", src:"SAMA Financial Consumer Protection Principles and Rules (No. 44006639, 2022)", status:"verified", basis:"Principle 6 and Rules 11 and 12 read in the English text; requirement wording is ours.", reqs:[
+["Principle 6","Privacy of consumer information","Mechanisms protect consumers' financial, credit, insurance and personal information, cover every PDPL right, and state why data is collected.",[2,3,5],"B3","Rights procedure; privacy notice"],
+["Rule 11(a)","Secure channels","Every channel is secure and confidential, and infringements are detected and handled.",[8,9],"C3","Channel security tests"],
+["Rule 11(b)","Signed confidentiality form","All permanent, temporary and third-party staff sign the consumer information confidentiality form, and access is limited to authorised people.",[8],"D1","Signed forms; access list"],
+["Rule 12","Loss from weak security","Consumers are compensated for direct loss caused by a breach of an electronic channel or weak security.",[9],"B7","Compensation procedure"]]},
 { id:"SAMA-CIRC", key:"SA|SAMA circular on compliance with customer personal data protection instructions", src:"SAMA circular No. 44043873 (18 December 2022)", status:"verified", basis:"As summarised in the Atlas and the SAMA rulebook.", reqs:[
 ["C-1","No excessive data","Customers are not required to give personal data that the service does not need.",[5],"B5","Form and journey review"],
 ["C-2","Follow SDAIA, NDMO and SAMA rules","Processing follows SDAIA, NDMO and SAMA data protection rules.",[16],"A3","Compliance register"],

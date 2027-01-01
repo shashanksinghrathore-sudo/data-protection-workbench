@@ -104,10 +104,10 @@
 "id": "SA-SAMA-PSP",
 "j": "SA",
 "tier": 2,
-"name": "Payment Services Provider Regulations (Customer Protection: 11.6 Data protection and confidentiality)",
-"ref": "SAMA, issued under the Law of Payments and Payment Services",
+"name": "Implementing Regulations of the Law of Payments and Payment Services",
+"ref": "SAMA, 2023. Article 131 replaced the 2020 Payment Services Provider Regulations",
 "atlas": "Payment Services Provider Regulations",
-"url": "https://www.sama.gov.sa/en-US/payment/Pages/default.aspx",
+"url": "https://rulebook.sama.gov.sa/en/implementing-regulations-payments-and-payment-services-law",
 "applies": {
 "sa": true,
 "licence": [
@@ -116,7 +116,7 @@
 ]
 },
 "why": {
-"any": "The entity holds, or is applying for, a SAMA payment services licence."
+"any": "The entity holds, or is applying for, a SAMA payment services or electronic money licence."
 }
 },
 {
@@ -135,6 +135,40 @@
 },
 "why": {
 "any": "The entity is a SAMA-regulated financial institution."
+}
+},
+{
+"id": "SA-SAMA-PDPL",
+"j": "SA",
+"tier": 2,
+"name": "SAMA circulars on adherence to the PDPL (Nos. 43045328 and 45015218)",
+"ref": "SAMA, 23 December 2021 and 18 September 2023",
+"url": "https://rulebook.sama.gov.sa/en/compliance-updated-personal-data-protection-law-and-its-implementing-regulations",
+"applies": {
+"sa": true,
+"sector": [
+"FIN"
+]
+},
+"why": {
+"any": "The entity is a SAMA-regulated financial institution. The circulars add reporting to SAMA on top of the PDPL."
+}
+},
+{
+"id": "SA-SAMA-FCP",
+"j": "SA",
+"tier": 2,
+"name": "SAMA Financial Consumer Protection Principles and Rules",
+"ref": "SAMA, No. 44006639, 2022",
+"url": "https://rulebook.sama.gov.sa/en/financial-consumer-protection-principles-and-rules",
+"applies": {
+"sa": true,
+"sector": [
+"FIN"
+]
+},
+"why": {
+"any": "Binds banks, finance, insurance, payment and remittance companies that serve consumers."
 }
 },
 {
@@ -189,7 +223,7 @@
 "flag": "processors"
 },
 "why": {
-"any": "The entity outsources functions that involve customer data."
+"any": "The entity outsources functions that involve customer data. The Rules were written for banks; payment licensees must also follow SAMA's outsourcing rules (2023 Implementing Regulations, Art. 27)."
 }
 },
 {
@@ -878,11 +912,11 @@
 {
 "id": "SAMA-01",
 "inst": "SA-SAMA-PSP",
-"art": "PSP Regulations 11.6",
+"art": "Arts. 27, 37 and 38",
 "dom": "Sector: SAMA",
 "w": 3,
 "ctl": "SEC-1",
-"req": "Comply with data protection laws in the Kingdom and SAMA instructions, and protect client data and its confidentiality, including when it is held by a third party or an agent.",
+"req": "Comply with data protection law and SAMA instructions; keep client data confidential, including at agents and third parties; disclose it only to SAMA or another authority, or with the client's prior written consent; and keep the required records for at least ten years.",
 "q": "Are client data protections applied to agents and third parties as well as in-house systems?",
 "good": "Agent and third-party contracts carry confidentiality and security terms; client data held by them is in scope of audits.",
 "ev": [
@@ -902,6 +936,35 @@
 "good": "Documented review of disclosure practices with actions closed.",
 "ev": [
 "Disclosure procedure review"
+]
+},
+{
+"id": "SAMA-06",
+"inst": "SA-SAMA-PDPL",
+"art": "Circular No. 45015218",
+"dom": "Sector: SAMA",
+"w": 3,
+"ctl": "GOV-1",
+"req": "Align policies with the PDPL and its regulations, and send SAMA the compliance status form twice a year, in mid-January and mid-July.",
+"q": "Was the last half-yearly PDPL compliance status sent to SAMA on time?",
+"good": "Filed status forms for each period, with the evidence behind each answer.",
+"ev": [
+"Submitted status forms"
+]
+},
+{
+"id": "SAMA-07",
+"inst": "SA-SAMA-FCP",
+"art": "Principle 6 and Rule 11",
+"dom": "Sector: SAMA",
+"w": 2,
+"ctl": "SEC-1",
+"req": "Protect consumer information wherever it is held, have all staff including third-party staff sign a confidentiality form, and limit access to authorised people.",
+"q": "Have all permanent, temporary and third-party staff signed the consumer information confidentiality form?",
+"good": "Signed forms on file for every person with access, including outsourced staff.",
+"ev": [
+"Signed confidentiality forms",
+"Access list"
 ]
 },
 {
@@ -947,7 +1010,7 @@
 "applies": {
 "flag": "processors"
 },
-"req": "Assess and approve material outsourcing, notify or obtain SAMA's non-objection where the rules require, and control outsourcing of data or services outside the Kingdom.",
+"req": "Assess and approve material outsourcing, obtain SAMA's non-objection before contracting, and control outsourcing of data or services outside the Kingdom.",
 "q": "Is material outsourcing assessed, approved and notified to SAMA as required, including any outside the Kingdom?",
 "good": "Outsourcing register with materiality assessments and SAMA correspondence.",
 "ev": [
