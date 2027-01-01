@@ -92,7 +92,7 @@ telehealth document has expired, article lists exist for Saudi Arabia only, and 
 
 - **RoPA template builder** (step 1.3): asks for the person completing it, functions and products, then builds a workbook
   with a definitions sheet, an input sheet, and one sheet for each function and product.
-- **Information requests by category** (step 1.2): 50 requests in nine categories. Requests and questions for a module
+- **Information requests by category** (step 1.4): 50 requests in nine categories. Requests and questions for a module
   or activity that is out of scope are left out. Requests 1-18 keep their numbers, so older workbooks still import.
 - **Document library**: 24 templates filled from the scope and the RoPA. Official standard clauses are linked, not copied.
 - **Registrations and filings**: 46 entries for 24 regimes in `web/registrations.js`, each with its source and how the
@@ -107,7 +107,11 @@ telehealth document has expired, article lists exist for Saudi Arabia only, and 
 - Transfers stay in scope while the answer is "not sure", or when a recording points to a provider abroad.
 - RoPA import: example text left in a template counts as blank. New ratings for missing impact assessments, balancing assessments and blank fields.
 - Questionnaire: "yes" with work still to come is partial; questions passed to another team stay open.
-- `web/crosscheck.js` lists answers that do not agree (step 2.1). It never picks a side.
+- **Current state** (`web/results.js`): step 1.4 collects open questions, documents, files and logs. Step 2.1 lists what passes, partly
+  passes or fails across the website and app test, the questionnaire, the files and the RoPA. Problems suggest ratings in step 2.2 with their
+  reason. Nothing is suggested as compliant because of a clean file or RoPA, and a "yes" without evidence is shown as such.
+  A client's own logs are kept in `logs`, which its account may write; staff findings stay in `utAuto`. A changed link cancels the agreement.
+- `web/crosscheck.js` lists answers that do not agree (step 1.4). It never picks a side.
 - Website recordings: proxied analytics, cookies and their life, fingerprinting, monitoring tools, regions in host names, missing https header. Store privacy pages are read too.
 - Privacy notices must name the authority of the country, say how to withdraw consent and, in Saudi Arabia, how data is collected, stored and destroyed. Arabic notices are checked; other Arabic documents are left to a person.
 - Tests: `qa/sources/run.mjs`, with invented data only.
@@ -123,7 +127,7 @@ telehealth document has expired, article lists exist for Saudi Arabia only, and 
 
 ## 0.5.2: website and app test, system updates
 
-- **Website and app test** (step 1.5): links and agreement from the client, 32 checks in ten topics that follow the product and the scope,
+- **Website and app test** (links and agreement in step 1.1, test in step 2.1): links and agreement from the client, 32 checks in ten topics that follow the product and the scope,
   file checks for saved pages, recordings and logs, and an optional page check from the server. Problems become gaps in step 2.3.
 - **System and app updates** (step 4.5): each change with its rule, the request to the client, the client's proof, a new test and a
   decision. A test gap closes only after the new test passes. Review and release moved to step 4.6.

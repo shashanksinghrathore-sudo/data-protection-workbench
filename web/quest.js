@@ -159,7 +159,7 @@ const qLinked = (k) => dpqItems().filter((x) => x.link === k && dpqA(x.k)), qBad
 /* The suggestion for a core requirement: its own answer, lowered when a linked question or a user test shows a problem. */
 function dpqSug(k) {
   const own = dpqA(k); let s = QST[own] || ""; if (!own && (QGATE.ids.includes(k) && dpqA("s.ids") === "n" || QGATE.li.includes(k) && dpqA("s.li") === "n" || QGATE.anon.includes(k) && dpqA("s.anon") === "n")) return "NA";
-  if (s !== "N" && s !== "NA" && qLinked(k).some(qBad)) s = "P"; const u = utSug(k); return u && s !== "N" ? u : s;
+  if (s !== "N" && s !== "NA" && qLinked(k).some(qBad)) s = "P"; const u = utSug(k); return resSug(k, u && s !== "N" ? u : s);
 }
 const qArtSug = (ak) => { const x = qAll().find((y) => !y.off && y.arts.includes(ak)); return x ? QST[dpqA(x.k)] || "" : ""; };
 const qSetSug = (k) => QST[dpqA("r." + k)] || "";

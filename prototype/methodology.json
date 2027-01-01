@@ -12,15 +12,15 @@
 "id": "1.1",
 "title": "Organisation and applicable regulations",
 "short": "Organisation",
-"do": "Answer questions about the organisation: type, sector, activities, people, data, systems and countries. Then confirm the regulations the Atlas finds for it.",
-"produce": "Confirmed list of regulations, each with the reason it applies."
+"do": "Answer questions about the organisation: type, sector, activities, people, data, systems and countries. Add the links to its websites and apps, with the agreement to test them. Then confirm the regulations the Atlas finds for it.",
+"produce": "Confirmed list of regulations, each with the reason it applies, and the agreement to test."
 },
 {
 "id": "1.2",
-"title": "Questionnaire and files",
+"title": "Questionnaire",
 "short": "Questionnaire",
-"do": "Answer the data protection questionnaire here or in Excel, and upload the organisation's documents.",
-"produce": "Answers on every area of data protection, and a list of files by type."
+"do": "Answer the data protection questionnaire here or in Excel. It follows the answers in step 1.1.",
+"produce": "Answers on every area of data protection."
 },
 {
 "id": "1.3",
@@ -31,17 +31,17 @@
 },
 {
 "id": "1.4",
+"title": "Current-state review",
+"short": "Current state",
+"do": "Ask the questions that are still open, collect the documents and evidence, and upload files, logs and recordings. They show how things work today.",
+"produce": "Answers, files and logs that show the current state."
+},
+{
+"id": "1.5",
 "title": "Record of processing (RoPA)",
 "short": "RoPA",
 "do": "Start from a sample RoPA for the sector, departments and activities. Edit it here, or download it, have departments complete it and upload it again.",
 "produce": "RoPA for the organisation, with blanks marked."
-},
-{
-"id": "1.5",
-"title": "Website and app test",
-"short": "Website and app",
-"do": "Add the links to the websites and apps, then test them as a normal user: privacy policy, consent, sign-up, permissions, requests, deletion and security. Problems become gaps in step 2.3.",
-"produce": "Test results with what was seen, and the gaps they show."
 }
 ]
 },
@@ -53,16 +53,16 @@
 "steps": [
 {
 "id": "2.1",
-"title": "Open questions and files",
-"short": "Open items",
-"do": "Send the client the questions and files that are still missing. The list comes from the Phase 1 answers; add your own questions.",
-"produce": "Complete facts for the gap analysis."
+"title": "Current-state results",
+"short": "Results",
+"do": "Run the website and app test, then see what passes and what fails across the test, the questionnaire, the files and the RoPA.",
+"produce": "One list of results: pass, partly, fail, no evidence or not checked."
 },
 {
 "id": "2.2",
 "title": "Compliance gaps",
 "short": "Gaps",
-"do": "Rate each requirement of every regulation that applies. Ratings are suggested from the questionnaire; check them against the files.",
+"do": "Rate each requirement of every regulation that applies. Ratings are suggested from the results in step 2.1; check them against the files.",
 "produce": "Status and finding for each requirement and article."
 },
 {

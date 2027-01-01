@@ -1,4 +1,4 @@
-// Website test, step 1.5: intellect& staff open a client's public page. The page is returned to the browser, which checks it. Nothing is stored here.
+// Website test, step 2.1: intellect& staff open a client's public page. The page is returned to the browser, which checks it. Nothing is stored here.
 import { Router } from "express";
 import { z } from "zod";
 import { STAFF, audit, canAccessOrg, rateLimit } from "../security.js";

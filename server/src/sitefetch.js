@@ -1,4 +1,4 @@
-// Opens one public web page for the website test in step 1.5. Because staff choose the address, every connection is
+// Opens one public web page for the website test in step 2.1. Because staff choose the address, every connection is
 // checked: only public addresses, the usual ports, few redirects, limited size and time. Scripts on the page never run.
 import dns from "node:dns/promises";
 import http from "node:http";

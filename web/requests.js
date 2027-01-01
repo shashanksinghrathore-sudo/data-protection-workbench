@@ -72,7 +72,7 @@
     const rows = T.list.filter((q) => (st === "open" ? ["requested", "submitted"].includes(q.status) : st === "mine" ? mine(q) : st === "overdue" ? q.overdue : !st || q.status === st) && (!s || (q.title + " " + q.details).toLowerCase().includes(s)));
     $("#rows").innerHTML = rows.map((q) => `<tr class="${T.open === q.id ? "sel" : ""}"><td style="min-width:240px"><button class="at" data-open="${q.id}" type="button">${esc(q.title)}</button></td>
       <td>${esc(q.assignee || "Anyone at the client")}</td><td style="white-space:nowrap">${fmt(q.dueDate) || '<span class="sub">No date</span>'}</td><td>${stat(q)}</td><td>${q.files.length || ""}</td></tr>`).join("") ||
-      `<tr><td colspan="5">${T.list.length ? "Nothing matches this filter." : manager() ? "No requests yet. Create one here, or in the workbench from step 1.2, 2.2 or 2.3." : "Nothing has been requested yet."}</td></tr>`;
+      `<tr><td colspan="5">${T.list.length ? "Nothing matches this filter." : manager() ? "No requests yet. Create one here, or in the workbench from step 1.4, 2.2 or 2.3." : "Nothing has been requested yet."}</td></tr>`;
   }
 
   function renderExpiry() {

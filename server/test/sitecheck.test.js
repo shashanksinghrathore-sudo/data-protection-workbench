@@ -1,4 +1,4 @@
-// Website test (step 1.5) and system updates (step 4.5) on the server: who may open a page, which addresses are refused, and what each side can change.
+// Website test (step 2.1) and system updates (step 4.5) on the server: who may open a page, which addresses are refused, and what each side can change.
 // Run with: TEST_DATABASE_URL=postgres://... npm test   (the database is wiped first)
 import assert from "node:assert/strict";
 import http from "node:http";

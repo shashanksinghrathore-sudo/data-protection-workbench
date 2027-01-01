@@ -20,7 +20,7 @@ const grab = (k) => p.evaluate(async (k) => { const o = save; let got; save = as
 const sheets = (b64) => p.evaluate((b) => { const wb = XLSX.read(b, { type: "base64" }); return wb.SheetNames.map((n) => [n, XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, defval: "" })]); }, b64);
 
 await T("RoPA template: only the selected functions and one sheet per product", async () => {
-  await p.evaluate(() => { S = blank(); Object.assign(S.profile, { name: "Dune Pay (UAT)", sector: "FIN", juris: { SA: "est", UK: "people" } }); go("1.4"); document.querySelector('[data-keep="rt"]').open = true; });
+  await p.evaluate(() => { S = blank(); Object.assign(S.profile, { name: "Dune Pay (UAT)", sector: "FIN", juris: { SA: "est", UK: "people" } }); go("1.5"); document.querySelector('[data-keep="rt"]').open = true; });
   await p.click('[data-rtall="0"]'); await p.click('[data-rtfn="Business operations"]'); await p.click('[data-rtfn="Product"]');
   await p.fill("#rt-person", "Test Person"); await p.fill("#rt-role", "Operations lead"); await p.fill("#rt-dpo", "dpo@dune.test");
   await p.fill("#rt-products", "Corporate cards\nExpense app / mobile: a very long product name"); await p.locator("#rt-products").blur(); await p.waitForTimeout(200); await shot("ropa");
@@ -41,7 +41,7 @@ await T("RoPA template: awkward names stay unique and legal; separate files", as
 await T("Information requests: categories, and only what the scope needs", async () => {
   const r = await p.evaluate(() => { const at = (f) => { Object.assign(S.profile.fw, f.fw); Object.assign(S.profile.flags, f.flags); X = compute(); return { r: rfiIdx(), d: survDoms().map((x) => x[0]) }; }; const off = at({ fw: { dm: false }, flags: { ai: false } }), on = at({ fw: { dm: true }, flags: { ai: true } }), ai = at({ fw: { dm: false }, flags: { ai: true } }); at({ flags: { ai: false } }); return { off, on, ai, dm: M.rfi.map((_, i) => i).filter((i) => M.rfiMeta[i].cat === "dm"), all: M.rfi.length }; });
   ok(!r.off.r.some((i) => r.dm.includes(i)) && r.off.d.join() === "PDP,SEC,TPV", "data management items shown while off: " + r.off.d); ok(r.on.d.includes("DG") && r.dm.every((i) => r.on.r.includes(i)), "module on lacks items"); ok(r.ai.r.includes(8) && r.ai.d.includes("AIG"), "AI items missing when only AI is on");
-  await p.evaluate(() => { ui.sub["1.2"] = "rfi"; go("1.2"); }); ok((await p.locator("tr.cat").count()) >= 6, "category headings missing"); await shot("rfi"); await p.click('[data-rficat="cyb"]'); ok((await p.locator("tr.cat").count()) === 1, "filter");
+  await p.evaluate(() => { ui.sub["1.4"] = "rfi"; go("1.4"); }); ok((await p.locator("tr.cat").count()) >= 6, "category headings missing"); await shot("rfi"); await p.click('[data-rficat="cyb"]'); ok((await p.locator("tr.cat").count()) === 1, "filter");
   const w = (await sheets((await grab("survey-xlsx")).b64)).filter(([n]) => n !== "Regulations").map(([n, r]) => [n, r.filter((x) => !/^SAMA-CIRC/.test(x[0]))]); /* the register and the SAMA circular name NDMO themselves */ ok(!JSON.stringify(w).includes("NDMO"), "workbook mentions NDMO while the module is off"); return `${r.off.r.length} of ${r.all} without the module, ${r.on.r.length} with it`;
 });
 await T("Questionnaire workbook: answers import by number, and drive ratings", async () => {
@@ -64,8 +64,8 @@ await T("Compliance map: adapts to a government entity, and manual status wins",
   ok(!r.a.includes("dmo") && r.b.includes("dmo") && r.b.includes("open"), "government steps"); ok(r.n && r.d, "manual status"); ok(r.blankDone.join() === "" || r.blankDone.join() === "scope", "done in an empty assessment: " + r.blankDone); for (const f of ["docx", "pdf", "xlsx"]) ok((await grab("map-" + f)).size > 3000, f); return r.a.length + " steps private, " + r.b.length + " government";
 });
 await T("Old saved assessments still open; new pages fit a phone and render in Arabic", async () => {
-  const miss = await p.evaluate(async () => { const o = example(); for (const k of ["docs", "regs", "map", "rt"]) delete o[k]; S = migrateState(o); for (const v of ["1.2", "1.4", "R.lib", "T.reg", "T.map"]) go(v); return 1; }); ok(miss, "x");
-  await p.setViewportSize({ width: 390, height: 844 }); const w = []; for (const v of ["1.2", "1.4", "R.lib", "T.reg", "T.map"]) { await p.evaluate((v) => go(v), v); await p.waitForTimeout(150); const x = await p.evaluate(() => document.documentElement.scrollWidth); if (x > 391) w.push(v + ":" + x); if (v === "T.map") await shot("map-phone"); } ok(!w.length, "too wide " + w);
+  const miss = await p.evaluate(async () => { const o = example(); for (const k of ["docs", "regs", "map", "rt"]) delete o[k]; S = migrateState(o); for (const v of ["1.2", "1.4", "1.5", "2.1", "R.lib", "T.reg", "T.map"]) go(v); return 1; }); ok(miss, "x");
+  await p.setViewportSize({ width: 390, height: 844 }); const w = []; for (const v of ["1.2", "1.4", "1.5", "2.1", "R.lib", "T.reg", "T.map"]) { await p.evaluate((v) => go(v), v); await p.waitForTimeout(150); const x = await p.evaluate(() => document.documentElement.scrollWidth); if (x > 391) w.push(v + ":" + x); if (v === "T.map") await shot("map-phone"); } ok(!w.length, "too wide " + w);
   await p.setViewportSize({ width: 1280, height: 950 }); await p.evaluate(async () => { await DPW_LANG.set("ar"); go("T.map"); }); await p.waitForTimeout(300); await shot("map-ar"); await p.evaluate(() => DPW_LANG.set("en"));
 });
 await T("No console errors and nothing loaded from outside", async () => ok(!errs.length && !ext.length, JSON.stringify([errs.slice(0, 5), ext.slice(0, 3)])));

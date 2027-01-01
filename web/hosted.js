@@ -132,7 +132,7 @@
     // After every render, add the hosted-only panels (evidence, remediation tracker).
     const r0 = window.render;
     window.render = function () { r0(); try { afterRender(); } catch (e) { console.error(e); } };
-    // Bulk upload in step 1.2: optionally keep the files as evidence as well.
+    // Bulk upload in step 1.4: optionally keep the files as evidence as well.
     const i0 = window.ingest;
     if (i0) window.ingest = function (list) {
       const files = [...list];
@@ -186,7 +186,7 @@
         const name = (src.name + " (reassessment " + new Date().toLocaleDateString("en-GB", { month: "short", year: "numeric" }) + ")").slice(0, 200);
         const st = src.state;
         (st.wp || []).forEach((w) => { delete w.self; delete w.ai; delete w.asked; delete w.legal; delete w.rel; }); st.cdocs = {}; st.regOk = null;
-        st.ut = {}; st.utAuto = []; st.sysReq = {}; st.sysA = {}; // a reassessment tests the product again
+        st.ut = {}; st.utAuto = []; st.logs = []; st.sysReq = {}; st.sysA = {}; // a reassessment tests the product again
         Object.entries(st.chg || {}).forEach(([k, v]) => (k === "own" ? v : [v]).forEach((x) => { delete x.dec; delete x.shots; delete x.ev; }));
         st.evOk = {}; // a consultant's reason belongs to the assessment it was given for
         const a = (await api("POST", "/api/assessments", { orgId: src.orgId, name, state: st, gaps: src.gaps })).assessment;

@@ -27,7 +27,7 @@ Fictional organisations only ("Dune Clinic (UAT)", "Dune Pay (UAT)", "Meridian F
 
 | Suite | Result |
 |---|---|
-| Journey through all four phases, both versions, file exchange, exports, phone width (`node qa/journey/run.mjs`) | 24 of 24 |
+| Journey through all four phases, both versions, file exchange, exports, phone width (`node qa/journey/run.mjs`) | 36 of 36 |
 | Country content: articles, transfer routes, flows, wording check (`node qa/project/run.mjs`) | 9 of 9 |
 | Toolkit (`node qa/toolkit/run.mjs`) | 11 of 11 |
 | Sample-firm scenarios | 100 of 100 |

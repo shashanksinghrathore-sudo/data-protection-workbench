@@ -4,7 +4,7 @@
 globalThis.DPW_ACCESS = (() => {
   const obj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {}), arr = (v) => (Array.isArray(v) ? v : []);
   // What a client account writes. Everything else in the assessment is intellect&'s.
-  const WRITE = ["profile", "dpq", "rfi", "survey", "ropa", "rt", "collect", "qaA", "cdocs", "visited", "applinks", "sysA", "qbaseC"];
+  const WRITE = ["profile", "dpq", "rfi", "survey", "ropa", "rt", "collect", "qaA", "cdocs", "visited", "applinks", "logs", "sysA", "qbaseC"];
   const copy = (v) => JSON.parse(JSON.stringify(v));
   // Key order must not matter: the database reorders the keys of stored objects.
   const canon = (v) => (Array.isArray(v) ? "[" + v.map(canon).join(",") + "]" : v && typeof v === "object" ? "{" + Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => JSON.stringify(k) + ":" + canon(v[k])).join(",") + "}" : JSON.stringify(v ?? null));

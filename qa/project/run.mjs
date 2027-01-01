@@ -48,7 +48,7 @@ await T("Officer rule and wording check, in English and Arabic", async () => {
 });
 await T("Project file: round trip, and a hostile file is made harmless", async () => {
   const r = await p.evaluate(() => { S.evOk = { "area:1": { reason: "trusted by me", by: "x" } }; const t = JSON.stringify({ kind: "dpw-project", state: S }); const a = pjLoad(t); const same = a.ropa.length === S.ropa.length && a.flows[0].tra.a === S.flows[0].tra.a && a.profile.name === S.profile.name; const e = JSON.parse(t); e.state.ropa[0].id = '"><img src=x onerror=window.pwn=1>'; e.state.partners[0].name = "<script>window.pwn=1</scr" + "ipt>"; e.state.profile.juris["ZZ<b>"] = "est"; let refused = 0; const tr = (x) => { try { pjLoad(JSON.stringify(x)); } catch { refused++; } }; tr(e); delete e.state.profile.juris["ZZ<b>"]; const h = pjLoad(JSON.stringify(e)); tr({}); tr({ kind: "dpw-project", state: { v: 1 } }); tr([]); return { same, ok: Object.keys(a.evOk).length, refused, id: h.ropa[0].id, h: JSON.stringify(h) }; });
-  ok(r.same && r.ok === 0 && r.refused === 4, JSON.stringify(r).slice(0, 200)); await p.evaluate((h) => { S = JSON.parse(h); changed(); for (const v of ["1.4", "4.3", "4.2", "4.4", "4.5", "4.6", "1.5", "2.3"]) go(v); }, r.h); ok(!(await p.evaluate(() => window.pwn)), "script ran");
+  ok(r.same && r.ok === 0 && r.refused === 4, JSON.stringify(r).slice(0, 200)); await p.evaluate((h) => { S = JSON.parse(h); changed(); for (const v of ["1.4", "4.3", "4.2", "4.4", "4.5", "4.6", "1.5", "2.1", "2.3"]) go(v); }, r.h); ok(!(await p.evaluate(() => window.pwn)), "script ran");
   
 });
 await T("Outside Saudi Arabia, and with an old saved assessment", async () => {

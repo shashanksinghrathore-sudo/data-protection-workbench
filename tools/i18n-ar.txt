@@ -955,7 +955,6 @@ Ask the client|اسأل العميل
 Documents and files|المستندات والملفات
 RoPA rows to complete|صفوف السجل المطلوب استكمالها
 Compliance gaps|فجوات الامتثال
-Open step 2.1|فتح الخطوة 2.1
 Gaps by regulation|الفجوات حسب النظام
 No gaps rated.|لم تُقيَّم أي فجوات.
 Governance, policies, notices and rules|الحوكمة والسياسات والإشعارات والقواعد
@@ -1141,3 +1140,35 @@ Limits to check|قيود يجب التحقق منها
 Adopted, but not in force yet. Plan for it.|معتمد ولم يدخل حيز النفاذ بعد. استعد له.
 People in the US can opt out of sale, sharing and targeted advertising|يستطيع المقيمون في الولايات المتحدة رفض بيع بياناتهم ومشاركتها والإعلانات الموجهة
 The site obeys a browser opt-out signal|يستجيب الموقع لإشارة الرفض من المتصفح
+Current-state review|مراجعة الوضع الحالي
+Current-state results|نتائج الوضع الحالي
+Results|النتائج
+Questions|الأسئلة
+Documents and evidence|الوثائق والأدلة
+Upload files|رفع الملفات
+Logs and recordings|السجلات والتسجيلات
+Logs, recordings and saved pages|السجلات والتسجيلات والصفحات المحفوظة
+All results|كل النتائج
+What passes and what fails|ما ينجح وما لا ينجح
+Said yes, no evidence|أُجيب بنعم دون دليل
+Not checked|لم يُفحص
+Fail, to confirm|غير ناجح، بانتظار التأكيد
+Partly, to confirm|جزئي، بانتظار التأكيد
+Received, to read|وردت، بانتظار القراءة
+Identify the gaps|تحديد الفجوات
+Run the test|تشغيل الاختبار
+Open the test|فتح الاختبار
+Start the test|بدء الاختبار
+Agreement to the test|الموافقة على الاختبار
+Agreed by (name and role)|الموافِق (الاسم والمنصب)
+5. Websites and apps|5. المواقع والتطبيقات
+6. Scope of the assessment|6. نطاق التقييم
+7. Regulations that apply|7. الأنظمة المنطبقة
+6. Regulations that apply|6. الأنظمة المنطبقة
+Upload completed questionnaire|رفع الاستبيان المكتمل
+Still open|ما زال معلقًا
+Open step 1.4|فتح الخطوة 1.4
+Open step 1.1|فتح الخطوة 1.1
+Add every website, app and customer portal that collects personal data.|أضف كل موقع وتطبيق وبوابة عملاء تجمع بيانات شخصية.
+The organisation has no website or app.|لا يوجد لدى الجهة موقع أو تطبيق.
+The organisation has not agreed to the test yet.|لم توافق الجهة على الاختبار بعد.
