@@ -1223,3 +1223,6 @@ Prepare the implementation plan|إعداد خطة التنفيذ
 Open the plan|فتح الخطة
 Update the plan|تحديث الخطة
 Assess these flows in step 4.2|تقييم هذه التدفقات في الخطوة 4.2
+Training material or attendance records|مواد التدريب أو سجلات الحضور
+Transfer safeguard or transfer risk assessment|ضمانات النقل أو تقييم مخاطر النقل
+No open gap is linked to it any more. The record of the work stays here.|لم تعد هناك فجوة مفتوحة مرتبطة بها. يبقى سجل العمل هنا.

@@ -92,11 +92,13 @@ const QA = [["", "Choose"], ["y", "Yes"], ["p", "Partly"], ["n", "No"], ["ns", "
 const qaNorm = (v) => { const t = String(v || "").trim().toLowerCase(); return !t ? "" : /^not sure|don.?t know|unsure/.test(t) ? "ns" : /^(n\/?a\b|does not apply|not applicable)/.test(t) ? "na" : /^(partl|partial|in progress)/.test(t) ? "p" : /^(y(es)?\b|compliant|in place)/.test(t) ? "y" : /^(no\b|n$|non)/.test(t) ? "n" : ""; };
 /* Files: what was uploaded, its type, and its text (kept so that documents can be checked and updated in Phase 4). */
 const FMAX = 60000, FSUM = 2.5e6;
-const RFIT = { policy: 18, notice: 19, hrnotice: 19, dsr: 22, retention: 25, brp: 24, consent: 21, dpa: 33, vendor: 34, aipol: 49, dpia: 23, ropa: 17, sec: 36, cert: 41, org: 20, reg: 30 };
+const RFIT = { policy: 18, notice: 19, hrnotice: 19, dsr: 22, retention: 25, brp: 24, consent: 21, dpa: 33, vendor: 34, aipol: 49, dpia: 23, ropa: 17, sec: 36, cert: 41, org: 20, reg: 30, train: 26, scc: 35, find: 31 };
 function fileAdd(name, text, type) {
   const t = String(text || ""), L0 = (S.files = S.files || []), room = FSUM - L0.reduce((s, f) => s + (f.text || "").length, 0), cut = t.slice(0, Math.max(0, Math.min(FMAX, room)));
-  const ex = L0.find((f) => f.name === name && (f.own === "staff") === !isClient()), f = ex || { id: uid() };
-  Object.assign(f, { name: String(name).slice(0, 200), type: type || IN.fileType(name, t), text: cut, cut: cut.length < t.length || undefined, own: isClient() ? "client" : "staff", at: today() });
+  const same = L0.filter((f) => f.name === String(name).slice(0, 200) && (f.own === "staff") === !isClient());
+  // One document can serve two slots. An unsorted copy is sorted; a copy of another type stays where it is.
+  const ex = type ? same.find((f) => f.type === type) || same.find((f) => !f.type || f.type === "other") : same[0], f = ex || { id: uid() };
+  Object.assign(f, { name: String(name).slice(0, 200), type: type || (same.length > 1 ? f.type : IN.fileType(name, t)), text: cut, cut: cut.length < t.length || undefined, own: isClient() ? "client" : "staff", at: today() });
   if (!ex) L0.push(f);
   const r = RFIT[f.type]; if (r != null && rfiOn(r)) { const o = (S.rfi[r] = S.rfi[r] || {}); if (!o.avail) o.avail = "Yes"; if (o.status !== "Received") o.status = "Received"; if (!String(o.doc || "").includes(f.name)) o.doc = [o.doc, f.name].filter(Boolean).join("; "); }
   return f;
@@ -173,8 +175,8 @@ function openAuto() {
   locRows().forEach((r) => { const m = locGaps(r); if (m.length) o.push({ g: "org", id: "loc:" + r.id, tab: "loc", t: `Data flow to ${r.to ? cName(r.to) : "a country not named"}`, d: "Missing " + m.join(", "), go: "1.1" }); });
   // The short lists only. Detailed questions count when the client is asked them, or when one was answered "not sure".
   dpqItems().forEach((x) => { const a = dpqRaw(x.k), det = !x.dec && x.part !== "sum" && !x.own; if (a === "ns" || (!a && (!det || (S.qcfg || {}).full))) o.push({ g: "dpq", id: "dpq:" + x.ref, t: x.t, d: x.ref + " · " + x.area + (a ? " · answered: not sure" : ""), go: x.dec ? "1.2" : "1.4", ...(x.dec ? {} : { t14: det ? "dp" : "qf" }) }); });
-  const want = new Set(allNeed().filter((t) => !FOPT.has(t) && !filesOf(t).length).map((t) => RFIT[t]));
-  rfiIdx().forEach((i) => { const r = S.rfi[i] || {}; if (!want.has(i) && !r.avail && !r.status) return; if (r.status !== "Received" && r.status !== "Not available" && r.avail !== "No") o.push({ g: "rfi", id: "doc:" + (i + 1), t: M.rfi[i], d: r.avail === "Yes" ? "Said to exist, file not received" : "Not received", go: "1.4", t14: want.has(i) ? "qf" : "rfi" }); });
+  const want = new Set(allNeed().filter((t) => !FOPT.has(t) && !filesOf(t).length && !noFile(t)).map((t) => RFIT[t])), typ = (i) => allNeed().find((t) => RFIT[t] === i && !FOPT.has(t) && !filesOf(t).length);
+  rfiIdx().forEach((i) => { const r = typ(i) ? rfiFor(typ(i)) : S.rfi[i] || {}; if (!want.has(i) && !r.avail && !r.status) return; if (r.status !== "Received" && r.status !== "Not available" && r.avail !== "No") o.push({ g: "rfi", id: "doc:" + (i + 1), t: M.rfi[i], d: r.avail === "Yes" ? "Said to exist, file not received" : "Not received", go: "1.4", t14: want.has(i) ? "qf" : "rfi" }); });
   if (!alGet().none) { if (!alList().some((x) => alUrl(x.url))) o.push({ g: "app", id: "app:link", t: "Links to the websites and apps", d: "No link given", go: "1.1", tab: "org" }); else if (!alGet().ok) o.push({ g: "app", id: "app:ok", t: "Agreement to test the websites and apps", d: "Not given", go: "1.1", tab: "org" }); }
   const vis = ropaVis().filter((c) => !["comments", "joint", "rep", "xsafe", "pctl", "pcat", "permit", "dpiaref", "notif", "breachlog"].includes(c[0]));
   S.ropa.forEach((r) => { const m = vis.filter((c) => (c[0] === "transfer" ? xferOpen(r.transfer) : placeholder(r[c[0]])) && !(c[0] === "xdest" && !yes(r.transfer))).map((c) => c[1]); if (m.length || r.sug) o.push({ g: "ropa", id: "ropa:" + r.id, t: r.activity || "Unnamed activity", d: `${r.dept}: ${r.sug ? "suggested row, to confirm. " : ""}${m.length ? "Missing " + m.slice(0, 5).join(", ").toLowerCase() + (m.length > 5 ? ` and ${m.length - 5} more` : "") : ""}`, go: "1.5" }); });

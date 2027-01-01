@@ -150,3 +150,22 @@ It found one bug, now fixed: two templates had uneven blank tables when the RoPA
 
 Not tested: signing in to any regulator's portal. The registration steps come from official pages, law texts and
 commentary, and some official sites could not be opened from the test environment. Each entry says which.
+
+## 0.6: steps reordered, file check, Phase 4 by type of work (1 January 2027)
+
+| Check | Result |
+|---|---|
+| New steps (`qa/flow/run.mjs`) | 17 of 17 |
+| Other browser suites (questionnaire, journey, project, toolkit, sources, world) | 11, 36, 9, 11, 26 and 19, all passed |
+| Sample-firm scenarios | 100 of 100 |
+| Server tests | 95 of 95 |
+| Acceptance tests | 48 of 48, and 23 of 23 in the 0.3 suite |
+
+Ten rounds over a hundred business profiles, and five rounds with one real client's material, found these faults, all fixed:
+regulator observations did not reach articles or key areas; 14 countries had no article references; 15 kinds of DPIA stopped
+with an error; a record id in a saved file could carry markup; the tool's own drafts failed its own check; implementation
+plans did not list their findings; an old scoping answer kept an article out after the facts changed; a second slot emptied
+the first; finished initiatives disappeared with their proof.
+
+Not tested: AI reading with a live model, the website test on real sites from a server, single sign-on, Docker and real hosting.
+No lawyer has reviewed the content.

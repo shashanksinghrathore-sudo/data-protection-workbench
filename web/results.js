@@ -38,13 +38,13 @@ function ropaRows() {
 
 /* ---------- Files and documents ---------- */
 // The requirement that the wording of each type of document supports.
-const FCK = { policy: "8.2", notice: "2.0", hrnotice: "2.1", consent: "1.1", dsr: "3.0", retention: "6.1", brp: "9.0", dpa: "4.0", vendor: "4.1", aipol: "14.1", dpia: "10.1", sec: "8.1", org: "16.0", reg: "18.0", cert: "8.5" };
+const FCK = { policy: "8.2", notice: "2.0", hrnotice: "2.1", consent: "1.1", dsr: "3.0", retention: "6.1", brp: "9.0", dpa: "4.0", vendor: "4.1", aipol: "14.1", dpia: "10.1", sec: "8.1", org: "16.0", reg: "18.0", cert: "8.5", train: "8.4", scc: "15.1" };
 function docRows() {
   const out = [], low = (t) => t.charAt(0).toLowerCase() + t.slice(1);
   (S.files || []).forEach((f) => { const r = fileReport(f), k = FCK[f.type], must = r.facts.filter((x) => x.lv === "must"); if (!r.n && !r.facts.length) return; const miss = r.ck.filter((c) => c.st !== "ok"), rest = r.facts.filter((x) => x.lv !== "must");
     out.push({ src: "doc", k: areaOn(+String(k).split(".")[0]) ? k : undefined, n: k ? +k.split(".")[0] : 8, t: `${nm(IN.FT, f.type) || "File"}: ${f.name}`, st: r.st, d: [miss.length ? `Does not fully cover: ${listed(miss.map((c) => low(c.t)), 10)}.` : r.n ? `Has wording for all ${r.n} required points. Read it to confirm.` : "", ...must.map((x) => x.m + "."), rest.length ? "To check: " + rest.map((x) => low(x.m)).join("; ") + "." : ""].filter(Boolean).join(" "), go: "1.4", tab: "chk" }); });
   const want = new Map(); allNeed().filter((t) => !filesOf(t).length).forEach((t) => { if (!want.has(RFIT[t])) want.set(RFIT[t], t); });
-  rfiIdx().forEach((i) => { const r = S.rfi[i] || {}, ty = want.get(i); if (!ty && !r.avail && !r.status && !r.doc) return; const no = r.avail === "No" || r.status === "Not available", rec = r.status === "Received", sup = evSup("rfi:" + (i + 1)), k = no && ty && !FOPT.has(ty) && areaOn(+FCK[ty].split(".")[0]) ? FCK[ty] : undefined;
+  rfiIdx().forEach((i) => { const ty = want.get(i), r = ty ? rfiFor(ty) : S.rfi[i] || {}; if (!ty && !r.avail && !r.status && !r.doc) return; const no = r.avail === "No" || r.status === "Not available", rec = r.status === "Received", sup = evSup("rfi:" + (i + 1)), k = no && ty && !FOPT.has(ty) && areaOn(+FCK[ty].split(".")[0]) ? FCK[ty] : undefined;
     if (ty && FOPT.has(ty) && !r.avail && !r.status) return;
     out.push({ src: "doc", k, n: k ? +k.split(".")[0] : 0, t: ty ? nm(IN.FT, ty) : M.rfi[i], st: no ? "N" : r.avail === "Partial" ? "P" : rec || sup || r.avail === "Yes" ? "K" : "U", d: no ? "The organisation does not have it." : r.avail === "Partial" ? "Exists only in part." : rec || sup ? "Received. Nobody has recorded yet that it meets the requirement." : r.avail === "Yes" ? "Said to exist, file not received." : "Not received.", x: [r.doc, r.comment].filter(Boolean).join(". "), go: "1.4", tab: ty ? "qf" : "rfi", lab: !no && (rec || sup) ? "Received, to read" : "" }); });
   return out;

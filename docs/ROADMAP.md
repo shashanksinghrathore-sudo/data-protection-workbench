@@ -130,7 +130,7 @@ telehealth document has expired, article lists exist for Saudi Arabia only, and 
 - **Website and app test** (links and agreement in step 1.1, test in step 2.1): links and agreement from the client, 32 checks in ten topics that follow the product and the scope,
   file checks for saved pages, recordings and logs, and an optional page check from the server. Problems become gaps in step 2.3.
 - **System and app updates** (step 4.5): each change with its rule, the request to the client, the client's proof, a new test and a
-  decision. A test gap closes only after the new test passes. Review and release moved to step 4.6.
+  decision. A test gap closes only after the new test passes. Review and release is now step 4.7, and system updates are in step 4.4.
 - Not done: automatic testing of installed apps or of pages behind a sign-in, and a browser on the server that runs page scripts.
 
 ## 0.5.7: tested on a hundred business profiles

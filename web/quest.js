@@ -116,9 +116,11 @@ const QCTY = [
 const qHas = (f, P) => { const v = String(P[f] || "").trim(); if (!v) return false; if (f === "dpo") return !!P.dpoq; if (f === "reg") return !!P.regq; if (f === "dpia") return /mandator|required|must|filed/i.test(v); return !/^(none|no general|not specified|no transfer restriction|no data protection)/i.test(v); };
 
 /* ---------- Build ---------- m = { c, regs, pdpl, insts } */
+// A "no" counts only while its question is asked. When step 1.1 changes, an old answer must not keep an article out.
+const decNo = (id) => { if (((S.dpq || {})["s." + id] || {}).a !== "n" || ((S.qcfg || {}).off || {})["s." + id]) return false; const q = asQ(), d = QDEC.find((x) => x[0] === id); return !!d && !!d[4](q, { ...IN.flags(q), ...(locAbroad().length ? { transfers: 1 } : {}) }, (k, ...v) => (q[k] || []).some((x) => v.includes(x))); };
 function qBuild(m) {
   const q = asQ(), D = S.dpq || {}, cfg = S.qcfg || {}, F0 = IN.flags(q), hasV = (k, ...v) => (q[k] || []).some((x) => v.includes(x)), out = [], c = m.c; if (!c.J.length) return out;
-  const gated = new Set(Object.entries(QGATE).filter(([id]) => (D["s." + id] || {}).a === "n").flatMap(([, l]) => l)), area = (n) => (m.pdpl.find((x) => x.a.n === n) || {}).a;
+  const gated = new Set(Object.entries(QGATE).filter(([id]) => decNo(id)).flatMap(([, l]) => l)), area = (n) => (m.pdpl.find((x) => x.a.n === n) || {}).a;
   const add = (x) => out.push({ need: "", laws: [], lk: [], arts: [], link: "", because: "", ...x });
   // 1. Decision questions
   const outF = locAbroad().length ? { transfers: 1 } : {};
@@ -163,7 +165,7 @@ const dpqDone = () => { const l = dpqItems(); return [l.filter((x) => dpqA(x.k))
 const qLinked = (k) => dpqItems().filter((x) => x.link === k && dpqA(x.k)), qBad = (x) => !x.dec && ["n", "p"].includes(dpqA(x.k));
 /* The suggestion for a core requirement: its own answer, lowered when a linked question or a user test shows a problem. */
 function dpqSug(k) {
-  const own = dpqA(k); let s = QST[own] || ""; if (!own && (QGATE.ids.includes(k) && dpqA("s.ids") === "n" || QGATE.li.includes(k) && dpqA("s.li") === "n" || QGATE.anon.includes(k) && dpqA("s.anon") === "n")) return "NA";
+  const own = dpqA(k); let s = QST[own] || ""; if (!own && (QGATE.ids.includes(k) && decNo("ids") || QGATE.li.includes(k) && decNo("li") || QGATE.anon.includes(k) && decNo("anon"))) return "NA";
   if (s !== "N" && s !== "NA" && qLinked(k).some(qBad)) s = "P"; const u = utSug(k); return resSug(k, u && s !== "N" ? u : s);
 }
 const qArtSug = (ak) => { const x = qAll().find((y) => !y.off && y.arts.includes(ak)); return x ? QST[dpqA(x.k)] || "" : ""; };

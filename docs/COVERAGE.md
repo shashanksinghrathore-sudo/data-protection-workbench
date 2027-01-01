@@ -102,3 +102,13 @@ Bangladesh, Benin, Cabo Verde, Chad, Dominican Republic, Lesotho, Nepal, Niger, 
 
 ## Checked against the law's own text in this round
 Breach rules for Georgia (Arts. 29-30), Malawi (ss. 36-37) and Seychelles (ss. 43-44), and Kenya's response times (General Regulations 2021). Botswana was read in the Bill, not the Act. Jordan, Ethiopia, Panama, Eswatini and Tanzania rest on commentary and say so in the tool.
+
+## Article references added in January 2027
+
+| Countries | Basis |
+|---|---|
+| China, Philippines, Taiwan, Thailand, Kenya, Mexico, Argentina, Uruguay, Egypt, Indonesia, Peru | Read against an official or posted text of the law |
+| Canada, Hong Kong, Malaysia | General knowledge. Step 1.3 says so, and a lawyer must check each reference |
+
+Step 1.3 builds an article list for each of these countries. Vietnam, Chile, Ghana, Ukraine, Kazakhstan, Israel, Lebanon and Jordan
+still show main rules without article references. Pakistan has no data protection law in force.

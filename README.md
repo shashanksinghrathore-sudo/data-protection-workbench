@@ -60,8 +60,9 @@ npm start
    Client admins can then add their own colleagues. Assign consultants to the clients they work on.
 3. **Workbench:** client staff and consultants work on the same assessment, each in their own version. Changes save
    automatically. **Save** keeps a named version for history and reassessment.
-4. **Evidence:** the client uploads files and logs in step 1.4. Consultants attach them to each law area in step 2.2,
-   or tick "Also keep the uploaded files as evidence" when uploading client files for analysis.
+4. **Evidence:** in step 1.4 the client answers a short list of questions and adds a file to each topic. The original of each
+   file added to a topic is kept as encrypted evidence. For the upload of everything at once, tick "Also keep the uploaded
+   files as evidence". Consultants can attach files to a key area in step 2.2.
 5. **Remediation:** in step 3.2, a consultant chooses **Send to the remediation tracker**. Each initiative
    becomes an action in the **Remediation tracker** (link in the top bar), where owners, due dates,
    status, progress notes and evidence are recorded. A client admin or intellect& verifies finished

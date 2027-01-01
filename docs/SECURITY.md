@@ -81,7 +81,12 @@
 
 Report suspected vulnerabilities privately to the repository owner. Do not open a public issue.
 
-## Website and app test (steps 1.1, 2.1 and 4.5)
+## Record ids in saved data
+
+Record ids and country codes are written into the page. When an assessment is opened, characters that could carry markup are
+removed from ids, and country codes of another shape are dropped (`safeIds` in `web/modules.js`). `qa/flow/run.mjs` tests it.
+
+## Website and app test (steps 1.1, 2.1 and 4.4)
 
 - Uploaded pages, HAR recordings and logs are read in the browser. Page scripts never run, and only the findings are kept (counts and host names, not the content).
 - The website test button in step 2.1 is off unless `SITE_CHECK=true`. Only intellect& staff with access to the client can use it, after the client's agreement is recorded. It is limited to 60 pages an hour for each user, and each use is audited with the host name only.

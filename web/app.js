@@ -244,14 +244,14 @@ function compute(){const c=ctx();const rows=S.ropa.map(r=>({r,i:ropaInfo(r)}));c
     else{const [d,code]=rid.split(":");const dd=M.ndmo.find(z=>z.code===d);const rr=dd.recs.find(z=>z[0]===code);r=addRec(rid,{fw:"DM",code:rr[0],title:rr[1],text:rr[2],init:rr[3]})}
     r.gaps.push(g.ref)}));
   Object.values(recs).forEach(r=>{const o=S.recs[r.id]||{};r.on=!o.off;if(o.text)r.text=o.text;const ini=M.initiatives.find(i=>i[0]===r.init);r.pillar=ini?ini[3]:"DCP"});
-  const inits=M.initiatives.map(a=>{const o=S.init[a[0]]||{};const rs=Object.values(recs).filter(r=>r.on&&r.init===a[0]);
+  const initsAll=M.initiatives.map(a=>{const o=S.init[a[0]]||{};const rs=Object.values(recs).filter(r=>r.on&&r.init===a[0]);
     const crit=o.crit||a[4],cx=o.cx||a[5],dep=o.dep||a[6],months=+(o.months||a[7]),own=o.own||a[8];
     const inv={H:1,M:2,L:3},imp={H:3,M:2,L:1};const ease=Math.round((inv[cx]+inv[dep]+(months<=2?3:months<=4?2:1))/3);const score=imp[crit]+ease;
     const pri=score>=5?"High":score===4?"Medium":"Low";
     const lag={H:2,M:1,L:0}[dep]||0;const start=+(o.start||((pri==="High"?1:pri==="Medium"?4:7)+lag));
-    return{id:a[0],title:a[1],prog:a[2],pillar:a[3],crit,cx,dep,months,own,ease,pri,start,owner:o.owner||"",status:o.status||"Not started",recs:rs}}).filter(x=>x.recs.length);
+    return{id:a[0],title:a[1],prog:a[2],pillar:a[3],crit,cx,dep,months,own,ease,pri,start,owner:o.owner||"",status:o.status||"Not started",recs:rs}});const inits=initsAll.filter(x=>x.recs.length);
   const stCount=(arr)=>({C:arr.filter(s=>s==="C").length,P:arr.filter(s=>s==="P").length,N:arr.filter(s=>s==="N").length,K:arr.filter(s=>s==="K").length});
-  return{c,rows,pdpl,insts,qn,sama,ndmo,gaps,ev:evUnits(c,pdpl,insts,ndmo),recs:Object.values(recs),inits,regs,pdplCount:stCount(pdpl.map(x=>x.st)),instCount:stCount(insts.filter(x=>x.on).map(x=>x.st)),ndmoCount:stCount(ndmo.flatMap(x=>x.items.map(i=>i.e)))}}
+  return{c,rows,pdpl,insts,qn,sama,ndmo,gaps,ev:evUnits(c,pdpl,insts,ndmo),recs:Object.values(recs),inits,initsAll,regs,pdplCount:stCount(pdpl.map(x=>x.st)),instCount:stCount(insts.filter(x=>x.on).map(x=>x.st)),ndmoCount:stCount(ndmo.flatMap(x=>x.items.map(i=>i.e)))}}
 const pillarName=k=>(M.pillars.find(p=>p[0]===k)||[,k])[1];
 const progName=k=>(M.programs.find(p=>p[0]===k)||[,k])[1];
 
@@ -654,7 +654,7 @@ function upFileStatus(f,st,msg){f.st=st;f.msg=msg;if(ui.step==="1.2"||ui.step===
 async function ingest(list){const files=[...list];if(!files.length)return;if(ui.step!=="1.2"){ui.step="1.4";ui.sub["1.4"]="qf"}UP.done=null;
   const recs=files.map(f=>({name:f.name,st:"wait",msg:"Waiting"}));UP.files.push(...recs);render();
   for(let ix=0;ix<files.length;ix++){const f=files[ix],rec=recs[ix];const nm=f.name.toLowerCase();
-    if(isLogFile(nm)){try{upFileStatus(rec,"run","Reading…");autoSave(f.name,await autoFile(f));upFileStatus(rec,"ok",isClient()?"Kept as a log or recording.":"Checked as a log, page or recording. See the tab Logs and recordings.")}catch(e){upFileStatus(rec,"err","Could not read this file.")}continue}
+    if(isLogFile(nm)){try{upFileStatus(rec,"run","Reading…");const af=await autoFile(f);autoSave(f.name,af);if(af.kind==="Privacy policy page"){fileAdd(f.name,pageText(await f.text()),"notice");upFileStatus(rec,"ok",isClient()?"Kept as the privacy notice.":"Kept as the privacy notice, and checked as a page.");continue}upFileStatus(rec,"ok",isClient()?"Kept as a log or recording.":"Checked as a log, page or recording. See the tab Logs and recordings.")}catch(e){upFileStatus(rec,"err","Could not read this file.")}continue}
     try{upFileStatus(rec,"run","Reading…");let text=null,blank=false;
       if(/\.(xlsx|xls|csv)$/.test(nm)){const wb=await readWb(f);const ropa=parseRopaWb(wb),sv=parseSurveyWb(wb),fl=parseFiles(wb),dq=parseDpq(wb),lc=parseLoc(wb),oq=applyOpen(wb);sv.rfi.push(...fl);if(isClient())sv.law=[];const n=ropa.length+sv.rfi.length+sv.survey.length+sv.law.length+dq.length+lc.length+oq;
         if(n){fileAdd(f.name,"",ropa.length&&!dq.length?"ropa":"other");lc.forEach(r=>addProp({g:"loc",data:r,src:f.name}));dq.forEach(x=>addProp({g:"dpq",k:x.k,v:{a:x.a,n:x.n},src:f.name}));ropa.forEach(r=>addProp({g:"ropa",data:r,src:f.name}));sv.rfi.forEach(x=>addProp({g:"rfi",i:x.i,v:x.v,src:f.name}));sv.survey.forEach(x=>addProp({g:"survey",k:x.k,v:x.v,src:f.name}));sv.law.forEach(x=>addProp({g:"law",k:x.k,st:x.st,quote:x.ev,evText:x.ev?x.ev+" ("+f.name+")":"",src:f.name}));
