@@ -900,7 +900,6 @@ Tools|الأدوات
 Start with step 1.1 →|ابدأ بالخطوة 1.1 ←
 Two versions|نسختان
 Exchange with the client|التبادل مع العميل
-Save client file|حفظ ملف العميل
 Load file from client|تحميل ملف من العميل
 What happens before a document reaches the client|ما يحدث قبل وصول المستند إلى العميل
 Organisation and applicable regulations|الجهة والأنظمة المنطبقة
@@ -1133,3 +1132,5 @@ Settle|تسوية
 Regulator or audit findings|ملاحظات الجهة التنظيمية أو التدقيق
 Regulator and audit findings|ملاحظات الجهات التنظيمية والتدقيق
 What did you find?|ما الذي وجدته؟
+Working with the client|العمل مع العميل
+Mark as asked|تحديد كسؤال مُرسل

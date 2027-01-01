@@ -16,7 +16,7 @@ This repository holds:
 |---|---|
 | `web/` | The workbench pages served by the hosted app: the workbench itself (`index.html`, `app.js`), sign-in, administration, the remediation tracker, `hosted.js`, which connects the workbench to the server, and `vendor/`, the bundled third-party libraries and font |
 | `server/` | Node.js API: sign-in, client organisations, users and roles, assessment storage with version history, evidence files, remediation tracking, audit trail, and AI document reading on the server |
-| `prototype/` | The browser-only version published on claude.ai, built from `web/` with `node tools/build-prototype.mjs`. The same command builds the client version in `prototype/client/` (not committed) |
+| `prototype/` | The browser-only version published on claude.ai, built from `web/` with `node tools/build-prototype.mjs`. |
 | `qa/uat/` | Scripted user acceptance tests (Playwright) behind the [legal review and UAT report](docs/LEGAL_REVIEW_AND_UAT.md) |
 | `docs/` | [Architecture](docs/ARCHITECTURE.md), [deployment and data residency](docs/DEPLOYMENT.md), [security](docs/SECURITY.md), [roadmap](docs/ROADMAP.md), [legal review and user acceptance test](docs/LEGAL_REVIEW_AND_UAT.md), [legal templates](docs/legal/README.md) |
 
@@ -76,8 +76,8 @@ npm start
 |---|---|---|
 | Platform admin | intellect& | Everything: organisations, all users, AI switch per client, full audit trail |
 | Consultant | intellect& | Work on assigned clients' assessments; add client users there |
-| Client admin | Client staff | Use the client version; manage its users; read its audit trail |
-| Client user | Client staff | Use the client version; upload evidence; update actions (but not verify them) |
+| Client admin | Client staff | See and complete the client's own steps; manage its users; read its audit trail |
+| Client user | Client staff | See and complete the client's own steps; upload evidence; update actions (but not verify them) |
 
 ## Data residency
 
@@ -98,6 +98,6 @@ The test database is wiped on each run. CI runs the same tests against PostgreSQ
 
 ## Status
 
-Release 0.5 rebuilds the workbench around the four phases above, with a client and an intellect& version. It is not yet ready for client production
+Release 0.5 rebuilds the workbench around the four phases above, in one version: client accounts see only their own steps. It is not yet ready for client production
 use. Read [docs/ROADMAP.md](docs/ROADMAP.md) for what's still needed: legal sign-off of the
 obligations library, live tests of single sign-on, scanning and AI reading, and an external security review.

@@ -19,12 +19,4 @@ html = swap(html, /Assessments and evidence are stored on this deployment's in-c
 html = swap(html, /<script src="evidence\.js">[\s\S]*<script src="app\.js"><\/script>/, "<script>\n" + js + "</script>", "script tags");
 fs.writeFileSync("prototype/index.html", html);
 DATA.forEach((f) => fs.copyFileSync("web/" + f, "prototype/" + f));
-// The client version: the same code, limited to the client's own steps, starting empty.
-let ch = swap(html, /<script>\n/, '<script>\nwindow.DPW_CLIENT=true;\n', "script start");
-ch = swap(ch, /<h1>Data Protection Workbench<\/h1>/, "<h1>Data Protection Workbench: client version</h1>", "title");
-ch = swap(ch, /Describe the organisation, confirm the regulations that apply, find the gaps, and prepare the policies, assessments and contracts that close them\./, "Describe your organisation, answer the questionnaire, upload your documents and complete your record of processing. intellect& does the analysis and sends you the approved documents.", "client intro");
-fs.mkdirSync("prototype/client", { recursive: true });
-fs.writeFileSync("prototype/client/index.html", ch);
-DATA.forEach((f) => fs.copyFileSync("web/" + f, "prototype/client/" + f));
-fs.readdirSync("prototype/vendor").forEach((f) => { fs.mkdirSync("prototype/client/vendor", { recursive: true }); fs.copyFileSync("prototype/vendor/" + f, "prototype/client/vendor/" + f); });
 console.log("prototype built:", SCRIPTS.join(", "), "+", DATA.join(", "), Math.round(html.length / 1024) + " KB");

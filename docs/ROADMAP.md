@@ -129,6 +129,10 @@ telehealth document has expired, article lists exist for Saudi Arabia only, and 
   decision. A test gap closes only after the new test passes. Review and release moved to step 4.6.
 - Not done: automatic testing of installed apps or of pages behind a sign-in, and a browser on the server that runs page scripts.
 
+## 0.5.6: one version
+- The separate client page on claude.ai is archived and no longer built. The client's answers, document details and proof are recorded in the
+  workbench itself. Client accounts in the hosted app keep their limited view, enforced by the server.
+
 ## 0.5.5: second test with real input
 
 - **Uploads:** PowerPoint files, RoPAs laid out in columns, and blank forms are recognised. Several RoPA files for one organisation fill each
