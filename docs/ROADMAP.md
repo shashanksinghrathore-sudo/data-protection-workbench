@@ -160,3 +160,6 @@ telehealth document has expired, article lists exist for Saudi Arabia only, and 
 - Arabic reviewed by a legal translator; Arabic PDFs
 - Partner (white-label) tenants for other consultancies
 - ISO 27001 certification of the hosted service
+- Documents no longer print RoPA template examples, or "No" where an answer is missing. A DPIA gives no all-clear until every remaining risk is rated.
+- The public notice leaves out activities about staff or suppliers only, and shows fraud, sanctions, audit and investigation work as general lines.
+- Drafts name only the laws of the countries in scope. Notices for DIFC and ADGM entities are checked against their own regulator.

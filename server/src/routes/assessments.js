@@ -30,6 +30,8 @@ function seal(user, given, prev) {
   return { state: { ...a.state, wp: w.list }, recorded: a.recorded, log: w.log };
 }
 const reply = (user, state) => (isStaff(user) ? { evOk: state.evOk, wp: state.wp.map((w) => ({ id: w.id, legal: w.legal, rel: w.rel })) } : {});
+// The 2020 payment regulations were replaced, so the browser moves their reasons to the matching articles (web/modules.js). A moved reason keeps its author and date.
+const MOVED = { "req:SAMA-PSP|Art. 37(2)": ["req:SAMA-PSP|11.6-a", "req:SAMA-PSP|11.6-b"], "req:SAMA-PSP|Art. 37(3)": ["req:SAMA-PSP|11.6-c"] };
 function sealReasons(user, next, prev) {
   prev = prev && typeof prev === "object" ? prev : {};
   const given = next.evOk && typeof next.evOk === "object" ? next.evOk : {};
@@ -40,6 +42,8 @@ function sealReasons(user, next, prev) {
     if (!p.success || k.length > 220 || k === "__proto__") continue;
     const old = Object.hasOwn(prev, k) ? prev[k] : null;
     if (old && old.reason === p.data.reason && JSON.stringify(old.on) === JSON.stringify(p.data.on)) { evOk[k] = old; continue; }
+    const from = (MOVED[k] || []).map((x) => (Object.hasOwn(prev, x) && !Object.hasOwn(given, x) ? prev[x] : null)).find((o) => o && o.reason === p.data.reason);
+    if (from) { evOk[k] = { ...p.data, by: from.by, at: from.at }; continue; }
     evOk[k] = { ...p.data, by: user.name || user.email, at: new Date().toISOString().slice(0, 10) };
     recorded.push(k);
   }

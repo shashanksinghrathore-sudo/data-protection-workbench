@@ -72,6 +72,13 @@ test("an unchanged reason keeps its original date; staff can withdraw it; short 
   const ok = (await get(cons)).state.evOk; assert.equal(ok["area:1"].at, "2020-02-02"); assert.equal(ok["area:3"], undefined);
   await save(cons, { v: 4, evOk: {} }); assert.deepEqual((await get(cons)).state.evOk, {});
 });
+test("a reason moved to the article that replaced its rule keeps its author; a copied one does not", async () => {
+  const o = { reason: "Seen on screen in the walkthrough", by: "First Consultant", at: "2020-02-02", on: ["SAMA-PSP|11.6-c"] };
+  await pool.query("UPDATE assessments SET state = jsonb_set(state, '{evOk}', $2::jsonb) WHERE id = $1", [id, JSON.stringify({ "req:SAMA-PSP|11.6-c": o })]);
+  await save(cons, { v: 4, evOk: { "req:SAMA-PSP|Art. 37(3)": { ...o, on: ["SAMA-PSP|Art. 37(3)"] }, "area:5": { ...o, on: ["5.0"] } } });
+  const ok = (await get(cons)).state.evOk; assert.equal(ok["req:SAMA-PSP|Art. 37(3)"].by, "First Consultant"); assert.equal(ok["req:SAMA-PSP|Art. 37(3)"].at, "2020-02-02"); assert.notEqual(ok["area:5"].by, "First Consultant");
+  await save(cons, { v: 4, evOk: {} });
+});
 test("a file can support every kind of rating", async () => {
   for (const l of ["area:1", "req:SAMA-CSF|3.4.1", "inst:SA|A rule, with a comma", "dm:DG", "ai:AI-1"]) {
     const i = l.indexOf(":"), q = l.slice(0, i) + ":" + encodeURIComponent(l.slice(i + 1));

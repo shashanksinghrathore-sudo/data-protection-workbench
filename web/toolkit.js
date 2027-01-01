@@ -11,15 +11,28 @@ function tkCtx() {
 
 /* ---------- Document library ---------- */
 const SCC_SRC = { EU: ["EU standard contractual clauses 2021/914", "Module 1 controller to controller, 2 controller to processor, 3 processor to processor, 4 processor to controller", "https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj"], UK: ["International Data Transfer Agreement, or UK Addendum to the EU clauses", "The EU clauses alone do not cover UK transfers", "https://ico.org.uk (international data transfer agreement)"], SA: ["SDAIA standard contractual clauses", "Choose the version that matches the parties' roles; use it without changes", "https://dgp.sdaia.gov.sa"], AE: ["No official clauses yet", "Use a contract that applies the PDPL's protections (Art. 23(1)(a))", "Data processing or sharing agreement"], DIFC: ["DIFC standard data protection clauses", "Match the parties' roles", "https://www.difc.com"], ADGM: ["ADGM standard contractual clauses", "Match the parties' roles", "https://www.adgm.com/operating-in-adgm/office-of-data-protection/guidance"] };
+// What a public notice may list. Activities about staff or suppliers only are left out. Fraud, sanctions and suspicious activity work, and audits or
+// investigations, become one general line each: details could warn a suspect, and financial crime rules may forbid that.
+const PUBRX = /customer|consumer|client|end.?user|visitor|card ?holder|beneficial|prospect|patient|student|pupil|guardian|parent|subscriber|website|app user|general public|guest|passenger|(?<!board )(?<!staff )\bmembers?\b/i;
+const FINCRX = /suspicious|sanction|money.?launder|\bAML\b|transaction monitor|fraud|financial crime|watch.?list|due diligence compliance/i;
+const OVERRX = /\baudit|\brisks?\b|investigat|incident|legal advice|counsel|senior management|misconduct|reports about|dispute|working papers|crisis|regulatory and authority/i;
+function noticeRows(l) {
+  const o = { rows: [], fin: [], over: [], out: [] };
+  l.forEach((r) => { const t = r.activity + " " + (r.purpose || ""), s = String(r.subjects || "").replace(/\([^()]*\)/g, " "); (!placeholder(r.subjects) && !PUBRX.test(s) ? o.out : FINCRX.test(t) ? o.fin : OVERRX.test(t) ? o.over : o.rows).push(r); });
+  return o;
+}
 function docCtx() {
-  const J = X.c.J, ropa = S.ropa, name = S.profile.name || "[Entity]", rt = S.rt || {};
+  const J = X.c.J, ropa = S.ropa.map(docRow), name = S.profile.name || "[Entity]", rt = S.rt || {};
   const pick = (l, f, n) => (l.length ? l.slice(0, 200).map(f) : Array.from({ length: 3 }, () => Array(n).fill("")));
-  return { e: name, rt, J, jn, JP: (j) => JP[j] || {}, ropa, sens: sensTerm(), has: (j) => J.includes(j),
+  return { e: name, rt, J, jn, JP: (j) => JP[j] || {}, ropa, sens: sensTerm(), has: (j) => J.includes(j), eu: J.some((j) => EUM.includes(j) || j === "EU"), zone: J.includes("AE") && aezList().some((z) => z !== "ON"),
     laws: J.flatMap((j) => (X.regs[j] || []).filter((r) => r.tier === 1).slice(0, 2).map((r) => r.name)).join("; ") || "[Applicable laws]",
     cite: (n) => { const a = M.areas.find((x) => x.n === n); return a && J.length ? [...new Set(citeLines(a, X.c, X.regs).map((x) => jn(x.j) + ": " + x.cite))].join("; ") : "[Applicable provisions]"; },
     jp: (f) => J.map((j) => [jn(j), (JP[j] || {})[f] || "Not in the library: check local law"]),
     uniq: (f) => [...new Set(ropa.map((r) => String(r[f] || "").trim()).filter((v) => v && !placeholder(v) && !/^(no|none|n\/a)$/i.test(v)))].slice(0, 12).join("; "),
-    rows: (f, n) => pick(ropa, f, n), xrows: (f, n) => pick(ropa.filter((r) => yes(r.transfer)), f, n),
+    rows: (f, n) => pick(ropa, f, n),
+    // Rows for a public notice: purpose, data, legal basis, period. gen holds the two general lines.
+    pub: (f, n, gen) => { const o = noticeRows(ropa), g = (l, i) => (l.length ? [[gen[i], gen[2], [...new Set(l.map((r) => r.basis).filter((b) => b && !placeholder(b)))].join("; ") || gen[3], gen[4]]] : []); return [...(o.rows.length || !ropa.length ? pick(o.rows, f, n) : []), ...g(o.fin, 0), ...g(o.over, 1)]; },
+    uniqPub: (f) => [...new Set(noticeRows(ropa).rows.map((r) => String(r[f] || "").trim()).filter((v) => v && !placeholder(v) && !/^(no|none|n\/a|internal)$/i.test(v)))].slice(0, 12).join("; "), xrows: (f, n) => pick(ropa.filter((r) => yes(r.transfer)), f, n),
     scc: () => { const o = [...new Set(J.flatMap((j) => (j === "AE" ? aezList().map((z) => (z === "ON" ? "AE" : z)) : [EUM.includes(j) ? "EU" : j])))]; return o.map((j) => [j === "EU" ? "European Union" : jn(j), ...(SCC_SRC[j] || ["Check local law", (JP[j] || {}).xfer || "", ""])]); } };
 }
 const docActs = (d) => EXP("doc_" + d.id, d.x ? ["xlsx"] : d.rtl ? ["docx"] : ["docx", "pdf"]) + (d.ar ? EXP("doc_" + d.ar, ["docx"]).replace(">Word<", ">Word, Arabic draft<").replace(" primary", "") : "");
