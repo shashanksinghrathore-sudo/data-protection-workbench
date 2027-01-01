@@ -129,7 +129,7 @@ Privacy notices give the information each law requires (identity, purposes, lega
 Privacy notices exist for every category of data subject in the RoPA|توجد إشعارات خصوصية لكل فئة من أصحاب البيانات في السجل
 Contact details for privacy requests are published, correct and working|بيانات التواصل لطلبات الخصوصية منشورة وصحيحة وفعّالة
 A step-by-step workflow covers every right, with department responsibilities and the statutory response time|يغطي إجراء تفصيلي كل حق، مع مسؤوليات الإدارات والمدة النظامية للرد
-Request channels (email, customer care, web or app) are operational, tested and consistent across documents|قنوات الطلبات (البريد وخدمة العملاء والموقع أو التطبيق) عاملة ومختبرة ومتسقة في جميع الوثائق
+Request channels (email, customer care, web or app) are operational, tested and consistent across documents, and customer care has a script and a category for privacy requests|قنوات الطلبات (البريد وخدمة العملاء والموقع أو التطبيق) عاملة ومختبرة ومتسقة في جميع الوثائق، ولدى خدمة العملاء نص إرشادي وتصنيف لطلبات الخصوصية
 Requests are logged in a data subject request register|تُسجَّل الطلبات في سجل طلبات أصحاب البيانات
 A secure method is defined for giving data subjects a copy of their data|توجد طريقة آمنة محددة لتزويد أصحاب البيانات بنسخة من بياناتهم
 Processor agreements contain the terms each law requires (instructions, security, sub-processors, breach notice, deletion, audit)|تتضمن اتفاقيات المعالجة الشروط التي يتطلبها كل نظام (التعليمات والأمن والمعالجون من الباطن والإشعار بالتسرب والحذف والتدقيق)
@@ -140,7 +140,7 @@ Use is limited to the purposes recorded in the RoPA unless a new legal basis app
 Retention periods are recorded in the RoPA for every activity|مدد الاحتفاظ مسجلة لكل نشاط في السجل
 An approved retention policy sets responsibilities, how periods are set, destruction triggers and disposal methods|تحدد سياسة احتفاظ معتمدة المسؤوليات وكيفية تحديد المدد وموجبات الإتلاف وطرق التخلص
 Rules define when and how data is anonymised|قواعد تحدد متى وكيف تُجعل البيانات مجهولة الهوية
-A procedure sets who keeps data accurate, how often it is reviewed, and how processors are told of corrections|إجراء يحدد المسؤول عن دقة البيانات ودورية مراجعتها وكيفية إبلاغ جهات المعالجة بالتصحيحات
+A procedure sets who keeps data accurate, how often it is reviewed, how processors are told of corrections, and when proof documents are destroyed after a correction|إجراء يحدد المسؤول عن دقة البيانات ودورية مراجعتها وكيفية إبلاغ جهات المعالجة بالتصحيحات، وموعد إتلاف وثائق الإثبات بعد التصحيح
 Security measures are recorded in the RoPA for each activity|التدابير الأمنية مسجلة لكل نشاط في السجل
 Controls are documented and operating: encryption or masking, access review and leaver deprovisioning, audit logging, email and data loss controls|الضوابط موثقة ومطبقة: التشفير أو الحجب، ومراجعة الصلاحيات وإلغاؤها عند المغادرة، وسجلات التدقيق، وضوابط البريد ومنع فقدان البيانات
 Privacy policies are approved, version-controlled, owned and reviewed|سياسات الخصوصية معتمدة ومضبوطة الإصدارات ولها مالك وتُراجَع
@@ -362,7 +362,7 @@ Current-state questionnaire|استبيان الوضع الراهن
 Upload client files and analyse|رفع ملفات العميل وتحليلها
 Upload files and analyse|رفع الملفات وتحليلها
 Choose files or drop them here|اختر الملفات أو أفلتها هنا
-Excel, CSV, Word, PDF or text. Several at once.|ملفات Excel أو CSV أو Word أو PDF أو نص، ويمكن رفع عدة ملفات معًا.
+Excel, CSV, Word, PowerPoint, PDF or text. Several at once.|ملفات Excel أو CSV أو Word أو PowerPoint أو PDF أو نص، ويمكن رفع عدة ملفات معًا.
 Download workbook (Excel)|تنزيل ملف العمل (Excel)
 Download the questionnaire workbook|تنزيل ملف الاستبيان
 Download the blank RoPA|تنزيل سجل معالجة فارغ
@@ -1127,3 +1127,9 @@ Payment services or electronic money licence|ترخيص خدمات المدفو�
 Saved page, store page, recording of a visit, log extract|صفحة محفوظة، صفحة المتجر، تسجيل زيارة، مستخرج من السجلات
 How to withdraw consent|كيفية سحب الموافقة
 How data is collected, stored and destroyed|كيفية جمع البيانات وتخزينها وإتلافها
+Files that give different answers for the same activity|ملفات تعطي إجابات مختلفة عن النشاط نفسه
+Settled|تمت التسوية
+Settle|تسوية
+Regulator or audit findings|ملاحظات الجهة التنظيمية أو التدقيق
+Regulator and audit findings|ملاحظات الجهات التنظيمية والتدقيق
+What did you find?|ما الذي وجدته؟

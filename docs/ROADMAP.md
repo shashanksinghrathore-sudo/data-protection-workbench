@@ -129,6 +129,16 @@ telehealth document has expired, article lists exist for Saudi Arabia only, and 
   decision. A test gap closes only after the new test passes. Review and release moved to step 4.6.
 - Not done: automatic testing of installed apps or of pages behind a sign-in, and a browser on the server that runs page scripts.
 
+## 0.5.5: second test with real input
+
+- **Uploads:** PowerPoint files, RoPAs laid out in columns, and blank forms are recognised. Several RoPA files for one organisation fill each
+  other in; where they differ, a person decides. Findings in a regulator's letter or audit deck are matched with the common list to confirm.
+- **Contradictions:** intellect& can settle one with a written reason. It reopens when the facts change.
+- **Fixed:** 15 review findings. They cover dropped answers, false trackers and regions, lost ratings of the old SAMA payment rules,
+  regulators not recognised in six jurisdictions, Arabic PDFs, and insurers told that SAMA rules apply without a note on the Insurance Authority.
+- Regression tests: `qa/sources/run.mjs` (18). All data in them is invented.
+- Not done: AI reading of unusual layouts was not tried live, and no lawyer has reviewed the changed wording.
+
 ## 0.4: ready for a pilot client
 - Invitation emails with one-time links; password reset by email; due-date reminders by email
 - Object-storage driver for evidence

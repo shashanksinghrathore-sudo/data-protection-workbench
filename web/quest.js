@@ -14,7 +14,7 @@ const QDEC = [
   ["face", "Are photos, video or voice used to recognise or verify a person, for example by face matching?", "It turns ordinary images into biometric data", "sensitive", (q, F, h) => h("data", "img", "doc") && !h("data", "bio")],
   ["clin", "Do doctors or other health professionals give advice or care through the service?", "Telehealth licensing and professional confidentiality rules may apply", "wellness", (q, F, h) => !F.wellness && (S.profile.sector === "HLT" || h("data", "hlt") || h("acts", "clin"))],
   ["meddev", "Does an app or device detect, monitor or advise on a health condition?", "It may be a medical device", "wellness", (q, F, h) => !F.wellness && (S.profile.sector === "HLT" || h("data", "hlt")) && (h("acts", "app", "iot") || h("sys", "web"))],
-  ["abroad", "Can anyone in another country store or see the data, including vendors, group companies and remote support?", "It decides whether the transfer rules apply", "transfers", (q, F) => !F.transfers],
+  ["abroad", "Can anyone in another country store or see the data, including vendors, group companies and remote support?", "It decides whether the transfer rules apply", "transfers", (q, F) => !F.transfers || q.xb === "ns"],
   ["vend", "Does any outside company store, see or handle the data?", "Each one needs a contract and checks", "processors", (q, F) => !F.processors],
   ["mkt", "Does it send offers, newsletters or other marketing to people?", "Marketing needs its own permission and an easy way to stop", "marketing", (q, F) => !F.marketing],
   ["ai", "Does any tool, including one built into other software, score, rank or make decisions about people?", "Automated decisions need safeguards, and AI rules may apply", "ai", (q, F) => !F.ai],

@@ -1546,7 +1546,7 @@
 "area": "Rights of data subjects",
 "checks": [
 "A step-by-step workflow covers every right, with department responsibilities and the statutory response time",
-"Request channels (email, customer care, web or app) are operational, tested and consistent across documents",
+"Request channels (email, customer care, web or app) are operational, tested and consistent across documents, and customer care has a script and a category for privacy requests",
 "Requests are logged in a data subject request register",
 "A secure method is defined for giving data subjects a copy of their data"
 ],
@@ -1708,7 +1708,7 @@
 "n": 7,
 "area": "Data accuracy",
 "checks": [
-"A procedure sets who keeps data accurate, how often it is reviewed, and how processors are told of corrections"
+"A procedure sets who keeps data accurate, how often it is reviewed, how processors are told of corrections, and when proof documents are destroyed after a correction"
 ],
 "obs": "There is no evidence of sufficient steps to keep personal data accurate and up to date.",
 "recs": [
