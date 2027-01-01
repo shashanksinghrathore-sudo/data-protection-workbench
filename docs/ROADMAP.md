@@ -138,7 +138,7 @@ telehealth document has expired, article lists exist for Saudi Arabia only, and 
 - **Website check:** US opt-out links and browser signals, policies in languages the tool cannot read, and pages built by scripts.
 - **Corrected:** Chile's new law starts on 15 October 2027, not in December 2026. Consent is no longer treated as an exception in countries
   where it is an ordinary ground for transfers.
-- Regression tests: `qa/world/run.mjs` (13). All names in them are invented.
+- Regression tests: `qa/world/run.mjs` (19). All names in them are invented.
 - To confirm: section numbers for Singapore come from the regulator's guides, not the Act. No lawyer has reviewed this content.
 
 ## 0.5.6: one version
