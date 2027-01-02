@@ -128,7 +128,7 @@ function sumBuild(m, add, lawsFor) {
     add({ k: "q." + id, ref: "Q" + String(i + 1).padStart(2, "0"), part: "sum", n, area: a.area, t, why: rule || "", rule: 0, hint: rule, cov, pri: "H", ...lawsFor(cov[0], a) }); });
   const by = new Map(); m.insts.filter((x) => x.on && !x.derived).forEach((x) => by.set(x.j, [...(by.get(x.j) || []), x]));
   // With many countries, those where the organisation only serves people share one question, so that the client's list stays short.
-  const far = by.size > 6 ? [...by.keys()].filter((j) => S.profile.juris[j] === "res") : [];
+  const far = by.size > 6 ? [...by.keys()].filter((j) => S.profile.juris[j] === "res" && !dpqRaw("q.i." + j)) : [];
   if (far.length > 1) { const l = far.flatMap((j) => by.get(j)); add({ k: "q.i.far", ref: "QS-FAR", part: "sum", n: 99, area: "Sector rules and standards", t: `Has the organisation been checked in the last year against the sector rules of the countries where it only serves people: ${far.map(jn).join(", ")}?`, why: "", hint: l.slice(0, 8).map((x) => x.name).join("; ") + (l.length > 8 ? `; and ${l.length - 8} more` : ""), cov: [], pri: "M", lk: far, laws: l.map((x) => x.name), inst: far[0] }); far.forEach((j) => by.delete(j)); }
   by.forEach((l, j) => add({ k: "q.i." + j, ref: "QS-" + j, part: "sum", n: 99, area: "Sector rules and standards", t: `Has the organisation been checked in the last year against the sector rules and standards that apply in ${jn(j)}?`, why: "", hint: l.slice(0, 8).map((x) => x.name).join("; ") + (l.length > 8 ? `; and ${l.length - 8} more` : ""), cov: [], pri: "H", lk: [j], laws: l.map((x) => x.name), inst: j }));
 }
