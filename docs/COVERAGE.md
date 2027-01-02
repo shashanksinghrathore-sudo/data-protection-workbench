@@ -3,6 +3,9 @@
 Generated from the library on 28 December 2026 against the Digital Regulation Atlas (5 December 2026 edition).
 The Atlas lists 101 jurisdictions plus international instruments. All can be assessed; the depth differs. The same key is shown in step 1.1.
 
+Step 1.1 also offers the countries the Atlas does not hold (`web/location.js`). For EU and EEA members among them the GDPR applies and the
+national act must be checked. For the others the workbench says that a local lawyer must identify the law.
+
 No entry has been approved by a lawyer yet.
 
 ## Article-level citations (18)
@@ -99,3 +102,13 @@ Bangladesh, Benin, Cabo Verde, Chad, Dominican Republic, Lesotho, Nepal, Niger, 
 
 ## Checked against the law's own text in this round
 Breach rules for Georgia (Arts. 29-30), Malawi (ss. 36-37) and Seychelles (ss. 43-44), and Kenya's response times (General Regulations 2021). Botswana was read in the Bill, not the Act. Jordan, Ethiopia, Panama, Eswatini and Tanzania rest on commentary and say so in the tool.
+
+## Article references added in January 2027
+
+| Countries | Basis |
+|---|---|
+| China, Philippines, Taiwan, Thailand, Kenya, Mexico, Argentina, Uruguay, Egypt, Indonesia, Peru | Read against an official or posted text of the law |
+| Canada, Hong Kong, Malaysia | General knowledge. Step 1.3 says so, and a lawyer must check each reference |
+
+Step 1.3 builds an article list for each of these countries. Vietnam, Chile, Ghana, Ukraine, Kazakhstan, Israel, Lebanon and Jordan
+still show main rules without article references. Pakistan has no data protection law in force.

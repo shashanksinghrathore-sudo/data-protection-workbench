@@ -11,8 +11,9 @@
 <main class="wrap wide">
   <div class="top">
     <div><p class="brand">intellect&amp;</p><h1>Remediation tracker</h1><p class="sub" id="who"></p></div>
-    <div class="row" style="align-items:center;gap:14px">
+    <div class="row" style="align-items:center;gap:14px;flex:0 1 auto;min-width:0">
       <div id="org-wrap" hidden style="flex:0 0 auto"><label for="org" class="vh">Client</label><select id="org"></select></div>
+      <a href="/requests.html" id="to-req" style="flex:0 0 auto">Evidence requests</a>
       <a href="/" id="back" style="flex:0 0 auto">Back to the workbench</a>
     </div>
   </div>
@@ -44,7 +45,7 @@
     <div class="top" style="margin-bottom:8px">
       <div><h2>Evidence library</h2><p class="sub" style="margin:0" id="ev-note"></p></div>
     </div>
-    <div class="scroll"><table><thead><tr><th>File</th><th>Evidence for</th><th>Uploaded</th><th></th></tr></thead><tbody id="ev-rows"></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>File</th><th>Evidence for</th><th>Uploaded</th><th>Valid until</th><th></th></tr></thead><tbody id="ev-rows"></tbody></table></div>
   </section>
   <div id="toast" class="toast" role="status" hidden></div>
 </main>

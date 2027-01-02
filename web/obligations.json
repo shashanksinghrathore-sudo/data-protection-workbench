@@ -104,10 +104,10 @@
 "id": "SA-SAMA-PSP",
 "j": "SA",
 "tier": 2,
-"name": "Payment Services Provider Regulations (Customer Protection: 11.6 Data protection and confidentiality)",
-"ref": "SAMA, issued under the Law of Payments and Payment Services",
+"name": "Implementing Regulations of the Law of Payments and Payment Services",
+"ref": "SAMA, 2023. Article 131 replaced the 2020 Payment Services Provider Regulations",
 "atlas": "Payment Services Provider Regulations",
-"url": "https://www.sama.gov.sa/en-US/payment/Pages/default.aspx",
+"url": "https://rulebook.sama.gov.sa/en/implementing-regulations-payments-and-payment-services-law",
 "applies": {
 "sa": true,
 "licence": [
@@ -116,7 +116,7 @@
 ]
 },
 "why": {
-"any": "The entity holds, or is applying for, a SAMA payment services licence."
+"any": "The entity holds, or is applying for, a SAMA payment services or electronic money licence."
 }
 },
 {
@@ -135,6 +135,40 @@
 },
 "why": {
 "any": "The entity is a SAMA-regulated financial institution."
+}
+},
+{
+"id": "SA-SAMA-PDPL",
+"j": "SA",
+"tier": 2,
+"name": "SAMA circulars on adherence to the PDPL (Nos. 43045328 and 45015218)",
+"ref": "SAMA, 23 December 2021 and 18 September 2023",
+"url": "https://rulebook.sama.gov.sa/en/compliance-updated-personal-data-protection-law-and-its-implementing-regulations",
+"applies": {
+"sa": true,
+"sector": [
+"FIN"
+]
+},
+"why": {
+"any": "The entity is a SAMA-regulated financial institution. The circulars add reporting to SAMA on top of the PDPL. Insurers: the Insurance Authority took over supervision on 23 November 2023, and SAMA's insurance rules stay in force until replaced. Confirm with it whether this still applies."
+}
+},
+{
+"id": "SA-SAMA-FCP",
+"j": "SA",
+"tier": 2,
+"name": "SAMA Financial Consumer Protection Principles and Rules",
+"ref": "SAMA, No. 44006639, 2022",
+"url": "https://rulebook.sama.gov.sa/en/financial-consumer-protection-principles-and-rules",
+"applies": {
+"sa": true,
+"sector": [
+"FIN"
+]
+},
+"why": {
+"any": "Binds banks, finance, insurance, payment and remittance companies that serve consumers. Insurers: the Insurance Authority took over supervision on 23 November 2023, and SAMA's insurance rules stay in force until replaced. Confirm with it whether this still applies."
 }
 },
 {
@@ -189,7 +223,7 @@
 "flag": "processors"
 },
 "why": {
-"any": "The entity outsources functions that involve customer data."
+"any": "The entity outsources functions that involve customer data. The Rules were written for banks; payment licensees must also follow SAMA's outsourcing rules (2023 Implementing Regulations, Art. 27)."
 }
 },
 {
@@ -342,6 +376,318 @@
 "url": "https://citra.gov.kw/",
 "why": {
 "any": "CITRA's establishing law, which sets the penalties for breaching the DPPR."
+}
+},
+{
+"id": "SA-SFDA-DH",
+"j": "SA",
+"tier": 2,
+"name": "SFDA Guidance on Digital Health Products (MDS-G027)",
+"ref": "MDS-G-027-V1/250811, 11 August 2025",
+"atlas": null,
+"url": "https://www.sfda.gov.sa/sites/default/files/2026-08/MDS-G027.pdf",
+"applies": {
+"sa": true,
+"flag": "wellness"
+},
+"why": {
+"any": "Separates a wellness product from a regulated medical device."
+}
+},
+{
+"id": "SA-MOH-TEL",
+"j": "SA",
+"tier": 2,
+"name": "Ministry of Health Legal Regulations for Telehealth Services",
+"ref": "Ministry of Health, Digital Health Centre of Excellence",
+"atlas": null,
+"url": "https://www.moh.gov.sa/en/Ministry/Rules/Documents/Legal-Regulations-for-Telehealth-Services.pdf",
+"applies": {
+"sa": true,
+"flag": "wellness"
+},
+"why": {
+"any": "Check whether remote advice to people counts as telehealth. The published document has expired: ask for the current rules."
+}
+},
+{
+"id": "SA-SCFHS",
+"j": "SA",
+"tier": 2,
+"name": "SCFHS practitioner classification and registration",
+"ref": "Saudi Commission for Health Specialties",
+"atlas": null,
+"url": "https://scfhs.org.sa/en",
+"applies": {
+"sa": true,
+"flag": "wellness"
+},
+"why": {
+"any": "Health practitioners who assess people or approve programs may need registration."
+}
+},
+{
+"id": "SA-ECOM",
+"j": "SA",
+"tier": 2,
+"name": "E-Commerce Law",
+"ref": "Ministry of Commerce",
+"atlas": null,
+"url": "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf",
+"applies": {
+"sa": true,
+"flag": "ecom"
+},
+"why": {
+"any": "The entity sells to consumers online."
+}
+},
+{
+"id": "CL-19628",
+"j": "CL",
+"tier": 1,
+"name": "Law 19.628 on the Protection of Private Life",
+"ref": "1999 law, in force until Law 21.719 takes over on 15 October 2027",
+"url": "https://www.bcn.cl/leychile/navegar?idNorma=141599",
+"applies": {},
+"why": {
+"any": "It is the data protection law in force in Chile today."
+}
+},
+{
+"id": "EU-DSA",
+"j": "EU",
+"tier": 2,
+"name": "Digital Services Act (DSA)",
+"ref": "Regulation (EU) 2022/2065, including Art. 26 and 28 on advertising and minors",
+"url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+"applies": {
+"acts": [
+"platform"
+]
+},
+"why": {
+"any": "The entity runs an online platform, content service or community. Online marketplaces should tick this activity too."
+}
+},
+{
+"id": "UK-OSA",
+"j": "UK",
+"tier": 2,
+"name": "Online Safety Act 2023",
+"ref": "2023 c. 50",
+"url": "https://www.legislation.gov.uk/ukpga/2023/50",
+"applies": {
+"acts": [
+"platform"
+]
+},
+"why": {
+"any": "The entity runs a service with user content or search."
+}
+},
+{
+"id": "EU-CCD",
+"j": "EU",
+"tier": 2,
+"name": "Consumer Credit Directive (CCD2)",
+"ref": "Directive (EU) 2023/2225, applied from 20 November 2026 through national laws",
+"url": "https://eur-lex.europa.eu/eli/dir/2023/2225/oj",
+"applies": {
+"acts": [
+"lend"
+]
+},
+"why": {
+"any": "The entity lends to consumers. Limits the data used for credit checks and gives a right to human review."
+}
+},
+{
+"id": "US-SPAM",
+"j": "US",
+"tier": 2,
+"name": "CAN-SPAM Act and Telephone Consumer Protection Act (TCPA)",
+"ref": "15 U.S.C. 7701 and following; 47 U.S.C. 227",
+"url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+"applies": {
+"acts": [
+"mkt",
+"ads"
+]
+},
+"why": {
+"any": "The entity markets by email, text or phone."
+}
+},
+{
+"id": "US-CPNI",
+"j": "US",
+"tier": 2,
+"name": "Communications Act s. 222: customer proprietary network information (CPNI)",
+"ref": "47 U.S.C. 222; 47 CFR 64.2001 and following",
+"url": "https://www.law.cornell.edu/uscode/text/47/222",
+"applies": {
+"acts": [
+"telco"
+]
+},
+"why": {
+"any": "The entity provides telecom or connected voice services."
+}
+},
+{
+"id": "US-GENE",
+"j": "US",
+"tier": 2,
+"name": "State genetic privacy laws, for example California's Genetic Information Privacy Act",
+"ref": "Cal. Civ. Code 56.18 and following",
+"url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?division=1.&part=2.6.&chapter=2.6.&lawCode=CIV",
+"applies": {
+"acts": [
+"lab"
+],
+"data": [
+"gen"
+]
+},
+"why": {
+"any": "The entity handles genetic data."
+}
+},
+{
+"id": "IN-CICRA",
+"j": "IN",
+"tier": 2,
+"name": "Credit Information Companies (Regulation) Act, 2005",
+"ref": "Act 30 of 2005",
+"url": "https://www.indiacode.nic.in/handle/123456789/2057",
+"applies": {
+"acts": [
+"lend"
+],
+"data": [
+"credit"
+]
+},
+"why": {
+"any": "The entity uses credit data."
+}
+},
+{
+"id": "BR-ECA",
+"j": "BR",
+"tier": 2,
+"name": "ECA Digital: protection of children and adolescents online",
+"ref": "Law 15.211/2025, in force since 17 March 2026",
+"url": "https://www.gov.br/anpd/pt-br/assuntos/eca-digital/eca-digital-english",
+"applies": {
+"subj": [
+"kids"
+],
+"acts": [
+"platform"
+]
+},
+"why": {
+"any": "Children may use the online service."
+}
+},
+{
+"id": "SA-TEL",
+"j": "SA",
+"tier": 2,
+"name": "Telecommunications and Information Technology Act and CST rules on user data",
+"ref": "Royal Decree M/106 of 2/11/1443H",
+"url": "https://www.cst.gov.sa/",
+"applies": {
+"acts": [
+"telco"
+],
+"orSector": [
+"TEL"
+]
+},
+"why": {
+"any": "The entity is in the telecom sector or provides telecom or internet services."
+}
+},
+{
+"id": "AE-CPR",
+"j": "AE",
+"tier": 2,
+"name": "CBUAE Consumer Protection Regulation and Standards (data protection: Art. 6)",
+"ref": "Central Bank Circular 8/2020, Art. 6.1",
+"url": "https://www.centralbank.ae/media/vi1klb11/consumer-protection-regulation_0.pdf",
+"applies": {
+"sector": [
+"FIN"
+],
+"onshore": true
+},
+"why": {
+"any": "Binds institutions licensed by the Central Bank. It asks for a data protection function, retention rules, express consent, access monitoring, and notice of significant breaches to the Central Bank. It does not bind firms licensed only in the DIFC or ADGM: confirm the licence."
+}
+},
+{
+"id": "AE-TMK",
+"j": "AE",
+"tier": 2,
+"name": "Telemarketing rules: Cabinet Resolutions 56 and 57 of 2024",
+"ref": "In force since 27 August 2024",
+"url": "https://uaelegislation.gov.ae/en/legislations/2519",
+"applies": {
+"flag": "marketing"
+},
+"why": {
+"any": "The entity markets to people in the UAE. Marketing calls need prior approval, a check of the Do Not Call Registry and set hours. Written from law-firm summaries: confirm in the official text whether calls are made."
+}
+},
+{
+"id": "AE-KID",
+"j": "AE",
+"tier": 2,
+"name": "Federal Decree-Law No. 26 of 2025 on Child Digital Safety",
+"ref": "In force since 1 January 2026, with one year to comply",
+"url": "https://uaelegislation.gov.ae/en/legislations/3912",
+"applies": {
+"flag": "children",
+"acts": [
+"platform",
+"app",
+"telco",
+"game",
+"social"
+]
+},
+"why": {
+"any": "The entity runs a digital platform, app or internet service that children use. Data of children under 13 needs documented consent from a parent. Written from law-firm summaries: confirm in the official text and the Cabinet resolutions."
+}
+},
+{
+"id": "AE-TDRA",
+"j": "AE",
+"tier": 2,
+"name": "TDRA Consumer Protection Regulations (subscriber privacy)",
+"ref": "Issued under Federal Law by Decree No. 3 of 2003; version to be confirmed",
+"url": "https://tdra.gov.ae/",
+"applies": {
+"sector": [
+"TEL"
+]
+},
+"why": {
+"any": "The entity is in the telecom sector. Licensees must stop unauthorised use or disclosure of subscriber information and limit who can see it. Written from legal commentary: confirm the current version with TDRA."
+}
+},
+{
+"id": "RU-152",
+"j": "RU",
+"tier": 1,
+"name": "Federal Law No. 152-FZ on Personal Data",
+"ref": "27 July 2006, as amended",
+"url": "http://pravo.gov.ru/",
+"why": {
+"any": "Russia's general data protection law. It is not in the Atlas yet. Written from legal commentary: a local lawyer must confirm every point."
 }
 }
 ],
@@ -814,11 +1160,11 @@
 {
 "id": "SAMA-01",
 "inst": "SA-SAMA-PSP",
-"art": "PSP Regulations 11.6",
+"art": "Arts. 27, 37 and 38",
 "dom": "Sector: SAMA",
 "w": 3,
 "ctl": "SEC-1",
-"req": "Comply with data protection laws in the Kingdom and SAMA instructions, and protect client data and its confidentiality, including when it is held by a third party or an agent.",
+"req": "Comply with data protection law and SAMA instructions; keep client data confidential, including at agents and third parties; disclose it only to SAMA or another authority, or with the client's prior written consent; and keep the required records for at least ten years.",
 "q": "Are client data protections applied to agents and third parties as well as in-house systems?",
 "good": "Agent and third-party contracts carry confidentiality and security terms; client data held by them is in scope of audits.",
 "ev": [
@@ -838,6 +1184,35 @@
 "good": "Documented review of disclosure practices with actions closed.",
 "ev": [
 "Disclosure procedure review"
+]
+},
+{
+"id": "SAMA-06",
+"inst": "SA-SAMA-PDPL",
+"art": "Circular No. 45015218",
+"dom": "Sector: SAMA",
+"w": 3,
+"ctl": "GOV-1",
+"req": "Align policies with the PDPL and its regulations, and send SAMA the compliance status form twice a year, in mid-January and mid-July.",
+"q": "Was the last half-yearly PDPL compliance status sent to SAMA on time?",
+"good": "Filed status forms for each period, with the evidence behind each answer.",
+"ev": [
+"Submitted status forms"
+]
+},
+{
+"id": "SAMA-07",
+"inst": "SA-SAMA-FCP",
+"art": "Principle 6 and Rule 11",
+"dom": "Sector: SAMA",
+"w": 2,
+"ctl": "SEC-1",
+"req": "Protect consumer information wherever it is held, have all staff including third-party staff sign a confidentiality form, and limit access to authorised people.",
+"q": "Have all permanent, temporary and third-party staff signed the consumer information confidentiality form?",
+"good": "Signed forms on file for every person with access, including outsourced staff.",
+"ev": [
+"Signed confidentiality forms",
+"Access list"
 ]
 },
 {
@@ -883,7 +1258,7 @@
 "applies": {
 "flag": "processors"
 },
-"req": "Assess and approve material outsourcing, notify or obtain SAMA's non-objection where the rules require, and control outsourcing of data or services outside the Kingdom.",
+"req": "Assess and approve material outsourcing, obtain SAMA's non-objection before contracting, and control outsourcing of data or services outside the Kingdom.",
 "q": "Is material outsourcing assessed, approved and notified to SAMA as required, including any outside the Kingdom?",
 "good": "Outsourcing register with materiality assessments and SAMA correspondence.",
 "ev": [

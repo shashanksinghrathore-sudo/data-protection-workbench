@@ -2,6 +2,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import helmet from "helmet";
+import { createSiteFetcher } from "./sitefetch.js";
+import { siteCheckRoutes } from "./routes/sitecheck.js";
 import { adminRoutes } from "./routes/admin.js";
 import { aiRoutes } from "./routes/ai.js";
 import { assessmentRoutes } from "./routes/assessments.js";
@@ -12,12 +14,13 @@ import { libraryRoutes } from "./routes/library.js";
 import { createOidc } from "./oidc.js";
 import { createScanner } from "./scanner.js";
 import { createSecretBox } from "./secretbox.js";
+import { requestRoutes } from "./routes/requests.js";
 import { remediationRoutes } from "./routes/remediation.js";
 import { csrfGuard, requireUser, sessionMiddleware } from "./security.js";
 
 const WEB = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "web");
 
-export function createApp({ pool, cfg, aiClient, storage, scanner, oidc } = {}) {
+export function createApp({ pool, cfg, aiClient, storage, scanner, oidc, siteFetch } = {}) {
   cfg = { ...cfg, evidenceOn: !!storage };
   const box = createSecretBox(cfg.secretKeys || []);
   oidc = oidc || (cfg.oidc?.issuer ? createOidc(cfg.oidc) : null);
@@ -60,7 +63,9 @@ export function createApp({ pool, cfg, aiClient, storage, scanner, oidc } = {}) 
   api.use(requireUser);
   api.use("/assessments", assessmentRoutes(pool));
   api.use("/ai", aiRoutes(pool, cfg, { client: aiClient }));
+  api.use("/", siteCheckRoutes(pool, cfg, siteFetch || createSiteFetcher()));
   api.use("/", evidenceRoutes(pool, storage, scanner));
+  api.use("/", requestRoutes(pool));
   api.use("/", libraryRoutes(pool));
   api.use("/", remediationRoutes(pool));
   api.use("/", governanceRoutes(pool, cfg, storage));

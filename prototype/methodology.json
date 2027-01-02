@@ -1,91 +1,162 @@
 {
-"version": "2.2",
+"version": "2.3",
 "source": "intellect& data compliance assessment methodology (engagement approach, D1-D3 deliverables), applied to any jurisdiction. Citations for Saudi Arabia follow intellect&'s PDPL gap analysis reports; UAE (federal PDPL, DIFC), Qatar, Bahrain, Oman, Kuwait and GDPR citations are taken from the official texts, ADGM section numbers are partial. Confirm all citations before client use.",
 "phases": [
 {
 "n": 1,
-"title": "Data collection and analysis",
+"title": "Understand the organisation",
 "deliverable": "D1",
-"dname": "Compliance baseline report",
+"dname": "Applicable laws, articles and RoPA",
 "steps": [
 {
 "id": "1.1",
-"title": "Scope and applicable regulations",
-"short": "Scope",
-"do": "Profile the entity: where it is established, whose data it processes, its sector and licences. Identify every law, sector rule and standard that applies, and choose which to assess.",
-"produce": "Register of applicable instruments by jurisdiction and tier, each with the reason it applies."
+"title": "Organisation and applicable regulations",
+"short": "Organisation",
+"do": "Answer questions about the organisation: type, sector, activities, people, data, systems and countries. Add the links to its websites and apps, with the agreement to test them. Then confirm the regulations the Atlas finds for it.",
+"produce": "Confirmed list of regulations, each with the reason it applies, and the agreement to test."
 },
 {
 "id": "1.2",
-"title": "Current-state collection",
-"short": "Current state",
-"do": "Send the request for information and the current-state questionnaire. When they come back, upload the workbook, the RoPA and the entity's documents together: the workbench reads them, files each data point and rates what the evidence shows.",
-"produce": "RFI tracker, completed questionnaire with evidence, and first compliance ratings with the gaps they reveal."
+"title": "Questions that decide the articles",
+"short": "Scoping questions",
+"do": "Answer the scoping questions, here or in Excel. They follow step 1.1, and each answer adds or removes articles.",
+"produce": "Answers that settle which articles apply."
 },
 {
 "id": "1.3",
-"title": "Records of processing (RoPA)",
+"title": "Articles that apply",
+"short": "Articles",
+"do": "Review the articles that apply under each regulation, and why. Then open the summary, which groups them into key areas.",
+"produce": "Article list for each regulation, and a summary by key area."
+},
+{
+"id": "1.4",
+"title": "Current state: questions and evidence",
+"short": "Current state",
+"do": "Answer a few questions for each key area and add the files, evidence and logs that show it. Do it here, or use the Excel file and upload everything together. The workbench checks each file against the articles.",
+"produce": "Answers and checked files for every key area."
+},
+{
+"id": "1.5",
+"title": "Record of processing (RoPA)",
 "short": "RoPA",
-"do": "Build the RoPA with every department: activities, purposes, legal bases, data, systems, transfers, security measures and high-risk triggers.",
-"produce": "RoPA reviewed by each department, and RoPA findings."
+"do": "Start from a sample RoPA for the sector, departments and activities. Edit it here, or download it, have departments complete it and upload it again.",
+"produce": "RoPA for the organisation, with blanks marked."
 }
 ]
 },
 {
 "n": 2,
-"title": "Compliance and gap analysis",
+"title": "Find the gaps",
 "deliverable": "D2",
-"dname": "Compliance gap analysis report",
+"dname": "Gap report",
 "steps": [
 {
 "id": "2.1",
-"title": "Law, sector rule and regulator compliance",
-"short": "Compliance",
-"do": "Rate the entity against the common data protection areas (each shows what every in-scope law requires), the sector laws and standards you selected, and any regulator or audit observations.",
-"produce": "Status and observation for each area and instrument; observation register by pillar."
+"title": "Current-state results and assessments",
+"short": "Results",
+"do": "See what passes and what fails in the website and app test, the answers and files from step 1.4, and the RoPA. Then assess the risks as they are today: DPIA, transfers, legitimate interest, vendors and AI.",
+"produce": "One list of results, with the risk of each assessment."
 },
 {
 "id": "2.2",
-"title": "Data management standards",
-"short": "Data management",
-"do": "Optional. Rate data management practices by domain (NDMO standards in Saudi Arabia, DAMA-DMBOK domains elsewhere), starting from the questionnaire answers.",
-"produce": "Data management compliance status by domain."
+"title": "Gaps by regulation and article",
+"short": "Gaps",
+"do": "Rate each article of every regulation that applies. Ratings are suggested from the results in step 2.1; check them against the files.",
+"produce": "Status and finding for each article and requirement."
 },
 {
 "id": "2.3",
-"title": "Gap analysis report",
+"title": "Gap report",
 "short": "Gap report",
-"do": "Review the consolidated gaps across laws, sector rules, standards and observations, and issue the report.",
-"produce": "D2 Compliance gap analysis report."
+"do": "Check the gaps, grouped into the key areas to resolve, then issue the report.",
+"produce": "D2 Gap report."
 }
 ]
 },
 {
 "n": 3,
-"title": "Recommendations and roadmap",
+"title": "Recommend improvements",
 "deliverable": "D3",
-"dname": "Recommendations, initiatives and roadmap report",
+"dname": "Recommendations and initiatives",
 "steps": [
 {
 "id": "3.1",
 "title": "Recommendations",
 "short": "Recommendations",
-"do": "Turn each gap into one or more recommendations, each linked to the gap it closes.",
-"produce": "Recommendation register by pillar, and the key documents to adopt."
+"do": "Review the recommendation that closes each gap. Change the wording or leave out what does not apply.",
+"produce": "Recommendations that cover every gap."
 },
 {
 "id": "3.2",
-"title": "Initiatives and prioritisation",
+"title": "Initiatives and priority",
 "short": "Initiatives",
-"do": "Group recommendations into initiatives and programmes, then prioritise each by impact and ease of implementation.",
-"produce": "Initiative portfolio with priority and in-house or outsourced delivery."
+"do": "Review the initiatives that carry out the recommendations, and set the priority of each one.",
+"produce": "Initiatives in order of priority."
 },
 {
 "id": "3.3",
-"title": "Implementation roadmap",
+"title": "Roadmap",
 "short": "Roadmap",
-"do": "Schedule initiatives by priority and dependency, assign owners and track progress.",
-"produce": "D3 Recommendations, initiatives and roadmap report."
+"do": "Set the order, owner and timing of each initiative.",
+"produce": "D3 Recommendations and roadmap report."
+}
+]
+},
+{
+"n": 4,
+"title": "Put it right",
+"deliverable": "D4",
+"dname": "Reviewed documents, assessments and changes",
+"steps": [
+{
+"id": "4.1",
+"title": "Policies, notices and agreements",
+"short": "Policies",
+"do": "Check each existing policy, notice, consent form and agreement against the law and update it. Draft a new one where none exists.",
+"produce": "Updated or new documents, ready for review."
+},
+{
+"id": "4.2",
+"title": "Finish and sign off the assessments",
+"short": "Assessment sign-off",
+"do": "Finish the assessments started in step 2.1: add the measures, rate the risk that remains, record the officer's advice and create the documents for legal approval.",
+"produce": "Assessments, ready for review."
+},
+{
+"id": "4.3",
+"title": "Operations",
+"short": "Operations",
+"do": "Put the operating model in place: roles, registrations, records, monitoring and reporting, data storage and breach response.",
+"produce": "Plans, registrations and proof for each operational change."
+},
+{
+"id": "4.4",
+"title": "Systems, apps and technology",
+"short": "Systems",
+"do": "Close the gaps in security controls, vendors, data architecture, apps and logs. Test each change again before you accept it.",
+"produce": "Accepted changes with proof, and a review report."
+},
+{
+"id": "4.5",
+"title": "Knowledge management and training",
+"short": "Training",
+"do": "Set up rights handling, call centre scripts, document management and disposal, and training.",
+"produce": "Scripts, document rules, training plan and attendance records."
+},
+{
+"id": "4.6",
+"title": "Other updates",
+"short": "Other updates",
+"do": "Handle what the other steps do not cover, such as sector rules, AI governance and the use of data for income.",
+"produce": "Plans and proof for the remaining changes."
+},
+{
+"id": "4.7",
+"title": "Final review and legal approval",
+"short": "Legal approval",
+"do": "Run the self-review, get a legal expert's decision, then release the document to the client.",
+"produce": "Approved documents, released to the client."
 }
 ]
 }
@@ -119,24 +190,24 @@
 ],
 "programs": [
 [
-"A",
-"Operating model",
-"Data strategy, operating model, policy governance, compliance monitoring, registration"
+"POL",
+"Policies",
+"Governance, policies, notices and rules"
 ],
 [
-"B",
-"Data compliance enhancements",
-"RoPA, DPIA, policies, retention, breach response, classification"
+"SYS",
+"Systems and technology",
+"Controls, platforms, data architecture and tools"
 ],
 [
-"C",
-"Platform and systems update",
-"Consent and disclosure controls, security measures, processors, transfers, data platform"
+"PRO",
+"Processes",
+"How people run the record, assessments, requests, breaches, vendors and transfers"
 ],
 [
-"D",
-"Knowledge management and trainings",
-"Data subject rights operations, scripts, documents, training"
+"LRN",
+"Learning",
+"Training, scripts and awareness"
 ]
 ],
 "rfi": [
@@ -157,7 +228,39 @@
 "Data storage, retention, archival, backup and restore practices",
 "Document management practices",
 "Data monetisation practices",
-"Data management artefacts (registers, RoPA, DQ rulebook, issue tracking)"
+"Data management artefacts (registers, RoPA, DQ rulebook, issue tracking)",
+"Personal data protection policy and programme documents",
+"Privacy notices for customers, staff, website and apps",
+"DPO appointment letter, job description and reporting line",
+"Consent forms, consent records and the withdrawal process",
+"Rights requests register for the last 12 months",
+"Completed impact assessments (DPIA) and legitimate interest assessments",
+"Breach response procedure and breach register",
+"Retention schedule and destruction records",
+"Data protection training material and attendance records",
+"Safeguards, permits and access records for sensitive data",
+"Age check and guardian consent procedure",
+"Marketing consents, opt-out lists and cookie banner settings",
+"Registration certificates, notifications and permits from data protection regulators",
+"Letters, findings and action plans from regulators or audits in the last three years",
+"List of vendors and partners that receive personal data, with countries",
+"Signed data processing and data sharing agreements (samples)",
+"Vendor due diligence and review records",
+"Transfer mechanisms and transfer risk assessments, such as signed standard contractual clauses",
+"Information security policy and standards",
+"Access control rules and the last access review",
+"Encryption and key management standard",
+"Summary of the latest penetration test and vulnerability scans",
+"Incident response plan and incident log",
+"Security certificates and audit reports, such as ISO 27001, SOC 2 or PCI DSS",
+"Business continuity and disaster recovery plans, with test results",
+"Inventory of systems and cloud services that hold personal data, with hosting countries",
+"Data flow diagrams for the main services",
+"Data classification policy and labels in use",
+"Licences and the latest self-assessments sent to sector regulators",
+"Outsourcing register and regulator approvals for outsourcing",
+"List of AI systems with purpose, owner and provider",
+"AI policy, model documentation and risk assessments"
 ],
 "keyDocs": [
 [
@@ -909,7 +1012,7 @@
 [
 "A1",
 "Establish the data strategy, operating model and DPO",
-"A",
+"POL",
 "OG",
 "H",
 "M",
@@ -920,7 +1023,7 @@
 [
 "A2",
 "Establish policy governance and document control",
-"A",
+"POL",
 "OG",
 "H",
 "L",
@@ -931,7 +1034,7 @@
 [
 "A3",
 "Establish compliance monitoring, KPIs, SLAs and management reporting",
-"A",
+"PRO",
 "OG",
 "M",
 "M",
@@ -942,7 +1045,7 @@
 [
 "A4",
 "Complete regulator registrations and notifications",
-"A",
+"PRO",
 "OG",
 "H",
 "L",
@@ -953,7 +1056,7 @@
 [
 "A5",
 "Develop data operations and storage processes, monitoring and KPIs",
-"A",
+"SYS",
 "OG",
 "L",
 "M",
@@ -964,7 +1067,7 @@
 [
 "A6",
 "Develop the data sharing and interoperability framework",
-"A",
+"POL",
 "OG",
 "M",
 "M",
@@ -975,7 +1078,7 @@
 [
 "A7",
 "Develop the data monetisation framework",
-"A",
+"POL",
 "OG",
 "L",
 "H",
@@ -986,7 +1089,7 @@
 [
 "A8",
 "Close sector-specific regulatory gaps",
-"A",
+"PRO",
 "OG",
 "H",
 "M",
@@ -997,7 +1100,7 @@
 [
 "B1",
 "Establish RoPA governance and complete the RoPA",
-"B",
+"PRO",
 "DCP",
 "H",
 "L",
@@ -1008,7 +1111,7 @@
 [
 "B3",
 "Establish the DPIA framework and conduct DPIAs",
-"B",
+"PRO",
 "DCP",
 "H",
 "M",
@@ -1019,7 +1122,7 @@
 [
 "B4",
 "Develop the data classification framework",
-"B",
+"POL",
 "RF",
 "M",
 "M",
@@ -1030,7 +1133,7 @@
 [
 "B5",
 "Develop the retention, destruction, anonymisation and minimisation framework",
-"B",
+"POL",
 "RF",
 "H",
 "M",
@@ -1041,7 +1144,7 @@
 [
 "B6",
 "Establish the personal data breach response framework",
-"B",
+"PRO",
 "RF",
 "H",
 "L",
@@ -1052,7 +1155,7 @@
 [
 "B7",
 "Develop data collection, use and special processing rules",
-"B",
+"POL",
 "RF",
 "M",
 "L",
@@ -1063,7 +1166,7 @@
 [
 "B8",
 "Update privacy notices and contact transparency",
-"B",
+"POL",
 "RF",
 "H",
 "L",
@@ -1074,7 +1177,7 @@
 [
 "C1",
 "Operationalise the lawful basis, consent and disclosure framework",
-"C",
+"PRO",
 "TS",
 "H",
 "M",
@@ -1085,7 +1188,7 @@
 [
 "C2",
 "Review and update technical measures on the platform",
-"C",
+"SYS",
 "TS",
 "H",
 "H",
@@ -1096,7 +1199,7 @@
 [
 "C3",
 "Formalise personal data security controls",
-"C",
+"SYS",
 "TS",
 "H",
 "M",
@@ -1107,7 +1210,7 @@
 [
 "C4",
 "Address cross-border transfer compliance gaps",
-"C",
+"PRO",
 "DCP",
 "H",
 "M",
@@ -1118,7 +1221,7 @@
 [
 "C5",
 "Address processor and third-party compliance gaps",
-"C",
+"PRO",
 "DCP",
 "H",
 "M",
@@ -1129,7 +1232,7 @@
 [
 "C6",
 "Design data architecture and models",
-"C",
+"SYS",
 "TS",
 "L",
 "H",
@@ -1140,7 +1243,7 @@
 [
 "C7",
 "Implement analytics use cases and monitor KPIs",
-"C",
+"SYS",
 "TS",
 "L",
 "M",
@@ -1151,7 +1254,7 @@
 [
 "C8",
 "Implement the data catalogue",
-"C",
+"SYS",
 "TS",
 "M",
 "H",
@@ -1162,7 +1265,7 @@
 [
 "C9",
 "Implement data quality tooling, processes and workflows",
-"C",
+"SYS",
 "TS",
 "M",
 "H",
@@ -1173,7 +1276,7 @@
 [
 "C10",
 "Develop the master data plan, hub and KPIs",
-"C",
+"SYS",
 "TS",
 "L",
 "H",
@@ -1184,7 +1287,7 @@
 [
 "C11",
 "Establish AI governance and automated decision controls",
-"C",
+"PRO",
 "TS",
 "M",
 "M",
@@ -1195,7 +1298,7 @@
 [
 "D1",
 "Update call centre scripts",
-"D",
+"LRN",
 "KT",
 "M",
 "L",
@@ -1206,7 +1309,7 @@
 [
 "D2",
 "Operationalise data subject rights handling",
-"D",
+"PRO",
 "KT",
 "H",
 "M",
@@ -1217,7 +1320,7 @@
 [
 "D3",
 "Perform official document inventory and disposal",
-"D",
+"PRO",
 "KT",
 "M",
 "L",
@@ -1228,7 +1331,7 @@
 [
 "D4",
 "Develop the document management plan and policy",
-"D",
+"POL",
 "KT",
 "L",
 "M",
@@ -1239,7 +1342,7 @@
 [
 "D5",
 "Deliver data management and data protection training",
-"D",
+"LRN",
 "KT",
 "H",
 "L",
@@ -1406,7 +1509,37 @@
 "QA": "PDPPL Art. 4",
 "BH": "Bahrain PDPL Art. 4, 24",
 "OM": "Oman PDPL Art. 10, 10bis; ER Art. 4",
-"KW": "CITRA DPPR Art. 2-3"
+"KW": "CITRA DPPR Art. 2-3",
+"CH": "FADP Art. 6, 30, 31",
+"BR": "LGPD Art. 7, 8, 10",
+"SG": "PDPA s. 13-17",
+"AU": "Privacy Act APP 3, 6",
+"NZ": "Privacy Act 2020 IPP 1-4, 10, 11",
+"ZA": "POPIA s. 9-12",
+"KR": "PIPA Art. 15, 17, 18, 22",
+"JP": "APPI Art. 17, 18, 20",
+"US": "CCPA § 1798.100",
+"NG": "NDPA 2023 s. 25, 26",
+"CO": "Law 1581 of 2012 Art. 9, 10",
+"CN": "PIPL Art. 13-16, 23, 25",
+"PH": "DPA s. 11, 12",
+"TW": "PDPA Art. 7, 19, 20",
+"TH": "PDPA s. 19, 24, 27",
+"KE": "DPA s. 30, 32",
+"MX": "LFPDPPP Art. 6, 7, 9",
+"AR": "Law 25.326 Art. 4, 5, 11",
+"UY": "Law 18.331 Art. 9, 17",
+"EG": "PDPL Art. 2, 6",
+"ID": "PDP Law Art. 20-24",
+"PE": "Law 29733 Art. 5, 13, 14",
+"CA": "PIPEDA s. 5-7; Sched. 1 cl. 4.3",
+"HK": "PDPO Sched. 1, DPP 1, 3",
+"MY": "PDPA s. 6, 8",
+"TR": "Law 6698 Art. 5",
+"MA": "Law 09-08 Art. 4",
+"LB": "Law 81/2018 Art. 87, 91, 92",
+"IL": "Privacy Protection Law s. 1, 2, 11",
+"ADGM": "ADGM DPR 2021 s. 5, 6"
 }
 },
 {
@@ -1435,14 +1568,44 @@
 "cite": {
 "EU": "GDPR Art. 12, 13, 14",
 "UK": "UK GDPR Art. 12, 13, 14",
-"IN": "DPDPA 2023 s.5",
+"IN": "DPDPA 2023 s.5; DPDP Rules r.3",
 "SA": "PDPL Art. 12, 13; IR Art. 4",
 "AE": "UAE PDPL Art. 13",
 "DIFC": "DIFC DPL Art. 29-31",
 "QA": "PDPPL Art. 9",
 "BH": "Bahrain PDPL Art. 17",
 "OM": "Oman PDPL Art. 10; ER Art. 21",
-"KW": "CITRA DPPR Art. 2, 4(1)-(3), 4(14)"
+"KW": "CITRA DPPR Art. 2, 4(1)-(3), 4(14)",
+"CH": "FADP Art. 19-20",
+"BR": "LGPD Art. 6, 9",
+"SG": "PDPA s. 20",
+"AU": "Privacy Act APP 1, 5",
+"NZ": "Privacy Act 2020 IPP 3, 3A",
+"ZA": "POPIA s. 18",
+"KR": "PIPA Art. 20, 30",
+"JP": "APPI Art. 21, 32",
+"US": "CCPA § 1798.100, 1798.130; 11 CCR § 7010-7015",
+"NG": "NDPA 2023 s. 27",
+"CO": "Law 1581 of 2012 Art. 12",
+"CN": "PIPL Art. 7, 17, 18, 30",
+"PH": "DPA s. 16, 34",
+"TW": "PDPA Art. 8, 9",
+"TH": "PDPA s. 23, 25",
+"KE": "DPA s. 28, 29",
+"MX": "LFPDPPP Art. 14-17",
+"AR": "Law 25.326 Art. 6",
+"UY": "Law 18.331 Art. 13",
+"EG": "PDPL Art. 2, 3",
+"ID": "PDP Law Art. 5, 21",
+"PE": "Law 29733 Art. 18",
+"CA": "PIPEDA Sched. 1 cl. 4.2, 4.8",
+"HK": "PDPO Sched. 1, DPP 1, 5",
+"MY": "PDPA s. 7",
+"TR": "Law 6698 Art. 10",
+"MA": "Law 09-08 Art. 5, 6",
+"LB": "Law 81/2018 Art. 88, 89",
+"IL": "Privacy Protection Law s. 11",
+"ADGM": "ADGM DPR 2021 s. 10-12"
 }
 },
 {
@@ -1450,7 +1613,7 @@
 "area": "Rights of data subjects",
 "checks": [
 "A step-by-step workflow covers every right, with department responsibilities and the statutory response time",
-"Request channels (email, customer care, web or app) are operational, tested and consistent across documents",
+"Request channels (email, customer care, web or app) are operational, tested and consistent across documents, and customer care has a script and a category for privacy requests",
 "Requests are logged in a data subject request register",
 "A secure method is defined for giving data subjects a copy of their data"
 ],
@@ -1478,14 +1641,44 @@
 "cite": {
 "EU": "GDPR Art. 12, 15-22",
 "UK": "UK GDPR Art. 12, 15-22",
-"IN": "DPDPA 2023 s.11-14",
+"IN": "DPDPA 2023 s.11-14; DPDP Rules r.14",
 "SA": "PDPL Art. 4; IR Art. 3",
 "AE": "UAE PDPL Art. 13-19",
 "DIFC": "DIFC DPL Art. 32-40",
 "QA": "PDPPL Art. 5-7",
 "BH": "Bahrain PDPL Art. 18-24; Resolution No. 48 of 2022",
 "OM": "Oman PDPL Art. 11; ER Art. 16-20",
-"KW": "CITRA DPPR Art. 4(8), 4(12)-(13)"
+"KW": "CITRA DPPR Art. 4(8), 4(12)-(13)",
+"CH": "FADP Art. 25-29, 32",
+"BR": "LGPD Art. 17-20",
+"SG": "PDPA s. 21, 22",
+"AU": "Privacy Act APP 12, 13",
+"NZ": "Privacy Act 2020 IPP 6, 7",
+"ZA": "POPIA s. 5, 23-25",
+"KR": "PIPA Art. 4, 35-38",
+"JP": "APPI Art. 32-39",
+"US": "CCPA § 1798.105-1798.121",
+"NG": "NDPA 2023 s. 34-38",
+"CO": "Law 1581 of 2012 Art. 8, 14, 15",
+"CN": "PIPL Art. 44-50",
+"PH": "DPA s. 16-18",
+"TW": "PDPA Art. 3, 10, 13, 14",
+"TH": "PDPA s. 30-34, 36",
+"KE": "DPA s. 26, 27, 34, 36, 38, 40",
+"MX": "LFPDPPP Art. 21-34",
+"AR": "Law 25.326 Art. 14-17, 19",
+"UY": "Law 18.331 Art. 14, 15",
+"EG": "PDPL Art. 2, 10",
+"ID": "PDP Law Art. 5-14, 30, 32, 40-45",
+"PE": "Law 29733 Art. 18-24",
+"CA": "PIPEDA s. 8, 9; Sched. 1 cl. 4.9, 4.10",
+"HK": "PDPO s. 18-25",
+"MY": "PDPA s. 12, 30-38",
+"TR": "Law 6698 Art. 11, 13, 14",
+"MA": "Law 09-08 Art. 7-9",
+"LB": "Law 81/2018 Art. 86, 92, 99-102",
+"IL": "Privacy Protection Law s. 13, 13A, 14, 15",
+"ADGM": "ADGM DPR 2021 s. 10, 13-19"
 },
 "jf": "rights"
 },
@@ -1528,7 +1721,32 @@
 "QA": "PDPPL Art. 8, 11(2), 11(8), 12",
 "BH": "Bahrain PDPL Art. 8(3); Resolution No. 43 of 2022 Art. 6, 7",
 "OM": "Oman ER Art. 3",
-"KW": "CITRA DPPR Art. 4(5)"
+"KW": "CITRA DPPR Art. 4(5)",
+"CH": "FADP Art. 9",
+"BR": "LGPD Art. 39, 42",
+"ZA": "POPIA s. 20, 21",
+"KR": "PIPA Art. 26",
+"JP": "APPI Art. 25, 27",
+"US": "CCPA § 1798.100(d); 11 CCR § 7050-7053",
+"NG": "NDPA 2023 s. 29",
+"CO": "Law 1581 of 2012 Art. 17, 18",
+"CN": "PIPL Art. 20, 21, 59",
+"PH": "DPA s. 14",
+"TW": "PDPA Art. 4",
+"TH": "PDPA s. 40",
+"KE": "DPA s. 42",
+"AR": "Law 25.326 Art. 25",
+"UY": "Law 18.331 Art. 30",
+"EG": "PDPL Art. 5",
+"ID": "PDP Law Art. 18, 51, 52",
+"PE": "Law 29733 Art. 30",
+"CA": "PIPEDA Sched. 1 cl. 4.1",
+"HK": "PDPO s. 65; Sched. 1, DPP 2, 4",
+"MY": "PDPA s. 9",
+"TR": "Law 6698 Art. 12",
+"MA": "Law 09-08 Art. 23, 26",
+"IL": "Privacy Protection Law s. 17, 17A",
+"ADGM": "ADGM DPR 2021 s. 26, 27"
 }
 },
 {
@@ -1563,7 +1781,37 @@
 "QA": "PDPPL Art. 10",
 "BH": "Bahrain PDPL Art. 3",
 "OM": "Oman PDPL Art. 10, 13",
-"KW": "CITRA DPPR Art. 2(3), 4(2)"
+"KW": "CITRA DPPR Art. 2(3), 4(2)",
+"CH": "FADP Art. 6, 7",
+"BR": "LGPD Art. 6",
+"SG": "PDPA s. 18",
+"AU": "Privacy Act APP 3, 6",
+"NZ": "Privacy Act 2020 IPP 1, 10",
+"ZA": "POPIA s. 10, 13, 15",
+"KR": "PIPA Art. 3, 16",
+"JP": "APPI Art. 17, 18",
+"US": "CCPA § 1798.100(c); 11 CCR § 7002",
+"NG": "NDPA 2023 s. 24",
+"CO": "Law 1581 of 2012 Art. 4",
+"CN": "PIPL Art. 5, 6",
+"PH": "DPA s. 11",
+"TW": "PDPA Art. 5, 20",
+"TH": "PDPA s. 21, 22",
+"KE": "DPA s. 25",
+"MX": "LFPDPPP Art. 11, 12",
+"AR": "Law 25.326 Art. 4",
+"UY": "Law 18.331 Art. 7, 8",
+"EG": "PDPL Art. 3",
+"ID": "PDP Law Art. 16, 27, 28",
+"PE": "Law 29733 Art. 6, 7",
+"CA": "PIPEDA Sched. 1 cl. 4.4",
+"HK": "PDPO Sched. 1, DPP 1",
+"MY": "PDPA s. 6",
+"TR": "Law 6698 Art. 4",
+"MA": "Law 09-08 Art. 3",
+"LB": "Law 81/2018 Art. 87",
+"IL": "Privacy Protection Law s. 2, 8",
+"ADGM": "ADGM DPR 2021 s. 4"
 }
 },
 {
@@ -1598,21 +1846,49 @@
 "cite": {
 "EU": "GDPR Art. 5(1)(e), 17",
 "UK": "UK GDPR Art. 5(1)(e), 17",
-"IN": "DPDPA 2023 s.8(7)",
+"IN": "DPDPA 2023 s.8(7); DPDP Rules r.8",
 "SA": "PDPL Art. 11, 18; IR Art. 9",
 "AE": "UAE PDPL Art. 5, 15",
 "DIFC": "DIFC DPL Art. 9(1)(i), 33",
 "QA": "PDPPL Art. 10",
 "BH": "Bahrain PDPL Art. 3",
 "OM": "Oman PDPL Art. 15; ER Art. 27",
-"KW": "CITRA DPPR Art. 4(2), 4(10), 4(13)"
+"KW": "CITRA DPPR Art. 4(2), 4(10), 4(13)",
+"CH": "FADP Art. 6(4)",
+"BR": "LGPD Art. 15, 16",
+"SG": "PDPA s. 25",
+"AU": "Privacy Act APP 11",
+"NZ": "Privacy Act 2020 IPP 9",
+"ZA": "POPIA s. 14",
+"KR": "PIPA Art. 21",
+"JP": "APPI Art. 22",
+"US": "CCPA § 1798.100(a)",
+"NG": "NDPA 2023 s. 24",
+"CN": "PIPL Art. 19, 47",
+"PH": "DPA s. 11",
+"TW": "PDPA Art. 11",
+"TH": "PDPA s. 37",
+"KE": "DPA s. 39",
+"MX": "LFPDPPP Art. 10, 24",
+"AR": "Law 25.326 Art. 4",
+"UY": "Law 18.331 Art. 8",
+"EG": "PDPL Art. 3, 4",
+"ID": "PDP Law Art. 42-44",
+"PE": "Law 29733 Art. 8, 28",
+"CA": "PIPEDA Sched. 1 cl. 4.5",
+"HK": "PDPO s. 26; Sched. 1, DPP 2",
+"MY": "PDPA s. 10",
+"TR": "Law 6698 Art. 4, 7",
+"MA": "Law 09-08 Art. 3",
+"LB": "Law 81/2018 Art. 90",
+"ADGM": "ADGM DPR 2021 s. 4, 15"
 }
 },
 {
 "n": 7,
 "area": "Data accuracy",
 "checks": [
-"A procedure sets who keeps data accurate, how often it is reviewed, and how processors are told of corrections"
+"A procedure sets who keeps data accurate, how often it is reviewed, how processors are told of corrections, and when proof documents are destroyed after a correction"
 ],
 "obs": "There is no evidence of sufficient steps to keep personal data accurate and up to date.",
 "recs": [
@@ -1633,7 +1909,37 @@
 "QA": "PDPPL Art. 6, 10",
 "BH": "Bahrain PDPL Art. 3, 23",
 "OM": "Oman PDPL Art. 11(b)",
-"KW": "CITRA DPPR Art. 4(6), 4(8)"
+"KW": "CITRA DPPR Art. 4(6), 4(8)",
+"CH": "FADP Art. 6(5)",
+"BR": "LGPD Art. 6",
+"SG": "PDPA s. 23",
+"AU": "Privacy Act APP 10",
+"NZ": "Privacy Act 2020 IPP 8",
+"ZA": "POPIA s. 16",
+"KR": "PIPA Art. 3",
+"JP": "APPI Art. 22",
+"US": "CCPA § 1798.106",
+"NG": "NDPA 2023 s. 24",
+"CO": "Law 1581 of 2012 Art. 4",
+"CN": "PIPL Art. 8, 46",
+"PH": "DPA s. 11, 16",
+"TW": "PDPA Art. 11",
+"TH": "PDPA s. 35, 36",
+"KE": "DPA s. 25, 40",
+"MX": "LFPDPPP Art. 10, 23",
+"AR": "Law 25.326 Art. 4, 16",
+"UY": "Law 18.331 Art. 7, 15",
+"EG": "PDPL Art. 3, 4",
+"ID": "PDP Law Art. 29, 30",
+"PE": "Law 29733 Art. 8, 20",
+"CA": "PIPEDA Sched. 1 cl. 4.6",
+"HK": "PDPO s. 22, 23; Sched. 1, DPP 2",
+"MY": "PDPA s. 11, 34",
+"TR": "Law 6698 Art. 4, 11",
+"MA": "Law 09-08 Art. 3, 8",
+"LB": "Law 81/2018 Art. 87, 101",
+"IL": "Privacy Protection Law s. 14",
+"ADGM": "ADGM DPR 2021 s. 4, 14"
 }
 },
 {
@@ -1689,14 +1995,44 @@
 "cite": {
 "EU": "GDPR Art. 24, 32",
 "UK": "UK GDPR Art. 24, 32",
-"IN": "DPDPA 2023 s.8(4)-(5)",
+"IN": "DPDPA 2023 s.8(4)-(5); DPDP Rules r.6",
 "SA": "PDPL Art. 19; IR Art. 23",
 "AE": "UAE PDPL Art. 20",
 "DIFC": "DIFC DPL Art. 14(2)(b)",
 "QA": "PDPPL Art. 8, 13",
 "BH": "Bahrain PDPL Art. 8, 9; Resolution No. 43 of 2022 Art. 2, 8",
 "OM": "Oman PDPL Art. 13, 21; ER Art. 26",
-"KW": "CITRA DPPR Art. 5(1)-(3)"
+"KW": "CITRA DPPR Art. 5(1)-(3)",
+"CH": "FADP Art. 8",
+"BR": "LGPD Art. 46, 49",
+"SG": "PDPA s. 24",
+"AU": "Privacy Act APP 11",
+"NZ": "Privacy Act 2020 IPP 5",
+"ZA": "POPIA s. 19",
+"KR": "PIPA Art. 29",
+"JP": "APPI Art. 23, 24",
+"US": "CCPA § 1798.100(e), 1798.150",
+"NG": "NDPA 2023 s. 39",
+"CO": "Law 1581 of 2012 Art. 4, 17",
+"CN": "PIPL Art. 9, 51",
+"PH": "DPA s. 20",
+"TW": "PDPA Art. 20-1",
+"TH": "PDPA s. 37",
+"KE": "DPA s. 41, 42",
+"MX": "LFPDPPP Art. 18, 20",
+"AR": "Law 25.326 Art. 9, 10",
+"UY": "Law 18.331 Art. 10, 11",
+"EG": "PDPL Art. 4, 5, 13",
+"ID": "PDP Law Art. 35, 36, 38, 39",
+"PE": "Law 29733 Art. 9, 16, 17",
+"CA": "PIPEDA Sched. 1 cl. 4.7",
+"HK": "PDPO Sched. 1, DPP 4",
+"MY": "PDPA s. 9",
+"TR": "Law 6698 Art. 12",
+"MA": "Law 09-08 Art. 23-26",
+"LB": "Law 81/2018 Art. 93",
+"IL": "Privacy Protection Law s. 16, 17, 17B",
+"ADGM": "ADGM DPR 2021 s. 30"
 }
 },
 {
@@ -1719,14 +2055,37 @@
 "cite": {
 "EU": "GDPR Art. 33, 34",
 "UK": "UK GDPR Art. 33, 34",
-"IN": "DPDPA 2023 s.8(6)",
+"IN": "DPDPA 2023 s.8(6); DPDP Rules r.7",
 "SA": "PDPL Art. 20; IR Art. 24",
 "AE": "UAE PDPL Art. 9",
 "DIFC": "DIFC DPL Art. 41, 42",
 "QA": "PDPPL Art. 13, 14",
 "BH": "Resolution No. 43 of 2022 Art. 4, 5",
 "OM": "Oman PDPL Art. 19; ER Art. 30-33",
-"KW": "CITRA DPPR Art. 6, 4(15)"
+"KW": "CITRA DPPR Art. 6, 4(15)",
+"CH": "FADP Art. 24",
+"BR": "LGPD Art. 48; ANPD Resolution 15/2024",
+"SG": "PDPA s. 26A-26E",
+"AU": "Privacy Act s. 26WA-26WT (Notifiable Data Breaches)",
+"NZ": "Privacy Act 2020 Part 6",
+"ZA": "POPIA s. 22",
+"KR": "PIPA Art. 34",
+"JP": "APPI Art. 26",
+"US": "State breach laws, for example Cal. Civ. Code § 1798.82; HIPAA 45 CFR 164.400-414",
+"NG": "NDPA 2023 s. 40",
+"CO": "Law 1581 of 2012 Art. 17(n), 18(k)",
+"CN": "PIPL Art. 57",
+"PH": "DPA s. 20, 30",
+"TW": "PDPA Art. 12",
+"TH": "PDPA s. 37",
+"KE": "DPA s. 43",
+"MX": "LFPDPPP Art. 19",
+"EG": "PDPL Art. 7",
+"ID": "PDP Law Art. 46",
+"CA": "PIPEDA s. 10.1-10.3",
+"MY": "PDPA s. 12B",
+"TR": "Law 6698 Art. 12",
+"ADGM": "ADGM DPR 2021 s. 32, 33"
 },
 "jf": "breach"
 },
@@ -1762,7 +2121,7 @@
 "cite": {
 "EU": "GDPR Art. 35, 36",
 "UK": "UK GDPR Art. 35, 36",
-"IN": "DPDPA 2023 s.10(2) (Significant Data Fiduciaries)",
+"IN": "DPDPA 2023 s.10(2); DPDP Rules r.13 (Significant Data Fiduciaries)",
 "SA": "PDPL Art. 22; IR Art. 25",
 "AE": "UAE PDPL Art. 21",
 "DIFC": "DIFC DPL Art. 20, 21; Schedule 1 (High Risk Processing Activities)",
@@ -1770,7 +2129,16 @@
 "QA": "PDPPL Art. 11(1); NCSA DPIA guidance",
 "BH": "Resolution No. 43 of 2022 Art. 3; Bahrain PDPL Art. 15 (prior authorisation)",
 "OM": "Oman PDPL Art. 13(a)",
-"KW": "CITRA DPPR Art. 4(16), 5(6) (privacy by design)"
+"KW": "CITRA DPPR Art. 4(16), 5(6) (privacy by design)",
+"CH": "FADP Art. 22, 23",
+"BR": "LGPD Art. 38",
+"ZA": "POPIA Regulations (information officer duties)",
+"KR": "PIPA Art. 33",
+"US": "11 CCR § 7150-7157",
+"NG": "NDPA 2023 s. 28",
+"CN": "PIPL Art. 55, 56",
+"KE": "DPA s. 31",
+"ID": "PDP Law Art. 34"
 },
 "jf": "dpia"
 },
@@ -1798,7 +2166,32 @@
 "DIFC": "DIFC DPL Art. 11",
 "QA": "PDPPL Art. 16",
 "BH": "Bahrain PDPL Art. 5, 15; Resolution No. 45 of 2022",
-"OM": "Oman PDPL Art. 5, 5bis; ER Art. 5-10, 25"
+"OM": "Oman PDPL Art. 5, 5bis; ER Art. 5-10, 25",
+"CH": "FADP Art. 5(c), 6(7)(a)",
+"BR": "LGPD Art. 11",
+"AU": "Privacy Act APP 3",
+"ZA": "POPIA s. 26-33",
+"KR": "PIPA Art. 23, 24, 24-2",
+"JP": "APPI Art. 20(2)",
+"US": "CCPA § 1798.121; 11 CCR § 7027",
+"NG": "NDPA 2023 s. 30",
+"CO": "Law 1581 of 2012 Art. 5, 6",
+"CN": "PIPL Art. 28-30, 32",
+"PH": "DPA s. 13",
+"TW": "PDPA Art. 6",
+"TH": "PDPA s. 26",
+"KE": "DPA s. 44-47",
+"MX": "LFPDPPP Art. 8",
+"AR": "Law 25.326 Art. 7, 8",
+"UY": "Law 18.331 Art. 18, 18-BIS, 19",
+"EG": "PDPL Art. 12, 13",
+"ID": "PDP Law Art. 4, 34",
+"PE": "Law 29733 Art. 13",
+"MY": "PDPA s. 40",
+"TR": "Law 6698 Art. 6",
+"MA": "Law 09-08 Art. 12, 21, 24",
+"LB": "Law 81/2018 Art. 91, 97",
+"ADGM": "ADGM DPR 2021 s. 7"
 },
 "cond": "sensitive"
 },
@@ -1821,11 +2214,23 @@
 "cite": {
 "EU": "GDPR Art. 8",
 "UK": "UK GDPR Art. 8",
-"IN": "DPDPA 2023 s.9",
+"IN": "DPDPA 2023 s.9; DPDP Rules r.10-12",
 "QA": "PDPPL Art. 17",
 "BH": "Bahrain PDPL Art. 24 (guardian for those lacking capacity)",
 "OM": "Oman PDPL Art. 6; ER Art. 11-15",
-"KW": "CITRA DPPR Art. 3(5)"
+"KW": "CITRA DPPR Art. 3(5)",
+"SA": "PDPL Art. 5; IR Art. 13",
+"BR": "LGPD Art. 14",
+"ZA": "POPIA s. 34, 35",
+"KR": "PIPA Art. 22-2",
+"US": "COPPA Rule, 16 CFR Part 312; CCPA § 1798.120",
+"NG": "NDPA 2023 s. 31",
+"CO": "Law 1581 of 2012 Art. 7",
+"CN": "PIPL Art. 31",
+"TH": "PDPA s. 20",
+"KE": "DPA s. 33",
+"EG": "PDPL Art. 12",
+"ID": "PDP Law Art. 25"
 },
 "cond": "children"
 },
@@ -1854,7 +2259,25 @@
 "QA": "PDPPL Art. 22",
 "BH": "Bahrain PDPL Art. 19, 20",
 "OM": "Oman PDPL Art. 22; ER Art. 22",
-"KW": "CITRA DPPR Art. 4(11)"
+"KW": "CITRA DPPR Art. 4(11)",
+"SG": "PDPA Part 9 (Do Not Call)",
+"AU": "Privacy Act APP 7",
+"ZA": "POPIA s. 69",
+"KR": "PIPA Art. 22",
+"US": "CCPA § 1798.120, 1798.135; 11 CCR § 7025",
+"NG": "NDPA 2023 s. 36",
+"TW": "PDPA Art. 20",
+"TH": "PDPA s. 32",
+"KE": "DPA s. 37",
+"AR": "Law 25.326 Art. 27",
+"UY": "Law 18.331 Art. 21",
+"EG": "PDPL Art. 17, 18",
+"HK": "PDPO s. 35A-35M",
+"MY": "PDPA s. 43",
+"MA": "Law 09-08 Art. 9, 10",
+"LB": "Law 81/2018 Art. 92",
+"IL": "Privacy Protection Law s. 17C-17F",
+"ADGM": "ADGM DPR 2021 s. 19"
 },
 "cond": "marketing"
 },
@@ -1887,7 +2310,23 @@
 "AE": "UAE PDPL Art. 18",
 "DIFC": "DIFC DPL Art. 38",
 "BH": "Bahrain PDPL Art. 22",
-"OM": "Oman PDPL Art. 14"
+"OM": "Oman PDPL Art. 14",
+"CH": "FADP Art. 21",
+"BR": "LGPD Art. 20",
+"ZA": "POPIA s. 71",
+"KR": "PIPA Art. 37-2",
+"US": "11 CCR § 7200-7222",
+"NG": "NDPA 2023 s. 37",
+"CN": "PIPL Art. 24",
+"KE": "DPA s. 35",
+"AR": "Law 25.326 Art. 20",
+"UY": "Law 18.331 Art. 16",
+"ID": "PDP Law Art. 10",
+"PE": "Law 29733 Art. 23",
+"TR": "Law 6698 Art. 11",
+"MA": "Law 09-08 Art. 11",
+"LB": "Law 81/2018 Art. 86",
+"ADGM": "ADGM DPR 2021 s. 20"
 },
 "cond": "ai"
 },
@@ -1924,14 +2363,41 @@
 "cite": {
 "EU": "GDPR Art. 44-49",
 "UK": "UK GDPR Art. 44-49",
-"IN": "DPDPA 2023 s.16",
+"IN": "DPDPA 2023 s.16; DPDP Rules r.13(4), 15",
 "SA": "PDPL Art. 29; Transfer Regulation (incl. Art. 7)",
 "AE": "UAE PDPL Art. 22, 23",
 "DIFC": "DIFC DPL Art. 26, 27",
 "QA": "PDPPL Art. 15",
 "BH": "Bahrain PDPL Art. 12, 13; Resolution 42 of 2022",
 "OM": "Oman PDPL Art. 23; ER Art. 37-40",
-"KW": "CITRA DPPR Art. 4(7), 4(9), 5(4.4)"
+"KW": "CITRA DPPR Art. 4(7), 4(9), 5(4.4)",
+"CH": "FADP Art. 16-18",
+"BR": "LGPD Art. 33-36; ANPD Resolution 19/2024",
+"SG": "PDPA s. 26",
+"AU": "Privacy Act APP 8",
+"NZ": "Privacy Act 2020 IPP 12",
+"ZA": "POPIA s. 72",
+"KR": "PIPA Art. 28-8 to 28-11",
+"JP": "APPI Art. 28",
+"US": "28 CFR Part 202 (DOJ bulk data rule)",
+"NG": "NDPA 2023 s. 41-43",
+"CO": "Law 1581 of 2012 Art. 26, 27",
+"CN": "PIPL Art. 36, 38-43",
+"TW": "PDPA Art. 21",
+"TH": "PDPA s. 28, 29",
+"KE": "DPA s. 48-50",
+"MX": "LFPDPPP Art. 35, 36",
+"AR": "Law 25.326 Art. 12",
+"UY": "Law 18.331 Art. 23",
+"EG": "PDPL Art. 14-16",
+"ID": "PDP Law Art. 55, 56",
+"PE": "Law 29733 Art. 11, 15",
+"CA": "PIPEDA Sched. 1 cl. 4.1",
+"MY": "PDPA s. 129",
+"TR": "Law 6698 Art. 9",
+"MA": "Law 09-08 Art. 43, 44",
+"LB": "Law 81/2018 Art. 96",
+"ADGM": "ADGM DPR 2021 s. 40-44"
 },
 "jf": "xfer",
 "cond": "transfers"
@@ -1968,7 +2434,26 @@
 "QA": "PDPPL Art. 11(2) (persons responsible for data protection)",
 "BH": "Bahrain PDPL Art. 10 (Data Protection Guardian); Resolution No. 46 of 2022",
 "OM": "Oman PDPL Art. 20; ER Art. 34-36",
-"KW": "CITRA DPPR Art. 5(4.1), 6(2.2)"
+"KW": "CITRA DPPR Art. 5(4.1), 6(2.2)",
+"CH": "FADP Art. 10",
+"BR": "LGPD Art. 41",
+"SG": "PDPA s. 11, 12",
+"NZ": "Privacy Act 2020 s. 201",
+"ZA": "POPIA s. 55, 56",
+"KR": "PIPA Art. 31",
+"NG": "NDPA 2023 s. 32",
+"CN": "PIPL Art. 52-54, 58",
+"PH": "DPA s. 21",
+"TH": "PDPA s. 41, 42",
+"KE": "DPA s. 24",
+"MX": "LFPDPPP Art. 13, 29",
+"UY": "Law 18.331 Art. 12",
+"EG": "PDPL Art. 8, 9",
+"ID": "PDP Law Art. 37, 47, 53, 54",
+"PE": "Law 29733 Art. 28",
+"CA": "PIPEDA Sched. 1 cl. 4.1",
+"MY": "PDPA s. 12A",
+"ADGM": "ADGM DPR 2021 s. 22, 23, 35-37"
 },
 "jf": "dpo"
 },
@@ -1997,7 +2482,16 @@
 "QA": "PDPPL Art. 11; NCSA RoPA guideline",
 "BH": "Bahrain PDPL Art. 10, 14",
 "OM": "Oman PDPL Art. 17; ER Art. 28-29",
-"KW": "CITRA DPPR Art. 5(4)-(5)"
+"KW": "CITRA DPPR Art. 5(4)-(5)",
+"CH": "FADP Art. 12",
+"BR": "LGPD Art. 37",
+"ZA": "POPIA s. 17",
+"JP": "APPI Art. 29, 30",
+"TH": "PDPA s. 39",
+"EG": "PDPL Art. 4, 5",
+"ID": "PDP Law Art. 31",
+"HK": "PDPO s. 27",
+"MY": "PDPA s. 44"
 }
 },
 {
@@ -2021,7 +2515,22 @@
 "DIFC": "DIFC DPL Art. 14(7) (notification to the Commissioner)",
 "QA": "PDPPL Art. 16 (permit for special-nature data)",
 "BH": "Bahrain PDPL Art. 14-16; Resolution No. 44 of 2022",
-"OM": "Oman PDPL Art. 5, 16 (sensitive-data permit; external auditor on request)"
+"OM": "Oman PDPL Art. 5, 16 (sensitive-data permit; external auditor on request)",
+"ZA": "POPIA s. 55, 57, 58",
+"US": "Cal. Civ. Code § 1798.99.80-82 (data brokers)",
+"NG": "NDPA 2023 s. 44, 45",
+"CO": "Law 1581 of 2012 Art. 25",
+"KE": "DPA s. 18-21",
+"AR": "Law 25.326 Art. 21, 24",
+"UY": "Law 18.331 Art. 6, 28, 29",
+"EG": "PDPL Art. 26, 27",
+"PE": "Law 29733 Art. 29, 34",
+"MY": "PDPA s. 14-16",
+"TR": "Law 6698 Art. 16",
+"MA": "Law 09-08 Art. 12-21",
+"LB": "Law 81/2018 Art. 94-98",
+"IL": "Privacy Protection Law s. 8-10",
+"ADGM": "ADGM DPR 2021 s. 24"
 },
 "jf": "reg"
 },
@@ -2054,5 +2563,327 @@
 }
 ],
 "obsNote": "Observations from a regulator inspection (for example SAMA, the ICO or a DPA), internal audit or an external review.",
-"ndmoLabel": "Data management standards"
+"ndmoLabel": "Data management standards",
+"rfiCats": [
+[
+"gov",
+"Governance",
+"CEO office, compliance"
+],
+[
+"priv",
+"Privacy",
+"DPO, legal, compliance"
+],
+[
+"reg",
+"Registrations and regulators",
+"DPO, legal, compliance"
+],
+[
+"tp",
+"Third parties and transfers",
+"Procurement, legal"
+],
+[
+"cyb",
+"Cybersecurity",
+"Information security"
+],
+[
+"it",
+"Systems and data",
+"IT, data architecture"
+],
+[
+"dm",
+"Data management",
+"Data management office"
+],
+[
+"ai",
+"AI",
+"Data science, product"
+],
+[
+"sec",
+"Sector rules",
+"Compliance, risk"
+]
+],
+"rfiMeta": [
+{
+"cat": "gov",
+"when": "all"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "ai",
+"when": "dm ai"
+},
+{
+"cat": "it",
+"when": "all"
+},
+{
+"cat": "tp",
+"when": "all"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "it",
+"when": "all"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "dm",
+"when": "dm"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "gov",
+"when": "all"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "priv",
+"when": "all"
+},
+{
+"cat": "gov",
+"when": "all"
+},
+{
+"cat": "priv",
+"when": "sensitive"
+},
+{
+"cat": "priv",
+"when": "children"
+},
+{
+"cat": "priv",
+"when": "marketing"
+},
+{
+"cat": "reg",
+"when": "all"
+},
+{
+"cat": "reg",
+"when": "obs"
+},
+{
+"cat": "tp",
+"when": "all"
+},
+{
+"cat": "tp",
+"when": "all"
+},
+{
+"cat": "tp",
+"when": "all"
+},
+{
+"cat": "tp",
+"when": "transfers"
+},
+{
+"cat": "cyb",
+"when": "all"
+},
+{
+"cat": "cyb",
+"when": "all"
+},
+{
+"cat": "cyb",
+"when": "all"
+},
+{
+"cat": "cyb",
+"when": "all"
+},
+{
+"cat": "cyb",
+"when": "all"
+},
+{
+"cat": "cyb",
+"when": "all"
+},
+{
+"cat": "cyb",
+"when": "all"
+},
+{
+"cat": "it",
+"when": "all"
+},
+{
+"cat": "it",
+"when": "all"
+},
+{
+"cat": "it",
+"when": "all"
+},
+{
+"cat": "sec",
+"when": "sector"
+},
+{
+"cat": "sec",
+"when": "sector"
+},
+{
+"cat": "ai",
+"when": "ai"
+},
+{
+"cat": "ai",
+"when": "ai"
+}
+],
+"survey": [
+{
+"code": "SEC",
+"name": "Information security",
+"q": [
+"Is there an approved information security policy?",
+"Is access to personal data limited by role, reviewed regularly and removed when people leave?",
+"Is personal data encrypted in transit and at rest?",
+"Is access to personal data logged and monitored?",
+"Is there a tested procedure for incidents and personal data breaches?",
+"Is data classified, with handling rules for each level?",
+"Do staff complete data protection and security training, with records?"
+],
+"law": [
+null,
+"8.1",
+"8.1",
+"8.1",
+"9.0",
+null,
+"8.4"
+]
+},
+{
+"code": "TPV",
+"name": "Third parties and transfers",
+"q": [
+"Is there an up-to-date list of vendors that handle personal data, with the country of each?",
+"Are data sharing agreements signed with every organisation that receives personal data for its own use?",
+"Are all transfers abroad identified, including remote access by vendors?",
+"Does every transfer abroad have a valid mechanism and a risk assessment?",
+"Are data residency rules checked before choosing where to host data?"
+],
+"law": [
+null,
+"1.3",
+"15.0",
+"15.1",
+"15.3"
+]
+},
+{
+"code": "AIG",
+"name": "AI use",
+"q": [
+"Is there a register of the AI systems in use?",
+"Can people get a human review of automated decisions?",
+"Is there an AI policy that staff follow?"
+],
+"law": [
+"14.1",
+"14.0",
+null
+]
+}
+],
+"citeNote": {
+"CA": "Canada: written from general knowledge of the Act, not read for this tool. Quebec, British Columbia and Alberta have their own laws. Check each reference against the official text.",
+"HK": "Hong Kong: written from general knowledge of the Ordinance, not read for this tool. Check each reference against the official text. Section 33 on transfers is not in force, and breach notice is voluntary.",
+"MY": "Malaysia: written from general knowledge of the Act as amended in 2024, not read for this tool. Check each reference against the official text.",
+"TW": "Taiwan: the text was amended in November 2025. Confirm which amended articles have started.",
+"MX": "Mexico: the 2025 law applies. Check its regulations for processor duties.",
+"PH": "Philippines: the rules on breach notice, registration and impact assessments are in the Implementing Rules and the Commission circulars.",
+"EG": "Egypt: the 2025 Executive Regulations add detail on licences, officers and breach notice.",
+"UY": "Uruguay: Law 19.670, Articles 37 to 40, adds breach notice and the data protection officer. Check them in that law.",
+"PE": "Peru: the 2025 Regulation adds breach notice, the officer and impact assessments. Check them in that text.",
+"TR": "Türkiye: the text gives no number of hours for breach notice. The 72 hours come from a Board decision, and the duty to keep an inventory from the registry by-law. Check both.",
+"MA": "Morocco: the law has no article on breach notice, impact assessments or a data protection officer. Check the CNDP decisions.",
+"LB": "Lebanon: the law has no article on breach notice, impact assessments, a data protection officer or transfers, apart from the declaration.",
+"IL": "Israel: written from a text older than Amendment 13, in force since 14 August 2025, which changes the notice, registration and officer rules. Check each section against the current Hebrew text.",
+"ADGM": "ADGM: sections 32 to 44 were worked out from ADGM guidance, not read in the enacted text. Check them before use.",
+"AE": "UAE: the federal law does not cover health data, or banking and credit data, that has its own legislation, nor companies in free zones with their own data protection law (Art. 2(2)). Banks and health providers should confirm which rule comes first. The Executive Regulations are not issued yet."
+}
 }

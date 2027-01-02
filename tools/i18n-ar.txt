@@ -21,8 +21,7 @@ Phase 2|المرحلة 2
 Phase 3|المرحلة 3
 Step 1.1|الخطوة 1.1
 Step 1.2|الخطوة 1.2
-Step 1.3|الخطوة 1.3
-Step 2.1|الخطوة 2.1
+Step 1.4|الخطوة 1.4
 Step 2.2|الخطوة 2.2
 Step 2.3|الخطوة 2.3
 Step 3.1|الخطوة 3.1
@@ -130,7 +129,7 @@ Privacy notices give the information each law requires (identity, purposes, lega
 Privacy notices exist for every category of data subject in the RoPA|توجد إشعارات خصوصية لكل فئة من أصحاب البيانات في السجل
 Contact details for privacy requests are published, correct and working|بيانات التواصل لطلبات الخصوصية منشورة وصحيحة وفعّالة
 A step-by-step workflow covers every right, with department responsibilities and the statutory response time|يغطي إجراء تفصيلي كل حق، مع مسؤوليات الإدارات والمدة النظامية للرد
-Request channels (email, customer care, web or app) are operational, tested and consistent across documents|قنوات الطلبات (البريد وخدمة العملاء والموقع أو التطبيق) عاملة ومختبرة ومتسقة في جميع الوثائق
+Request channels (email, customer care, web or app) are operational, tested and consistent across documents, and customer care has a script and a category for privacy requests|قنوات الطلبات (البريد وخدمة العملاء والموقع أو التطبيق) عاملة ومختبرة ومتسقة في جميع الوثائق، ولدى خدمة العملاء نص إرشادي وتصنيف لطلبات الخصوصية
 Requests are logged in a data subject request register|تُسجَّل الطلبات في سجل طلبات أصحاب البيانات
 A secure method is defined for giving data subjects a copy of their data|توجد طريقة آمنة محددة لتزويد أصحاب البيانات بنسخة من بياناتهم
 Processor agreements contain the terms each law requires (instructions, security, sub-processors, breach notice, deletion, audit)|تتضمن اتفاقيات المعالجة الشروط التي يتطلبها كل نظام (التعليمات والأمن والمعالجون من الباطن والإشعار بالتسرب والحذف والتدقيق)
@@ -141,7 +140,7 @@ Use is limited to the purposes recorded in the RoPA unless a new legal basis app
 Retention periods are recorded in the RoPA for every activity|مدد الاحتفاظ مسجلة لكل نشاط في السجل
 An approved retention policy sets responsibilities, how periods are set, destruction triggers and disposal methods|تحدد سياسة احتفاظ معتمدة المسؤوليات وكيفية تحديد المدد وموجبات الإتلاف وطرق التخلص
 Rules define when and how data is anonymised|قواعد تحدد متى وكيف تُجعل البيانات مجهولة الهوية
-A procedure sets who keeps data accurate, how often it is reviewed, and how processors are told of corrections|إجراء يحدد المسؤول عن دقة البيانات ودورية مراجعتها وكيفية إبلاغ جهات المعالجة بالتصحيحات
+A procedure sets who keeps data accurate, how often it is reviewed, how processors are told of corrections, and when proof documents are destroyed after a correction|إجراء يحدد المسؤول عن دقة البيانات ودورية مراجعتها وكيفية إبلاغ جهات المعالجة بالتصحيحات، وموعد إتلاف وثائق الإثبات بعد التصحيح
 Security measures are recorded in the RoPA for each activity|التدابير الأمنية مسجلة لكل نشاط في السجل
 Controls are documented and operating: encryption or masking, access review and leaver deprovisioning, audit logging, email and data loss controls|الضوابط موثقة ومطبقة: التشفير أو الحجب، ومراجعة الصلاحيات وإلغاؤها عند المغادرة، وسجلات التدقيق، وضوابط البريد ومنع فقدان البيانات
 Privacy policies are approved, version-controlled, owned and reviewed|سياسات الخصوصية معتمدة ومضبوطة الإصدارات ولها مالك وتُراجَع
@@ -363,7 +362,7 @@ Current-state questionnaire|استبيان الوضع الراهن
 Upload client files and analyse|رفع ملفات العميل وتحليلها
 Upload files and analyse|رفع الملفات وتحليلها
 Choose files or drop them here|اختر الملفات أو أفلتها هنا
-Excel, CSV, Word, PDF or text. Several at once.|ملفات Excel أو CSV أو Word أو PDF أو نص، ويمكن رفع عدة ملفات معًا.
+Excel, CSV, Word, PowerPoint, PDF or text. Several at once.|ملفات Excel أو CSV أو Word أو PowerPoint أو PDF أو نص، ويمكن رفع عدة ملفات معًا.
 Download workbook (Excel)|تنزيل ملف العمل (Excel)
 Download the questionnaire workbook|تنزيل ملف الاستبيان
 Download the blank RoPA|تنزيل سجل معالجة فارغ
@@ -553,13 +552,13 @@ Use the results.|استفد من النتائج.
 Name a coordinator at the entity.|عيِّن منسقًا لدى الجهة.
 Interview while you wait.|أجرِ المقابلات أثناء الانتظار.
 Record answers directly in the questionnaire tab during workshops.|سجِّل الإجابات مباشرة في تبويب الاستبيان أثناء ورش العمل.
-Documents are the evidence for step 2.1; questionnaire answers suggest ratings in step 2.2.|الوثائق هي أدلة الخطوة 2.1، وإجابات الاستبيان تقترح التقييمات في الخطوة 2.2.
+Documents are the evidence for step 2.2; questionnaire answers suggest ratings in step 2.2.|الوثائق هي أدلة الخطوة 2.1، وإجابات الاستبيان تقترح التقييمات في الخطوة 2.2.
 Documents to request at kick-off. Track what arrives: mark each item Yes, Partial or No, record the document names, and set the status.|الوثائق المطلوبة عند البدء. تابع ما يصل: حدِّد نعم أو جزئي أو لا لكل بند، وسجِّل أسماء الوثائق، واضبط الحالة.
 Available|متاح
 Documents received|الوثائق المستلمة
 What the RoPA must contain|ما يجب أن يتضمنه سجل المعالجة
 RoPA findings|نتائج سجل المعالجة
-Checked automatically. These feed the law assessment in step 2.1.|تُفحص آليًا وتغذي تقييم الأنظمة في الخطوة 2.1.
+Checked automatically. These feed the law assessment in step 2.2.|تُفحص آليًا وتغذي تقييم الأنظمة في الخطوة 2.1.
 No trigger|لا يوجد مؤشر
 Check screening|راجع الفرز
 Data looks sensitive|تبدو البيانات حساسة
@@ -570,7 +569,7 @@ Initiative that addresses it|المبادرة التي تعالجها
 Domain observation|ملاحظة النطاق
 NDMO data management domains|مجالات إدارة البيانات لمكتب إدارة البيانات الوطنية
 Data management domains|مجالات إدارة البيانات
-Each requirement shows the entity's questionnaire answer. A green underline marks the status suggested from that answer; click to confirm or choose another. Personal data protection is assessed in step 2.1.|يعرض كل متطلب إجابة الجهة في الاستبيان. يشير الخط الأخضر إلى الحالة المقترحة منها؛ انقر للتأكيد أو اختر غيرها. تُقيَّم حماية البيانات الشخصية في الخطوة 2.1.
+Each requirement shows the entity's questionnaire answer. A green underline marks the status suggested from that answer; click to confirm or choose another. Personal data protection is assessed in step 2.2.|يعرض كل متطلب إجابة الجهة في الاستبيان. يشير الخط الأخضر إلى الحالة المقترحة منها؛ انقر للتأكيد أو اختر غيرها. تُقيَّم حماية البيانات الشخصية في الخطوة 2.1.
 Recommendation register|سجل التوصيات
 Closes|تعالج
 Initiative portfolio|محفظة المبادرات
@@ -690,13 +689,13 @@ Design data sharing policies, templates, channels and processes, with training.|
 Plan the classification of data and documents across departments and record it in the catalogue.|التخطيط لتصنيف البيانات والوثائق في الإدارات وتسجيله في الدليل.
 Design and socialise classification processes and handling rules.|تصميم عمليات التصنيف وقواعد التعامل والتعريف بها.
 Monitor classification KPIs and keep a classification register.|متابعة مؤشرات أداء التصنيف والاحتفاظ بسجل للتصنيف.
-The workbench follows intellect&'s data compliance assessment method for any entity in any jurisdiction: three phases, nine steps and three deliverables. Step 1.1 identifies every law, sector rule and standard that applies to the entity; the rest of the method assesses against them. The rail shows your progress.|تتبع المنصة منهجية intellect& لتقييم الامتثال لحماية البيانات لأي جهة في أي ولاية قضائية: ثلاث مراحل وتسع خطوات وثلاثة مخرجات. تحدد الخطوة 1.1 كل قانون وقاعدة قطاعية ومعيار ينطبق على الجهة، ثم تقيّم بقية المنهجية الجهة وفقها. ويعرض الشريط الجانبي تقدمك.
+The workbench follows intellect&'s data compliance assessment method for any entity in any jurisdiction: four phases, 14 steps and four deliverables. Step 1.1 identifies every law, sector rule and standard that applies to the entity; the rest of the method assesses against them. The rail shows your progress.|تتبع المنصة منهجية intellect& لتقييم الامتثال لحماية البيانات لأي جهة في أي ولاية قضائية: أربع مراحل و14 خطوة وأربعة مخرجات. تحدد الخطوة 1.1 كل قانون وقاعدة قطاعية ومعيار ينطبق على الجهة، ثم تقيّم بقية المنهجية الجهة وفقها. ويعرض الشريط الجانبي تقدمك.
 Click once where the entity is|انقر مرة واحدة على مكان
 , twice where it only|، ومرتين حيث تقتصر على أنها
 serves or monitors residents|تخدم المقيمين أو تراقبهم
 from abroad, three times to clear. Selecting an EU member state also brings in EU law.|من الخارج، وثلاث مرات للإلغاء. واختيار دولة عضو في الاتحاد الأوروبي يُدرج قانون الاتحاد أيضًا.
 Library depth: ★ article-level citations · ◐ headline rules (breach, registration, transfers) · ○ laws named, no rules in the library · – no data protection law in force.|عمق المكتبة: ★ إحالات على مستوى المواد · ◐ القواعد الرئيسية (التسرب والتسجيل والنقل) · ○ أسماء القوانين دون قواعد في المكتبة · – لا يوجد قانون نافذ لحماية البيانات.
-Some obligations apply only when the entity does certain things, for example processing special category or sensitive data or sending data abroad. Tick what the entity does, or let the RoPA detect it in step 1.3 (marked|تنطبق بعض الالتزامات فقط عندما تقوم الجهة بأمور معينة، مثل معالجة بيانات حساسة أو نقل البيانات إلى الخارج. حدد ما تقوم به الجهة، أو دع السجل يكتشفه في الخطوة 1.3 (بعلامة
+Some obligations apply only when the entity does certain things, for example processing special category or sensitive data or sending data abroad. Tick what the entity does, or let the RoPA detect it in step 1.4 (marked|تنطبق بعض الالتزامات فقط عندما تقوم الجهة بأمور معينة، مثل معالجة بيانات حساسة أو نقل البيانات إلى الخارج. حدد ما تقوم به الجهة، أو دع السجل يكتشفه في الخطوة 1.3 (بعلامة
 ). Each item lists what it switches on, so areas that do not apply stay out of the assessment.|). ويبيّن كل بند ما يفعّله، فتبقى المجالات غير المنطبقة خارج التقييم.
 on the sector rules and standards to rate them too.|على القواعد القطاعية والمعايير لتقييمها أيضًا.
 Usually the DPO, head of compliance or head of data. They distribute questions to owners in IT, HR, legal, product and operations, and collect documents in one shared folder.|عادةً مسؤول حماية البيانات أو رئيس الامتثال أو رئيس البيانات. يوزع الأسئلة على المسؤولين في تقنية المعلومات والموارد البشرية والشؤون القانونية والمنتجات والعمليات، ويجمع الوثائق في مجلد مشترك واحد.
@@ -742,3 +741,508 @@ Ratings without evidence|تقييمات دون دليل
 Accepted by|قبِلها
 No evidence is recorded for this answer.|لا يوجد دليل مسجّل لهذه الإجابة.
 Claimed in the assessment. Add evidence there before answering.|مُعلن في التقييم. أضف الدليل هناك قبل الإجابة.
+Evidence requests|طلبات الأدلة
+Request from the client|طلب من العميل
+Request evidence for all claims|طلب أدلة لكل التقييمات المُعلنة
+Request the outstanding documents|طلب الوثائق المتبقية
+Request evidence|طلب دليل
+Request evidence for several items|طلب أدلة لعدة بنود
+Document or information needed|الوثيقة أو المعلومات المطلوبة
+Details|التفاصيل
+Ask|الجهة المطلوب منها
+Due|تاريخ الاستحقاق
+Anyone at the client|أي شخص لدى العميل
+The client sees this when they sign in. No email is sent.|يرى العميل هذا الطلب عند تسجيل الدخول. لا يُرسل بريد إلكتروني.
+Send request|إرسال الطلب
+Sent, waiting for review|أُرسل، بانتظار المراجعة
+Requested, overdue|مطلوب، متأخر
+Compliance route|مسار الامتثال
+Compliance map|خريطة الامتثال
+Compliance map and checklist|خريطة الامتثال وقائمة التحقق
+Registrations and filings|التسجيلات والإشعارات
+Document library|مكتبة الوثائق
+Open|فتح
+Do these next|ابدأ بهذه الخطوات
+To do|مطلوب
+Drafting|قيد الصياغة
+In use|مستخدم
+Not needed|غير مطلوب
+Applies|ينطبق
+Check if it applies|تحقق من الانطباق
+From the assessment: done|من التقييم: مكتمل
+From the assessment: to do|من التقييم: مطلوب
+Know the rules|معرفة الأنظمة
+Set up governance|إعداد الحوكمة
+Register|التسجيل
+Know your data|معرفة البيانات
+Make it lawful|ضمان المشروعية
+Control sharing|ضبط المشاركة
+Protect and respond|الحماية والاستجابة
+Prove and keep up|الإثبات والمتابعة
+Which laws and regulators apply|الأنظمة والجهات التنظيمية المنطبقة
+Who is responsible|من المسؤول
+Tell the regulators|إبلاغ الجهات التنظيمية
+What is held, where and why|ما البيانات المحفوظة وأين ولماذا
+A valid basis, and people are told|أساس نظامي صحيح مع إبلاغ الأفراد
+Vendors, partners and other countries|المورّدون والشركاء والدول الأخرى
+Security, breaches, requests and deletion|الأمن والتسربات والطلبات والإتلاف
+Evidence, audits and changes in the law|الأدلة والمراجعات وتغييرات الأنظمة
+Profile the entity|تحديد بيانات الجهة
+Confirm the applicable laws and sector rules|تأكيد الأنظمة وقواعد القطاع المنطبقة
+Appoint a DPO or privacy lead|تعيين مسؤول حماية البيانات أو مسؤول الخصوصية
+Approve a data protection policy|اعتماد سياسة حماية البيانات
+Set up the data management office|إنشاء مكتب إدارة البيانات
+Train staff every year|تدريب الموظفين سنويًا
+Complete registrations and filings|استكمال التسجيلات والإشعارات
+Complete the RoPA|استكمال سجل المعالجة
+Classify data|تصنيف البيانات
+Decide where data may be hosted|تحديد مكان استضافة البيانات
+Publish open data|نشر البيانات المفتوحة
+Set a legal basis for each activity|تحديد الأساس النظامي لكل نشاط
+Publish privacy notices|نشر إشعارات الخصوصية
+Assess high-risk processing|تقييم المعالجة عالية المخاطر
+Protect children's data|حماية بيانات الأطفال
+Control direct marketing|ضبط التسويق المباشر
+Govern AI and automated decisions|حوكمة الذكاء الاصطناعي والقرارات الآلية
+Sign processor agreements|توقيع اتفاقيات المعالجة
+Sign data sharing agreements|توقيع اتفاقيات مشاركة البيانات
+Cover every transfer abroad|تغطية كل نقل إلى الخارج
+Operate security controls|تشغيل الضوابط الأمنية
+Be ready for a breach|الاستعداد لتسرب البيانات
+Answer rights requests on time|الرد على طلبات الحقوق في الوقت المحدد
+Delete data on schedule|إتلاف البيانات وفق الجدول
+Meet the sector rules|استيفاء قواعد القطاع
+Meet the data management standards|استيفاء معايير إدارة البيانات
+Close the gaps|إغلاق الفجوات
+Follow changes in the law|متابعة تغييرات الأنظمة
+Review every year|المراجعة السنوية
+Create a RoPA template|إنشاء قالب سجل المعالجة
+Functions in scope|الإدارات ضمن النطاق
+Products in scope, one per line|المنتجات ضمن النطاق، منتج في كل سطر
+Add another function|إضافة إدارة أخرى
+Select all|تحديد الكل
+Clear|مسح
+Name of the person completing it|اسم معبّئ النموذج
+Designation|المسمى الوظيفي
+Entity address|عنوان الجهة
+Data Protection Officer or privacy contact|مسؤول حماية البيانات أو جهة اتصال الخصوصية
+Download one workbook|تنزيل ملف واحد
+Download a separate file for each|تنزيل ملف منفصل لكل منها
+Policies and governance|السياسات والحوكمة
+Notices and consent|الإشعارات والموافقة
+Contracts|العقود
+Transfers and residency|النقل وتوطين البيانات
+Registers and records|السجلات
+Find a document|البحث عن وثيقة
+Reference number|الرقم المرجعي
+Renewal or due date|تاريخ التجديد أو الاستحقاق
+Governance|الحوكمة
+Registrations and regulators|التسجيلات والجهات التنظيمية
+Third parties and transfers|الأطراف الخارجية والنقل
+Systems and data|الأنظمة والبيانات
+Project|المشروع
+Project plan|خطة المشروع
+Data flows and roles|تدفقات البيانات والأدوار
+Article review|مراجعة المواد
+Wording check|فحص الصياغة
+Change list|قائمة التغييرات
+Partner terms|شروط الشركاء
+Registration|التسجيل
+Launch check|فحص الإطلاق
+Timeline|الجدول الزمني
+Deliverables|المخرجات
+In review|قيد المراجعة
+Sent for review|أُرسل للمراجعة
+Comments due|موعد الملاحظات
+Approved by|اعتمده
+Project name|اسم المشروع
+First day of week 1|أول يوم في الأسبوع الأول
+Product or service in scope|المنتج أو الخدمة ضمن النطاق
+Client sponsor|الراعي لدى العميل
+Daily contact|جهة التواصل اليومية
+Project file|ملف المشروع
+Download project file|تنزيل ملف المشروع
+Open project file|فتح ملف المشروع
+Calendar notes|ملاحظات التقويم
+Add session|إضافة جلسة
+Add note|إضافة ملاحظة
+Data analysis and RoPA|تحليل البيانات وسجل أنشطة المعالجة
+Implementation support|دعم التنفيذ
+Implementation support report|تقرير دعم التنفيذ
+Documents to put in place|الوثائق المطلوب اعتمادها
+Data terms with partners|شروط البيانات مع الشركاء
+Registration, officer and training|التسجيل ومسؤول حماية البيانات والتدريب
+Change check and launch readiness|فحص التغييرات والجاهزية للإطلاق
+App and system change list|قائمة تغييرات التطبيق والنظام
+Flows and transfer risk|التدفقات ومخاطر النقل
+Roles and open points|الأدوار والنقاط المفتوحة
+Flows abroad|التدفقات إلى الخارج
+Add flow|إضافة تدفق
+Add partner|إضافة شريك
+Accept suggestions|قبول الاقتراحات
+Ranked recommendations|التوصيات مرتبة
+Before launch|قبل الإطلاق
+Can wait|يمكن تأجيله
+Cost|التكلفة
+Timing|التوقيت
+Depends on|يعتمد على
+Health, fitness or wellness product|منتج صحي أو رياضي أو للعافية
+Online sales to consumers|البيع للمستهلكين عبر الإنترنت
+Organisation|الجهة
+Articles|المواد
+Open items|البنود المعلّقة
+Policies|السياسات
+Risk assessments|تقييمات المخاطر
+Other work|أعمال أخرى
+Review|المراجعة
+Reference library|المكتبة المرجعية
+Tools|الأدوات
+Start with step 1.1 →|ابدأ بالخطوة 1.1 ←
+Two versions|نسختان
+Exchange with the client|التبادل مع العميل
+Load file from client|تحميل ملف من العميل
+What happens before a document reaches the client|ما يحدث قبل وصول المستند إلى العميل
+Organisation and applicable regulations|الجهة والأنظمة المنطبقة
+Word|Word (وورد)
+Excel|Excel (إكسل)
+PDF|PDF (بي دي إف)
+1. The organisation|1. الجهة
+Choose an answer from each list. The regulations further down update as you answer.|اختر إجابة من كل قائمة. تتحدّث الأنظمة أدناه مع إجاباتك.
+Organisation name|اسم الجهة
+Type of organisation|نوع الجهة
+Financial licence|الترخيص المالي
+Number of staff|عدد الموظفين
+Role when using personal data|الدور عند استخدام البيانات الشخصية
+Is it critical national infrastructure?|هل هي بنية تحتية وطنية حساسة؟
+Does it handle government data?|هل تتعامل مع بيانات حكومية؟
+Is a Data Protection Officer appointed?|هل عُيّن مسؤول حماية البيانات؟
+2. Where it operates|2. أماكن العمل
+Some laws apply to organisations abroad that serve their residents.|تنطبق بعض الأنظمة على جهات في الخارج تخدم المقيمين.
+The two financial free zones have their own laws.|للمنطقتين الماليتين الحرتين قوانينهما الخاصة.
+3. Activities, people and data|3. الأنشطة والأشخاص والبيانات
+Number of people whose data it holds|عدد الأشخاص الذين تحتفظ ببياناتهم
+4. Systems and vendors|4. الأنظمة التقنية والموردون
+Is data stored in, or seen from, another country?|هل تُخزَّن البيانات في دولة أخرى أو يُطّلع عليها منها؟
+Count remote support and group companies.|احسب الدعم عن بُعد وشركات المجموعة.
+5. Scope of the assessment|5. نطاق التقييم
+Data protection law is always assessed. Tick the other modules you need.|تُقيَّم أنظمة حماية البيانات دائمًا. حدّد الوحدات الأخرى التي تحتاجها.
+Use this when something applies that the answers above do not show.|استخدم هذا عند انطباق أمر لا تُظهره الإجابات أعلاه.
+Confirm regulations|تأكيد الأنظمة
+Questionnaire and files|الاستبيان والملفات
+Answer here, or in Excel|أجب هنا أو في إكسل
+Download questionnaire (Excel)|تنزيل الاستبيان (إكسل)
+Upload questionnaire or files|رفع الاستبيان أو الملفات
+Data protection questionnaire|استبيان حماية البيانات
+Articles that apply|المواد المنطبقة
+Confirm them in step 1.1|أكّدها في الخطوة 1.1
+Article|المادة
+What it asks|ما تتطلبه
+Files that relate to it|الملفات المرتبطة بها
+Decision|القرار
+Record of processing (RoPA)|سجل أنشطة المعالجة
+Start from a sample RoPA|ابدأ من سجل نموذجي
+Download the sample (Excel)|تنزيل النموذج (إكسل)
+Or build a blank template|أو أنشئ نموذجًا فارغًا
+Email|البريد الإلكتروني
+Date|التاريخ
+Add|إضافة
+Completed|مكتمل
+Open questions and files|الأسئلة والملفات المعلّقة
+Ask again|اسأل مجددًا
+Data protection questions|أسئلة حماية البيانات
+Complete|استكمال
+Ask the client|اسأل العميل
+Documents and files|المستندات والملفات
+RoPA rows to complete|صفوف السجل المطلوب استكمالها
+Compliance gaps|فجوات الامتثال
+Gaps by regulation|الفجوات حسب النظام
+No gaps rated.|لم تُقيَّم أي فجوات.
+Governance, policies, notices and rules|الحوكمة والسياسات والإشعارات والقواعد
+Controls, platforms, data architecture and tools|الضوابط والمنصات وبنية البيانات والأدوات
+How people run the record, assessments, requests, breaches, vendors and transfers|كيفية إدارة السجل والتقييمات والطلبات والتسريبات والموردين وعمليات النقل
+Training, scripts and awareness|التدريب والنصوص الإرشادية والتوعية
+Prepared in|يُعد في
+Rank|الترتيب
+Needs|يحتاج
+Legal risk|المخاطر النظامية
+Effort|الجهد
+When to check again|متى يُعاد الفحص
+Policies and notices|السياسات والإشعارات
+Policies and notices the law requires|السياسات والإشعارات التي يتطلبها النظام
+Data protection policy|سياسة حماية البيانات
+Point the law requires|النقطة التي يتطلبها النظام
+In the document|في المستند
+Provision|الحكم النظامي
+The check looks for wording. Read each clause before you rely on the result.|يبحث الفحص عن الصياغة. اقرأ كل بند قبل الاعتماد على النتيجة.
+Update this document|تحديث هذا المستند
+Write a new draft|كتابة مسودة جديدة
+Privacy notice|إشعار الخصوصية
+Needed|مطلوب
+Supporting documents|المستندات الداعمة
+Send for review|إرسال للمراجعة
+Create the draft|إنشاء المسودة
+Create draft|إنشاء مسودة
+Contracts, systems and training|العقود والأنظمة التقنية والتدريب
+System and app changes|تغييرات الأنظمة والتطبيقات
+Registrations, officer and training|التسجيل ومسؤول الحماية والتدريب
+Documents for this work|مستندات هذا العمل
+Systems and technology|الأنظمة التقنية
+Processes|العمليات
+Learning|التعلّم
+Review and release|المراجعة والإصدار
+Reports|التقارير
+Your documents|مستنداتكم
+Registers|السجلات
+Preview|معاينة
+Use as draft|استخدام كمسودة
+Your information|معلوماتكم
+From intellect&|من intellect&
+How this works|كيف يعمل هذا
+Tell us about your organisation. Choose an answer from each list.|أخبرنا عن جهتكم. اختر إجابة من كل قائمة.
+Answer the questions here or in Excel, and upload your documents.|أجب عن الأسئلة هنا أو في إكسل، وارفع مستنداتكم.
+List how your organisation uses personal data. Start from a sample, or upload the completed Excel file.|سجّل كيف تستخدم جهتكم البيانات الشخصية. ابدأ من نموذج، أو ارفع ملف إكسل المكتمل.
+Answer the questions from intellect& and complete what is still open.|أجب عن أسئلة intellect& واستكمل ما لا يزال معلّقًا.
+Questions from intellect&|أسئلة من intellect&
+Answer each question here.|أجب عن كل سؤال هنا.
+This list updates as answers, files and RoPA rows come in.|تتحدّث هذه القائمة مع وصول الإجابات والملفات وصفوف السجل.
+Exchange with intellect&|التبادل مع intellect&
+Save file for intellect&|حفظ ملف لـ intellect&
+Open file from intellect&|فتح ملف من intellect&
+Organisation and regulations|الجهة والأنظمة
+Data location and transfers|مواقع البيانات ونقلها
+Next, say where the data is kept, seen from and sent.|الخطوة التالية: حدِّد أين تُحفظ البيانات ومن أين يُطّلع عليها وإلى أين تُرسل.
+Open data location and transfers|فتح مواقع البيانات ونقلها
+1. Where personal data is|1. أماكن البيانات الشخصية
+Choose every country, also when a vendor or group company holds the data. Each country abroad gets its own row in part 2.|اختر كل دولة، حتى لو كانت البيانات لدى مورد أو شركة في المجموعة. لكل دولة خارجية صف في الجزء 2.
+Countries where systems or data are hosted|الدول التي تُستضاف فيها الأنظمة أو البيانات
+Where the main systems and databases are.|مكان الأنظمة وقواعد البيانات الرئيسية.
+Countries where backups or copies are kept|الدول التي تُحفظ فيها النسخ الاحتياطية
+Include disaster recovery sites.|بما فيها مواقع التعافي من الكوارث.
+Countries from which data can be seen|الدول التي يمكن الاطلاع على البيانات منها
+Include remote staff, group companies and vendor support teams.|بما فيها الموظفون عن بُعد وشركات المجموعة وفرق دعم الموردين.
+Countries to which data is sent|الدول التي تُرسل إليها البيانات
+Include files, reports, emails and automatic feeds.|بما فيها الملفات والتقارير والبريد والربط الآلي.
+Must any data stay in one country?|هل يجب أن تبقى أي بيانات داخل دولة واحدة؟
+By law, licence or contract.|بموجب نظام أو ترخيص أو عقد.
+2. Data that crosses a border|2. البيانات التي تعبر الحدود
+One row for each country and use. Complete the details: who receives the data, which data, and the safeguard.|صف لكل دولة واستخدام. أكمل التفاصيل: من يستلم البيانات، وما هي، والضمان القانوني.
+Add a row|إضافة صف
+No data goes abroad according to the answers so far.|لا تخرج أي بيانات إلى الخارج وفق الإجابات حتى الآن.
+Whose data: people in|بيانات أشخاص في
+Country the data goes to|الدولة التي تذهب إليها البيانات
+Who keeps, sees or receives it|من يحفظها أو يطّلع عليها أو يستلمها
+Types of data|أنواع البيانات
+How often|معدل التكرار
+Legal safeguard in place|الضمان القانوني القائم
+Stored there|تُخزَّن هناك
+Backup or copy kept there|تُحفظ نسخة احتياطية هناك
+Seen from there (remote access or support)|يُطّلع عليها من هناك (وصول أو دعم عن بُعد)
+Sent there (file, report or feed)|تُرسل إلى هناك (ملف أو تقرير أو ربط آلي)
+Regular or continuous|منتظم أو مستمر
+Once or from time to time|مرة واحدة أو من حين لآخر
+The organisation itself|الجهة نفسها
+3. Cross-border check by country|3. فحص النقل عبر الحدود حسب الدولة
+Facts missing|معلومات ناقصة
+Details missing|تفاصيل ناقصة
+Stays in the country|تبقى داخل الدولة
+Adequate country|دولة ذات مستوى حماية ملائم
+Safeguard not recorded|الضمان غير مسجّل
+No safeguard in place|لا يوجد ضمان
+Safeguard recorded|الضمان مسجّل
+Already chosen as established|اختيرت سابقاً كمقر للجهة
+Not in the Atlas yet.|ليست في الأطلس بعد.
+GDPR applies. National law not in the Atlas yet.|تنطبق اللائحة العامة لحماية البيانات. النظام الوطني ليس في الأطلس بعد.
+Nothing matches. Try another spelling.|لا توجد نتائج. جرّب تهجئة أخرى.
+Website and app test|اختبار الموقع والتطبيق
+Website and app|الموقع والتطبيق
+System and app updates|تحديثات الأنظمة والتطبيقات
+System updates|تحديثات الأنظمة
+App and system updates|تحديثات التطبيقات والأنظمة
+Websites and apps|المواقع والتطبيقات
+Add a link|إضافة رابط
+Open link|فتح الرابط
+Website or web app|موقع أو تطبيق ويب
+iPhone or iPad app|تطبيق آيفون أو آيباد
+Android app|تطبيق أندرويد
+Other system people use|نظام آخر يستخدمه الأفراد
+Name and version|الاسم والإصدار
+How to get a test account|كيفية الحصول على حساب تجريبي
+The organisation has no website, app or portal that collects personal data|ليس لدى الجهة موقع أو تطبيق أو بوابة تجمع بيانات شخصية
+Add the links to your websites and apps, and agree to the test.|أضف روابط مواقعك وتطبيقاتك ووافق على الاختبار.
+No link added yet.|لم يُضف أي رابط بعد.
+User test|اختبار المستخدم
+Check files automatically|فحص الملفات آليًا
+Choose files|اختيار الملفات
+Pass|ناجح
+Partly|جزئي
+Fail|غير ناجح
+Not tested|لم يُختبر
+Privacy policy and notice|سياسة الخصوصية والإشعار
+Consent and cookies|الموافقة وملفات تعريف الارتباط
+Sign-up and data collected|التسجيل والبيانات المجموعة
+App permissions and store page|أذونات التطبيق وصفحة المتجر
+Rights and account deletion|الحقوق وحذف الحساب
+Updates that close gaps|التحديثات التي تسد الفجوات
+Log and page checks|فحص السجلات والصفحات
+Add screenshot|إضافة لقطة شاشة
+Add screenshot of the new screen|إضافة لقطة للشاشة الجديدة
+Accept the update|قبول التحديث
+Update accepted|تم قبول التحديث
+Ready to review|جاهز للمراجعة
+What you changed|ما الذي غيّرته
+Release number, log file name or link|رقم الإصدار أو اسم ملف السجل أو الرابط
+The change is live and ready to check|التغيير مفعّل وجاهز للفحص
+How it will be checked:|كيفية الفحص:
+Nothing to change yet.|لا يوجد ما يجب تغييره بعد.
+Accept the suggested ratings|قبول التقييمات المقترحة
+Contracts, registrations and training|العقود والتسجيلات والتدريب
+Customise questions|تخصيص الأسئلة
+Finish customising|إنهاء التخصيص
+Do not ask|عدم السؤال
+Restore original wording|استعادة الصياغة الأصلية
+Questions that decide which rules apply|أسئلة تحدد القواعد المنطبقة
+Change answers|تغيير الإجابات
+Show new questions|عرض الأسئلة الجديدة
+Mark as checked|وضع علامة تم الاطلاع
+The questionnaire changed.|تغيّر الاستبيان.
+All questions|جميع الأسئلة
+New since last check|جديد منذ آخر اطلاع
+High priority|أولوية عالية
+Answered no or partly|الإجابة لا أو جزئيًا
+Country or rule|الدولة أو القاعدة
+All countries and rules|جميع الدول والقواعد
+Open questionnaire|فتح الاستبيان
+Other questions|أسئلة أخرى
+Add a question|إضافة سؤال
+Answers that do not agree|إجابات غير متطابقة
+Does personal data leave the country?|هل تخرج البيانات الشخصية من الدولة؟
+Do cookies wait for consent?|هل تنتظر ملفات تعريف الارتباط الموافقة؟
+Answers that say yes to something still to come|إجابات بنعم عن أعمال لم تكتمل بعد
+Legitimate interest used for sensitive data|الاستناد إلى المصلحة المشروعة في معالجة بيانات حساسة
+The same answer on almost every RoPA row|الإجابة نفسها في معظم صفوف سجل أنشطة المعالجة
+Payment services or electronic money licence|ترخيص خدمات المدفوعات أو النقود الإلكترونية
+Saved page, store page, recording of a visit, log extract|صفحة محفوظة، صفحة المتجر، تسجيل زيارة، مستخرج من السجلات
+How to withdraw consent|كيفية سحب الموافقة
+How data is collected, stored and destroyed|كيفية جمع البيانات وتخزينها وإتلافها
+Files that give different answers for the same activity|ملفات تعطي إجابات مختلفة عن النشاط نفسه
+Settled|تمت التسوية
+Settle|تسوية
+Regulator or audit findings|ملاحظات الجهة التنظيمية أو التدقيق
+Regulator and audit findings|ملاحظات الجهات التنظيمية والتدقيق
+What did you find?|ما الذي وجدته؟
+Working with the client|العمل مع العميل
+Mark as asked|تحديد كسؤال مُرسل
+Other sectors it also works in|القطاعات الأخرى التي تعمل فيها
+Each one adds its own rules. Example: a ride app that also offers a wallet.|يضيف كل قطاع قواعده. مثال: تطبيق نقل يقدّم محفظة مالية أيضًا.
+Investment or capital markets licence|ترخيص استثمار أو أسواق مالية
+Limits to check|قيود يجب التحقق منها
+Adopted, but not in force yet. Plan for it.|معتمد ولم يدخل حيز النفاذ بعد. استعد له.
+People in the US can opt out of sale, sharing and targeted advertising|يستطيع المقيمون في الولايات المتحدة رفض بيع بياناتهم ومشاركتها والإعلانات الموجهة
+The site obeys a browser opt-out signal|يستجيب الموقع لإشارة الرفض من المتصفح
+Current-state review|مراجعة الوضع الحالي
+Current-state results|نتائج الوضع الحالي
+Results|النتائج
+Questions|الأسئلة
+Documents and evidence|الوثائق والأدلة
+Upload files|رفع الملفات
+Logs and recordings|السجلات والتسجيلات
+Logs, recordings and saved pages|السجلات والتسجيلات والصفحات المحفوظة
+All results|كل النتائج
+What passes and what fails|ما ينجح وما لا ينجح
+Said yes, no evidence|أُجيب بنعم دون دليل
+Not checked|لم يُفحص
+Fail, to confirm|غير ناجح، بانتظار التأكيد
+Partly, to confirm|جزئي، بانتظار التأكيد
+Received, to read|وردت، بانتظار القراءة
+Identify the gaps|تحديد الفجوات
+Run the test|تشغيل الاختبار
+Open the test|فتح الاختبار
+Start the test|بدء الاختبار
+Agreement to the test|الموافقة على الاختبار
+Agreed by (name and role)|الموافِق (الاسم والمنصب)
+5. Websites and apps|5. المواقع والتطبيقات
+6. Scope of the assessment|6. نطاق التقييم
+7. Regulations that apply|7. الأنظمة المنطبقة
+6. Regulations that apply|6. الأنظمة المنطبقة
+Upload completed questionnaire|رفع الاستبيان المكتمل
+Still open|ما زال معلقًا
+Open step 1.4|فتح الخطوة 1.4
+Open step 1.1|فتح الخطوة 1.1
+Add every website, app and customer portal that collects personal data.|أضف كل موقع وتطبيق وبوابة عملاء تجمع بيانات شخصية.
+The organisation has no website or app.|لا يوجد لدى الجهة موقع أو تطبيق.
+The organisation has not agreed to the test yet.|لم توافق الجهة على الاختبار بعد.
+Questions that decide the articles|أسئلة تحدد المواد المنطبقة
+Scoping questions|أسئلة تحديد النطاق
+Current state: questions and evidence|الوضع الراهن: الأسئلة والأدلة
+Gaps by regulation and article|الفجوات حسب النظام والمادة
+Initiatives and priority|المبادرات والأولوية
+Policies, notices and agreements|السياسات والإشعارات والاتفاقيات
+Operations|العمليات التشغيلية
+Systems, apps and technology|الأنظمة والتطبيقات والتقنية
+Systems|الأنظمة التقنية
+Knowledge management and training|إدارة المعرفة والتدريب
+Knowledge and training|المعرفة والتدريب
+Other updates|تحديثات أخرى
+Final review and legal approval|المراجعة النهائية والاعتماد القانوني
+Legal approval|الاعتماد القانوني
+Already settled by step 1.1|محسوم في الخطوة 1.1
+Applies to this organisation|ينطبق على هذه المنشأة
+Because of|بسبب
+Articles it brings in|المواد التي يضيفها
+See the articles|عرض المواد
+Summary by key area|ملخص حسب المجال الرئيسي
+Key areas|المجالات الرئيسية
+Key area|المجال الرئيسي
+Main rule|القاعدة الرئيسية
+Questions and files|الأسئلة والملفات
+File check|فحص الملفات
+Follow-up|المتابعة
+Detailed questions|أسئلة تفصيلية
+Upload everything at once|رفع كل الملفات دفعة واحدة
+Add another|إضافة ملف آخر
+We don't have it|غير متوفر لدينا
+Not received|لم يُستلم
+If you have one|إن وُجد
+Evidence for each key area|الأدلة لكل مجال رئيسي
+Files received|الملفات المستلمة
+Still missing|ما زال ناقصًا
+Partly complete|مكتمل جزئيًا
+By regulation and article|حسب النظام والمادة
+By key area|حسب المجال الرئيسي
+Key areas to resolve|المجالات الرئيسية المطلوب معالجتها
+Fix first|يُعالج أولًا
+See recommendations|عرض التوصيات
+Agreements|الاتفاقيات
+Registrations and officer|التسجيلات ومسؤول حماية البيانات
+What it closes|ما الذي تعالجه
+Tasks|المهام
+Measures|المؤشرات
+Proof|الإثبات
+Add an item|إضافة بند
+Prepare the implementation plan|إعداد خطة التنفيذ
+Open the plan|فتح الخطة
+Update the plan|تحديث الخطة
+Training material or attendance records|مواد التدريب أو سجلات الحضور
+Transfer safeguard or transfer risk assessment|ضمانات النقل أو تقييم مخاطر النقل
+No open gap is linked to it any more. The record of the work stays here.|لم تعد هناك فجوة مفتوحة مرتبطة بها. يبقى سجل العمل هنا.
+Assessment sign-off|اعتماد التقييمات
+Current-state results and assessments|نتائج الوضع الحالي والتقييمات
+Finish and sign off the assessments|إكمال التقييمات واعتمادها
+Run the automatic test|تشغيل الاختبار التلقائي
+Run the test again|إعادة تشغيل الاختبار
+Stop|إيقاف
+It starts when the agreement above is ticked.|يبدأ عند تحديد خانة الموافقة أعلاه.
+When you tick the agreement, Claude searches the web for the public pages behind these links. Only the links and the list of checks are sent.|عند تحديد الموافقة، يبحث Claude في الويب عن الصفحات العامة لهذه الروابط. لا تُرسل إلا الروابط وقائمة الفحوص.
+Transfers abroad|النقل إلى الخارج
+Vendors and recipients|الموردون والمستلمون
+Vendor or recipient|المورد أو المستلم
+Data processing agreement|اتفاقية معالجة البيانات
+Checked before signing|تم التحقق قبل التوقيع
+Check the suggested ratings in step 2.2.|راجع التقييمات المقترحة في الخطوة 2.2.
+Tests met|الاختبارات مستوفاة
+Not valid|غير صالح
+Check the basis|راجع الأساس القانوني
+Yes, complete|نعم، مكتملة
+Yes, terms missing|نعم، مع بنود ناقصة
+Not a processor|ليس معالجًا
+Assess these flows in step 2.1|تقييم هذه التدفقات في الخطوة 2.1

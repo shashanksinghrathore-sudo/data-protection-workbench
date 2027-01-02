@@ -48,10 +48,10 @@ after(async () => { server.close(); await pool.end(); await fs.rm(dir, { recursi
 test("a client cannot create an assessment with an accepted rating", async () => {
   const r = await user("POST", "/api/assessments", { orgId: org, name: "A", state: { v: 4, evOk: R1 } });
   assert.equal(r.status, 201); id = r.body.assessment.id;
-  assert.deepEqual((await get(user)).state.evOk, {});
+  assert.equal((await get(user)).state.evOk, undefined); assert.equal((await get(cons)).state.evOk, undefined);
 });
-test("client users and client admins cannot record a reason, and their other edits are kept", async () => {
-  for (const c of [user, cadm]) { assert.equal((await save(c, { v: 4, pdpl: { "1.0": "C" }, evOk: R1 })).status, 200); const s = (await get(c)).state; assert.deepEqual(s.evOk, {}); assert.equal(s.pdpl["1.0"], "C"); }
+test("client accounts cannot record a reason or a rating; their own answers are kept", async () => {
+  for (const c of [user, cadm]) { assert.equal((await save(c, { v: 4, pdpl: { "1.0": "C" }, evOk: R1, dpq: { "1.0": { a: "y", n: "ours" } } })).status, 200); const s = (await get(cons)).state; assert.equal(s.evOk, undefined); assert.equal(s.pdpl, undefined); assert.equal(s.dpq["1.0"].n, "ours"); }
 });
 test("staff can, and the server sets the name and date and audits it", async () => {
   const r = await save(cons, { v: 4, evOk: R1 });
@@ -63,14 +63,21 @@ test("staff can, and the server sets the name and date and audits it", async () 
   assert.ok(!JSON.stringify(rows[0].detail).includes("walkthrough"), "the audit trail must not hold assessment content");
 });
 test("a client can neither change nor remove a recorded reason", async () => {
-  const kept = (await get(user)).state.evOk;
-  for (const evOk of [{}, undefined, { "area:1": { ...kept["area:1"], on: ["1.0", "1.1"] } }, { ...kept, "area:2": R1["area:1"] }]) { await save(user, { v: 4, evOk }); assert.deepEqual((await get(user)).state.evOk, kept); }
+  const kept = (await get(cons)).state.evOk;
+  for (const evOk of [{}, undefined, { "area:1": { ...kept["area:1"], on: ["1.0", "1.1"] } }, { ...kept, "area:2": R1["area:1"] }]) { await save(user, { v: 4, evOk }); assert.deepEqual((await get(cons)).state.evOk, kept); assert.equal((await get(user)).state.evOk, undefined); }
 });
 test("an unchanged reason keeps its original date; staff can withdraw it; short reasons are refused", async () => {
   await pool.query("UPDATE assessments SET state = jsonb_set(state, '{evOk,area:1,at}', '\"2020-02-02\"') WHERE id = $1", [id]);
   await save(cons, { v: 4, evOk: { ...R1, "area:3": { reason: "ok", on: ["3.0"] } } });
   const ok = (await get(cons)).state.evOk; assert.equal(ok["area:1"].at, "2020-02-02"); assert.equal(ok["area:3"], undefined);
   await save(cons, { v: 4, evOk: {} }); assert.deepEqual((await get(cons)).state.evOk, {});
+});
+test("a reason moved to the article that replaced its rule keeps its author; a copied one does not", async () => {
+  const o = { reason: "Seen on screen in the walkthrough", by: "First Consultant", at: "2020-02-02", on: ["SAMA-PSP|11.6-c"] };
+  await pool.query("UPDATE assessments SET state = jsonb_set(state, '{evOk}', $2::jsonb) WHERE id = $1", [id, JSON.stringify({ "req:SAMA-PSP|11.6-c": o })]);
+  await save(cons, { v: 4, evOk: { "req:SAMA-PSP|Art. 37(3)": { ...o, on: ["SAMA-PSP|Art. 37(3)"] }, "area:5": { ...o, on: ["5.0"] } } });
+  const ok = (await get(cons)).state.evOk; assert.equal(ok["req:SAMA-PSP|Art. 37(3)"].by, "First Consultant"); assert.equal(ok["req:SAMA-PSP|Art. 37(3)"].at, "2020-02-02"); assert.notEqual(ok["area:5"].by, "First Consultant");
+  await save(cons, { v: 4, evOk: {} });
 });
 test("a file can support every kind of rating", async () => {
   for (const l of ["area:1", "req:SAMA-CSF|3.4.1", "inst:SA|A rule, with a comma", "dm:DG", "ai:AI-1"]) {

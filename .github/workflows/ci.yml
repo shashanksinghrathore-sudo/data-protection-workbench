@@ -48,3 +48,10 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
       - run: node tools/build-prototype.mjs
       - run: node qa/scenarios/run.mjs
+      - run: node qa/toolkit/run.mjs
+      - run: node qa/journey/run.mjs
+      - run: node qa/project/run.mjs
+      - run: node qa/quest/run.mjs
+      - run: node qa/sources/run.mjs
+      - run: node qa/world/run.mjs
+      - run: node qa/flow/run.mjs

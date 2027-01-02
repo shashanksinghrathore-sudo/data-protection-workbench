@@ -140,7 +140,7 @@ Review date: 27 December 2026, updated the same day after the legal gaps were cl
 | Account takeover (no second sign-in factor) or a harmful upload (no malware scan; known library advisories) | **Medium** | MFA or SSO, malware scanning, library upgrades, then an external penetration test |
 | Platform users not told how their data is used | **Medium** | Privacy notice for platform users; RoPA entry for the Workbench |
 | Unconfirmed rules shown to clients (section 7) | **Medium** | Keep the "confirm" labels visible; close each item through legal review |
-| Reuse of SiFi engagement wording, and law-firm commentary used as sources | **Low** | Check the SiFi contract allows reuse of the method and templates; keep law-firm material as references only, citing official texts |
+| Reuse of wording from an earlier client engagement, and law-firm commentary used as sources | **Low** | Check that client's contract allows reuse of the method and templates; keep law-firm material as references only, citing official texts |
 | Audit trail kept forever | **Low** | Set a retention period (for example 2 years), then remove or anonymise old entries |
 | Marketing claims such as "ensures compliance" | **Low** | Say the tool "supports" compliance assessment |
 

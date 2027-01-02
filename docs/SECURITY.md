@@ -48,6 +48,12 @@
 - A platform admin can delete an organisation after typing its name: all its records and evidence files are removed, its audit entries keep only the action and time, and a deletion certificate is returned.
 - AI reading cannot be switched on without a recorded reference to the client's written authorisation.
 
+**Added in 0.3.2**
+
+- Evidence requests follow the same tenant checks as other records. Client admins and intellect& can ask; only intellect& can accept, send back or change an expiry date. Each step locks the request, so two people cannot act on the same state.
+- The audit trail records each step without titles or notes. Requests are part of the client export and are deleted with the client. Erasing a user frees the requests assigned to them.
+- A client can still attach a file directly to a requirement. It counts at once, without review.
+
 **Added in 0.3.1**
 
 - Accepting a "compliant" rating without a file or link is limited to platform admins and consultants. The server ignores such entries from client accounts, sets the name and date itself, and records the requirement references (not the reason) in the audit trail.
@@ -74,3 +80,19 @@
 ## Reporting a problem
 
 Report suspected vulnerabilities privately to the repository owner. Do not open a public issue.
+
+## Record ids in saved data
+
+Record ids and country codes are written into the page. When an assessment is opened, characters that could carry markup are
+removed from ids, and country codes of another shape are dropped (`safeIds` in `web/modules.js`). `qa/flow/run.mjs` tests it.
+
+## Website and app test (steps 1.1, 2.1 and 4.4)
+
+- Uploaded pages, HAR recordings and logs are read in the browser. Page scripts never run, and only the findings are kept (counts and host names, not the content).
+- The website test button in step 2.1 is off unless `SITE_CHECK=true`. Only intellect& staff with access to the client can use it, after the client's agreement is recorded. It is limited to 60 pages an hour for each user, and each use is audited with the host name only.
+- The claude.ai page cannot open other websites. When the agreement is ticked, it asks the viewer's own Claude to search the web for the public pages behind each link. Only the link (without its query text) and the list of checks are sent. No name, answer or file of the organisation is sent. Its answers count as a problem only with a quote from a page of the organisation or its store listing; everything else is a note, and a person confirms each rating.
+- `tools/site-visit.mjs` records a visit in a real browser on your own computer. It follows robots.txt, sends no forms and keeps certificate checks on. The recording can hold cookie values, so delete it after the upload.
+- The server opens public addresses only, on ports 80 and 443. It checks every DNS answer and every redirect, connects to the address it checked, and limits size (2 MB), time (20 s) and redirects (5). Cookie names are returned, never values.
+- It needs a direct outgoing connection. Block the app's access to internal networks at the firewall as well.
+- Screenshots are made small in the browser and saved inside the assessment, not in the encrypted evidence store. Use test accounts, so that they show no real person's data.
+- Client accounts can change only the links, the agreement, the logs they upload and their answers to updates that were sent to them. Test results, findings and decisions never reach them, except the decision and its note.

@@ -4,7 +4,8 @@ import crypto from "node:crypto";
 import { Router } from "express";
 import { z } from "zod";
 import { tx } from "../db.js";
-import { audit, canAccessOrg } from "../security.js";
+import { toDate } from "../dates.js";
+import { audit, canAccessOrg, requireRole } from "../security.js";
 
 const uuid = z.string().uuid();
 const STATUSES = ["not_started", "in_progress", "blocked", "done", "verified", "cancelled"];
@@ -31,7 +32,6 @@ const out = (a) => ({
   lastUpdateAt: a.last_update_at || a.updated_at, createdAt: a.created_at,
   overdue: !!(a.due_date && !CLOSED.includes(a.status) && toDate(a.due_date) < new Date().toISOString().slice(0, 10)),
 });
-function toDate(d) { return d instanceof Date ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` : String(d).slice(0, 10); }
 
 export function remediationRoutes(pool) {
   const r = Router();
@@ -80,7 +80,8 @@ export function remediationRoutes(pool) {
 
   // Called from the workbench (step 3.2): creates or refreshes one action per initiative.
   // Owner, due date, status and progress set in the tracker are never overwritten.
-  r.post("/actions/sync", async (req, res) => {
+  // Initiatives come from the analysis, so only intellect& sends them to the tracker.
+  r.post("/actions/sync", requireRole("platform_admin", "consultant"), async (req, res) => {
     const body = z.object({
       assessmentId: uuid,
       items: z.array(z.object({

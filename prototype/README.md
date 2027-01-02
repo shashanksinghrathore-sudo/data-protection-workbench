@@ -1,12 +1,12 @@
 # Prototype (browser only)
 
-The Data Protection Workbench as published as a claude.ai artifact (version 13). It runs entirely
+The Data Protection Workbench as published as a claude.ai artifact (the intellect& version). It runs entirely
 in the browser: assessments are kept in that browser's local storage, and AI reading uses the
 viewer's own Claude account through the artifact runtime.
 
-It is kept unchanged as the reference and demo copy, with the fictional example client
-"Meridian Pay". The hosted application in `web/` and `server/` shares its logic: `web/app.js` is
-this page's script with two small hooks.
+These files are built from `web/`: run `node tools/build-prototype.mjs` and do not edit them here. The same command builds the
+client version in `client/`. Without a server, the two versions exchange files by hand: the client saves a file, intellect& opens it.
+Roles are enforced only in the hosted application, so give clients the client version's link, not this one.
 
 To try it locally, serve this folder over HTTP (the page fetches its JSON files):
 

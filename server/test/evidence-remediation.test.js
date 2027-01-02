@@ -138,13 +138,15 @@ describe("remediation tracking", () => {
 
   test("sync creates one action per initiative, and a second sync keeps tracker fields", async () => {
     const ua = await signedIn("user@a.test");
-    let r = await ua.post("/api/actions/sync", { assessmentId: asmtA, items });
+    assert.equal((await ua.post("/api/actions/sync", { assessmentId: asmtA, items })).status, 403, "a client account cannot send initiatives");
+    const st = await signedIn("admin@intellect.test");
+    let r = await st.post("/api/actions/sync", { assessmentId: asmtA, items });
     assert.equal(r.status, 200, r.text);
     assert.deepEqual(r.body, { created: 2, updated: 0, reopened: 0, noLongerListed: 0 });
     const list = await ua.get(`/api/actions?org=${orgA}`);
     actionA1 = list.body.actions.find((a) => a.ref === "A1").id;
     assert.equal((await ua.patch(`/api/actions/${actionA1}`, { status: "in_progress", progress: 40, dueDate: "2027-03-31", note: "Shortlist ready" })).status, 200);
-    r = await ua.post("/api/actions/sync", { assessmentId: asmtA, items: [{ ...items[0], title: "Appoint a DPO and define the role" }, items[1]] });
+    r = await st.post("/api/actions/sync", { assessmentId: asmtA, items: [{ ...items[0], title: "Appoint a DPO and define the role" }, items[1]] });
     assert.deepEqual(r.body, { created: 0, updated: 2, reopened: 0, noLongerListed: 0 });
     const a = (await ua.get(`/api/actions/${actionA1}`)).body;
     assert.equal(a.action.title, "Appoint a DPO and define the role");
@@ -170,7 +172,7 @@ describe("remediation tracking", () => {
   test("a reassessment that still finds gaps reopens a closed action; dropped initiatives are flagged", async () => {
     const ua = await signedIn("user@a.test");
     const asmt2 = (await ua.post("/api/assessments", { orgId: orgA, name: "Reassessment", state: { v: 4 } })).body.assessment.id;
-    const r = await ua.post("/api/actions/sync", { assessmentId: asmt2, items: [items[0]] });
+    const r = await (await signedIn("admin@intellect.test")).post("/api/actions/sync", { assessmentId: asmt2, items: [items[0]] });
     assert.deepEqual(r.body, { created: 0, updated: 1, reopened: 1, noLongerListed: 1 });
     const list = (await ua.get(`/api/actions?org=${orgA}`)).body.actions;
     assert.equal(list.find((a) => a.ref === "A1").reopened, true);
@@ -208,7 +210,8 @@ describe("remediation tracking", () => {
     assert.equal((await ub.get(`/api/actions?org=${orgA}`)).status, 403);
     assert.equal((await ub.get(`/api/actions/${actionA1}`)).status, 404);
     assert.equal((await ub.patch(`/api/actions/${actionA1}`, { status: "cancelled" })).status, 404);
-    assert.equal((await ub.post("/api/actions/sync", { assessmentId: asmtA, items: [] })).status, 404);
+    assert.equal((await ub.post("/api/actions/sync", { assessmentId: asmtA, items: [] })).status, 403);
+    assert.equal((await (await signedIn("consult@intellect.test")).post("/api/actions/sync", { assessmentId: asmtA, items: [] })).status, 404, "a consultant who is not assigned");
     assert.equal((await ub.get(`/api/actions.csv?org=${orgA}`)).status, 404);
   });
 });

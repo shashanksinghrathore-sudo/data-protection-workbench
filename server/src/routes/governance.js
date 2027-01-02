@@ -3,6 +3,7 @@
 // - DELETE /api/orgs/:id          purge an organisation: database records and evidence files
 // - DELETE /api/users/:id         erase a user account (anonymised, so the audit trail stays intact)
 // - GET    /api/me/data           a signed-in user's own account data (access request)
+import "../../../web/access.js";
 import { Router } from "express";
 import { z } from "zod";
 import { tx } from "../db.js";
@@ -31,12 +32,17 @@ export function governanceRoutes(pool, cfg, storage) {
       checkpoints: await q("SELECT c.id, c.assessment_id, c.version, c.label, c.state, c.gaps, c.saved_at FROM assessment_checkpoints c JOIN assessments a ON a.id = c.assessment_id WHERE a.org_id = $1 ORDER BY c.saved_at"),
       remediationActions: await q("SELECT * FROM remediation_actions WHERE org_id = $1 ORDER BY source_ref"),
       remediationUpdates: await q("SELECT u.* FROM remediation_updates u JOIN remediation_actions a ON a.id = u.action_id WHERE a.org_id = $1 ORDER BY u.at"),
-      evidence: await q(`SELECT f.id, f.assessment_id, f.filename, f.content_type, f.size_bytes, f.sha256, f.note, f.uploaded_at,
+      evidence: await q(`SELECT f.id, f.assessment_id, f.filename, f.content_type, f.size_bytes, f.sha256, f.note, f.uploaded_at, f.expires_on,
                                 COALESCE(json_agg(json_build_object('kind', l.kind, 'ref', l.ref)) FILTER (WHERE l.kind IS NOT NULL), '[]') AS links
                            FROM evidence_files f LEFT JOIN evidence_links l ON l.evidence_id = f.id
                           WHERE f.org_id = $1 AND f.deleted_at IS NULL GROUP BY f.id ORDER BY f.uploaded_at`),
+      evidenceRequests: await q("SELECT * FROM evidence_requests WHERE org_id = $1 ORDER BY created_at"),
+      evidenceRequestUpdates: await q("SELECT u.* FROM evidence_request_updates u JOIN evidence_requests r ON r.id = u.request_id WHERE r.org_id = $1 ORDER BY u.at"),
       auditTrail: await q("SELECT at, action, target, detail, user_id FROM audit_log WHERE org_id = $1 ORDER BY at"),
     };
+    // A client admin gets what the client version shows. intellect&'s working analysis and drafts are left out, and the README says so.
+    const own = req.user.role !== "platform_admin";
+    if (own) for (const a of [...data.assessments, ...data.checkpoints]) { a.state = globalThis.DPW_ACCESS.clientView(a.state); delete a.gaps; }
     const entries = Object.entries(data).map(([k, v]) => ({ name: `${k}.json`, data: JSON.stringify(v, null, 1) }));
     const missing = [];
     if (storage) {
@@ -49,6 +55,7 @@ export function governanceRoutes(pool, cfg, storage) {
     entries.unshift({ name: "README.txt", data: [
       `Data export for ${org.name}`, `Exported ${new Date().toISOString()} from the ${cfg.dataRegion} deployment of the intellect& Data Protection Workbench.`,
       "Each .json file holds one kind of record. Evidence files are in evidence/, decrypted, named <file id>-<original name>.",
+      ...(own ? ["Assessments hold your answers and the documents released to you. Ask intellect& for its working analysis."] : []),
       missing.length ? `Evidence files that could not be read: ${missing.join(", ")}` : "All evidence files are included.",
     ].join("\n") });
     await audit(pool, req, "org_exported", { orgId: id.data, target: id.data, detail: { files: entries.length } });
@@ -73,10 +80,14 @@ export function governanceRoutes(pool, cfg, storage) {
         users: await count("SELECT count(*) AS n FROM users WHERE org_id = $1"),
         assessments: await count("SELECT count(*) AS n FROM assessments WHERE org_id = $1"),
         evidenceFiles: keys.length,
+        evidenceRequests: await count("SELECT count(*) AS n FROM evidence_requests WHERE org_id = $1"),
         remediationActions: await count("SELECT count(*) AS n FROM remediation_actions WHERE org_id = $1"),
       };
       // The audit trail outlives the organisation (it records the deletion), stripped of names and addresses.
-      await c.query("UPDATE audit_log SET detail = '{}'::jsonb, ip = NULL WHERE org_id = $1", [id.data]);
+      // The links are cleared here too: a row changed in this transaction is checked again when the cascade reaches it,
+      // and that check fails if PostgreSQL then deletes the user. The order depends on object numbers, so it differs by database.
+      await c.query(`UPDATE audit_log SET detail = '{}'::jsonb, ip = NULL, org_id = NULL,
+          user_id = CASE WHEN user_id IN (SELECT id FROM users WHERE org_id = $1) THEN NULL ELSE user_id END WHERE org_id = $1`, [id.data]);
       await c.query("DELETE FROM organisations WHERE id = $1", [id.data]); // cascades to users, assessments, evidence rows, actions
       return { keys, counts };
     });
@@ -107,6 +118,7 @@ export function governanceRoutes(pool, cfg, storage) {
       await c.query("DELETE FROM sessions WHERE user_id = $1", [t.id]);
       await c.query("DELETE FROM consultant_access WHERE user_id = $1", [t.id]);
       await c.query("UPDATE remediation_actions SET owner_name = '' WHERE owner_user_id = $1", [t.id]);
+      await c.query("UPDATE evidence_requests SET assignee_user_id = NULL WHERE assignee_user_id = $1", [t.id]);
       await c.query("UPDATE audit_log SET ip = NULL WHERE user_id = $1", [t.id]);
     });
     await audit(pool, req, "user_erased", { orgId: t.org_id, target: t.id });
