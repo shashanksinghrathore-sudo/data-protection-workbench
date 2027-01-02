@@ -53,10 +53,10 @@
 "steps": [
 {
 "id": "2.1",
-"title": "Current-state results",
+"title": "Current-state results and assessments",
 "short": "Results",
-"do": "See what passes and what fails. The results come from the website and app test, the answers and files in step 1.4, and the RoPA in step 1.5.",
-"produce": "One list of results: pass, partly, fail, no evidence or not checked."
+"do": "See what passes and what fails in the website and app test, the answers and files from step 1.4, and the RoPA. Then assess the risks as they are today: DPIA, transfers, legitimate interest, vendors and AI.",
+"produce": "One list of results, with the risk of each assessment."
 },
 {
 "id": "2.2",
@@ -118,9 +118,9 @@
 },
 {
 "id": "4.2",
-"title": "Assessments",
-"short": "Assessments",
-"do": "Complete the assessments the gaps and the RoPA call for: DPIA, transfers, legitimate interest, vendors and AI.",
+"title": "Finish and sign off the assessments",
+"short": "Assessment sign-off",
+"do": "Finish the assessments started in step 2.1: add the measures, rate the risk that remains, record the officer's advice and create the documents for legal approval.",
 "produce": "Assessments, ready for review."
 },
 {
@@ -1534,7 +1534,12 @@
 "PE": "Law 29733 Art. 5, 13, 14",
 "CA": "PIPEDA s. 5-7; Sched. 1 cl. 4.3",
 "HK": "PDPO Sched. 1, DPP 1, 3",
-"MY": "PDPA s. 6, 8"
+"MY": "PDPA s. 6, 8",
+"TR": "Law 6698 Art. 5",
+"MA": "Law 09-08 Art. 4",
+"LB": "Law 81/2018 Art. 87, 91, 92",
+"IL": "Privacy Protection Law s. 1, 2, 11",
+"ADGM": "ADGM DPR 2021 s. 5, 6"
 }
 },
 {
@@ -1595,7 +1600,12 @@
 "PE": "Law 29733 Art. 18",
 "CA": "PIPEDA Sched. 1 cl. 4.2, 4.8",
 "HK": "PDPO Sched. 1, DPP 1, 5",
-"MY": "PDPA s. 7"
+"MY": "PDPA s. 7",
+"TR": "Law 6698 Art. 10",
+"MA": "Law 09-08 Art. 5, 6",
+"LB": "Law 81/2018 Art. 88, 89",
+"IL": "Privacy Protection Law s. 11",
+"ADGM": "ADGM DPR 2021 s. 10-12"
 }
 },
 {
@@ -1663,7 +1673,12 @@
 "PE": "Law 29733 Art. 18-24",
 "CA": "PIPEDA s. 8, 9; Sched. 1 cl. 4.9, 4.10",
 "HK": "PDPO s. 18-25",
-"MY": "PDPA s. 12, 30-38"
+"MY": "PDPA s. 12, 30-38",
+"TR": "Law 6698 Art. 11, 13, 14",
+"MA": "Law 09-08 Art. 7-9",
+"LB": "Law 81/2018 Art. 86, 92, 99-102",
+"IL": "Privacy Protection Law s. 13, 13A, 14, 15",
+"ADGM": "ADGM DPR 2021 s. 10, 13-19"
 },
 "jf": "rights"
 },
@@ -1727,7 +1742,11 @@
 "PE": "Law 29733 Art. 30",
 "CA": "PIPEDA Sched. 1 cl. 4.1",
 "HK": "PDPO s. 65; Sched. 1, DPP 2, 4",
-"MY": "PDPA s. 9"
+"MY": "PDPA s. 9",
+"TR": "Law 6698 Art. 12",
+"MA": "Law 09-08 Art. 23, 26",
+"IL": "Privacy Protection Law s. 17, 17A",
+"ADGM": "ADGM DPR 2021 s. 26, 27"
 }
 },
 {
@@ -1787,7 +1806,12 @@
 "PE": "Law 29733 Art. 6, 7",
 "CA": "PIPEDA Sched. 1 cl. 4.4",
 "HK": "PDPO Sched. 1, DPP 1",
-"MY": "PDPA s. 6"
+"MY": "PDPA s. 6",
+"TR": "Law 6698 Art. 4",
+"MA": "Law 09-08 Art. 3",
+"LB": "Law 81/2018 Art. 87",
+"IL": "Privacy Protection Law s. 2, 8",
+"ADGM": "ADGM DPR 2021 s. 4"
 }
 },
 {
@@ -1853,7 +1877,11 @@
 "PE": "Law 29733 Art. 8, 28",
 "CA": "PIPEDA Sched. 1 cl. 4.5",
 "HK": "PDPO s. 26; Sched. 1, DPP 2",
-"MY": "PDPA s. 10"
+"MY": "PDPA s. 10",
+"TR": "Law 6698 Art. 4, 7",
+"MA": "Law 09-08 Art. 3",
+"LB": "Law 81/2018 Art. 90",
+"ADGM": "ADGM DPR 2021 s. 4, 15"
 }
 },
 {
@@ -1906,7 +1934,12 @@
 "PE": "Law 29733 Art. 8, 20",
 "CA": "PIPEDA Sched. 1 cl. 4.6",
 "HK": "PDPO s. 22, 23; Sched. 1, DPP 2",
-"MY": "PDPA s. 11, 34"
+"MY": "PDPA s. 11, 34",
+"TR": "Law 6698 Art. 4, 11",
+"MA": "Law 09-08 Art. 3, 8",
+"LB": "Law 81/2018 Art. 87, 101",
+"IL": "Privacy Protection Law s. 14",
+"ADGM": "ADGM DPR 2021 s. 4, 14"
 }
 },
 {
@@ -1994,7 +2027,12 @@
 "PE": "Law 29733 Art. 9, 16, 17",
 "CA": "PIPEDA Sched. 1 cl. 4.7",
 "HK": "PDPO Sched. 1, DPP 4",
-"MY": "PDPA s. 9"
+"MY": "PDPA s. 9",
+"TR": "Law 6698 Art. 12",
+"MA": "Law 09-08 Art. 23-26",
+"LB": "Law 81/2018 Art. 93",
+"IL": "Privacy Protection Law s. 16, 17, 17B",
+"ADGM": "ADGM DPR 2021 s. 30"
 }
 },
 {
@@ -2045,7 +2083,9 @@
 "EG": "PDPL Art. 7",
 "ID": "PDP Law Art. 46",
 "CA": "PIPEDA s. 10.1-10.3",
-"MY": "PDPA s. 12B"
+"MY": "PDPA s. 12B",
+"TR": "Law 6698 Art. 12",
+"ADGM": "ADGM DPR 2021 s. 32, 33"
 },
 "jf": "breach"
 },
@@ -2147,7 +2187,11 @@
 "EG": "PDPL Art. 12, 13",
 "ID": "PDP Law Art. 4, 34",
 "PE": "Law 29733 Art. 13",
-"MY": "PDPA s. 40"
+"MY": "PDPA s. 40",
+"TR": "Law 6698 Art. 6",
+"MA": "Law 09-08 Art. 12, 21, 24",
+"LB": "Law 81/2018 Art. 91, 97",
+"ADGM": "ADGM DPR 2021 s. 7"
 },
 "cond": "sensitive"
 },
@@ -2229,7 +2273,11 @@
 "UY": "Law 18.331 Art. 21",
 "EG": "PDPL Art. 17, 18",
 "HK": "PDPO s. 35A-35M",
-"MY": "PDPA s. 43"
+"MY": "PDPA s. 43",
+"MA": "Law 09-08 Art. 9, 10",
+"LB": "Law 81/2018 Art. 92",
+"IL": "Privacy Protection Law s. 17C-17F",
+"ADGM": "ADGM DPR 2021 s. 19"
 },
 "cond": "marketing"
 },
@@ -2274,7 +2322,11 @@
 "AR": "Law 25.326 Art. 20",
 "UY": "Law 18.331 Art. 16",
 "ID": "PDP Law Art. 10",
-"PE": "Law 29733 Art. 23"
+"PE": "Law 29733 Art. 23",
+"TR": "Law 6698 Art. 11",
+"MA": "Law 09-08 Art. 11",
+"LB": "Law 81/2018 Art. 86",
+"ADGM": "ADGM DPR 2021 s. 20"
 },
 "cond": "ai"
 },
@@ -2341,7 +2393,11 @@
 "ID": "PDP Law Art. 55, 56",
 "PE": "Law 29733 Art. 11, 15",
 "CA": "PIPEDA Sched. 1 cl. 4.1",
-"MY": "PDPA s. 129"
+"MY": "PDPA s. 129",
+"TR": "Law 6698 Art. 9",
+"MA": "Law 09-08 Art. 43, 44",
+"LB": "Law 81/2018 Art. 96",
+"ADGM": "ADGM DPR 2021 s. 40-44"
 },
 "jf": "xfer",
 "cond": "transfers"
@@ -2396,7 +2452,8 @@
 "ID": "PDP Law Art. 37, 47, 53, 54",
 "PE": "Law 29733 Art. 28",
 "CA": "PIPEDA Sched. 1 cl. 4.1",
-"MY": "PDPA s. 12A"
+"MY": "PDPA s. 12A",
+"ADGM": "ADGM DPR 2021 s. 22, 23, 35-37"
 },
 "jf": "dpo"
 },
@@ -2468,7 +2525,12 @@
 "UY": "Law 18.331 Art. 6, 28, 29",
 "EG": "PDPL Art. 26, 27",
 "PE": "Law 29733 Art. 29, 34",
-"MY": "PDPA s. 14-16"
+"MY": "PDPA s. 14-16",
+"TR": "Law 6698 Art. 16",
+"MA": "Law 09-08 Art. 12-21",
+"LB": "Law 81/2018 Art. 94-98",
+"IL": "Privacy Protection Law s. 8-10",
+"ADGM": "ADGM DPR 2021 s. 24"
 },
 "jf": "reg"
 },
@@ -2816,6 +2878,12 @@ null
 "PH": "Philippines: the rules on breach notice, registration and impact assessments are in the Implementing Rules and the Commission circulars.",
 "EG": "Egypt: the 2025 Executive Regulations add detail on licences, officers and breach notice.",
 "UY": "Uruguay: Law 19.670, Articles 37 to 40, adds breach notice and the data protection officer. Check them in that law.",
-"PE": "Peru: the 2025 Regulation adds breach notice, the officer and impact assessments. Check them in that text."
+"PE": "Peru: the 2025 Regulation adds breach notice, the officer and impact assessments. Check them in that text.",
+"TR": "Türkiye: the text gives no number of hours for breach notice. The 72 hours come from a Board decision, and the duty to keep an inventory from the registry by-law. Check both.",
+"MA": "Morocco: the law has no article on breach notice, impact assessments or a data protection officer. Check the CNDP decisions.",
+"LB": "Lebanon: the law has no article on breach notice, impact assessments, a data protection officer or transfers, apart from the declaration.",
+"IL": "Israel: written from a text older than Amendment 13, in force since 14 August 2025, which changes the notice, registration and officer rules. Check each section against the current Hebrew text.",
+"ADGM": "ADGM: sections 32 to 44 were worked out from ADGM guidance, not read in the enacted text. Check them before use.",
+"AE": "UAE: the federal law does not cover health data, or banking and credit data, that has its own legislation, nor companies in free zones with their own data protection law (Art. 2(2)). Banks and health providers should confirm which rule comes first. The Executive Regulations are not issued yet."
 }
 }

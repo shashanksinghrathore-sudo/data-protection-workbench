@@ -1222,7 +1222,27 @@ Add an item|إضافة بند
 Prepare the implementation plan|إعداد خطة التنفيذ
 Open the plan|فتح الخطة
 Update the plan|تحديث الخطة
-Assess these flows in step 4.2|تقييم هذه التدفقات في الخطوة 4.2
 Training material or attendance records|مواد التدريب أو سجلات الحضور
 Transfer safeguard or transfer risk assessment|ضمانات النقل أو تقييم مخاطر النقل
 No open gap is linked to it any more. The record of the work stays here.|لم تعد هناك فجوة مفتوحة مرتبطة بها. يبقى سجل العمل هنا.
+Assessment sign-off|اعتماد التقييمات
+Current-state results and assessments|نتائج الوضع الحالي والتقييمات
+Finish and sign off the assessments|إكمال التقييمات واعتمادها
+Run the automatic test|تشغيل الاختبار التلقائي
+Run the test again|إعادة تشغيل الاختبار
+Stop|إيقاف
+It starts when the agreement above is ticked.|يبدأ عند تحديد خانة الموافقة أعلاه.
+When you tick the agreement, Claude searches the web for the public pages behind these links. Only the links and the list of checks are sent.|عند تحديد الموافقة، يبحث Claude في الويب عن الصفحات العامة لهذه الروابط. لا تُرسل إلا الروابط وقائمة الفحوص.
+Transfers abroad|النقل إلى الخارج
+Vendors and recipients|الموردون والمستلمون
+Vendor or recipient|المورد أو المستلم
+Data processing agreement|اتفاقية معالجة البيانات
+Checked before signing|تم التحقق قبل التوقيع
+Check the suggested ratings in step 2.2.|راجع التقييمات المقترحة في الخطوة 2.2.
+Tests met|الاختبارات مستوفاة
+Not valid|غير صالح
+Check the basis|راجع الأساس القانوني
+Yes, complete|نعم، مكتملة
+Yes, terms missing|نعم، مع بنود ناقصة
+Not a processor|ليس معالجًا
+Assess these flows in step 2.1|تقييم هذه التدفقات في الخطوة 2.1

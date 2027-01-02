@@ -602,10 +602,65 @@
 "applies": {
 "acts": [
 "telco"
+],
+"orSector": [
+"TEL"
 ]
 },
 "why": {
-"any": "The entity provides telecom or internet services."
+"any": "The entity is in the telecom sector or provides telecom or internet services."
+}
+},
+{
+"id": "AE-CPR",
+"j": "AE",
+"tier": 2,
+"name": "CBUAE Consumer Protection Regulation and Standards (data protection: Art. 6)",
+"ref": "Central Bank Circular 8/2020, Art. 6.1",
+"url": "https://www.centralbank.ae/media/vi1klb11/consumer-protection-regulation_0.pdf",
+"applies": {
+"sector": [
+"FIN"
+],
+"onshore": true
+},
+"why": {
+"any": "Binds institutions licensed by the Central Bank. It asks for a data protection function, retention rules, express consent, access monitoring, and notice of significant breaches to the Central Bank. It does not bind firms licensed only in the DIFC or ADGM: confirm the licence."
+}
+},
+{
+"id": "AE-TMK",
+"j": "AE",
+"tier": 2,
+"name": "Telemarketing rules: Cabinet Resolutions 56 and 57 of 2024",
+"ref": "In force since 27 August 2024",
+"url": "https://uaelegislation.gov.ae/en/legislations/2519",
+"applies": {
+"flag": "marketing"
+},
+"why": {
+"any": "The entity markets to people in the UAE. Marketing calls need prior approval, a check of the Do Not Call Registry and set hours. Written from law-firm summaries: confirm in the official text whether calls are made."
+}
+},
+{
+"id": "AE-KID",
+"j": "AE",
+"tier": 2,
+"name": "Federal Decree-Law No. 26 of 2025 on Child Digital Safety",
+"ref": "In force since 1 January 2026, with one year to comply",
+"url": "https://uaelegislation.gov.ae/en/legislations/3912",
+"applies": {
+"flag": "children",
+"acts": [
+"platform",
+"app",
+"telco",
+"game",
+"social"
+]
+},
+"why": {
+"any": "The entity runs a digital platform, app or internet service that children use. Data of children under 13 needs documented consent from a parent. Written from law-firm summaries: confirm in the official text and the Cabinet resolutions."
 }
 }
 ],

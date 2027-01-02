@@ -1,9 +1,9 @@
 /* Step 2.1: what passes and what fails,
-   from the website and app test, the questionnaire, the files and the RoPA. Problems found here suggest ratings in step 2.2.
+   from the website and app test, the questionnaire, the files, the RoPA and the assessments. Problems found here suggest ratings in step 2.2.
    Nothing here rates a requirement as compliant: a "yes" without evidence stays "said yes, no evidence".
    State: S.logs = the client's own recordings and logs, same shape as S.utAuto (client); S.ut, S.utAuto (intellect&). */
 const RST = { N: ["s", "Fail"], P: ["f", "Partly"], K: ["a", "Said yes, no evidence"], C: ["ok", "Pass"], U: ["", "Not checked"] };
-const RSO = ["N", "P", "K", "U", "C"], RSRC = [["app", "Website and app test"], ["q", "Questionnaire"], ["doc", "Files and evidence"], ["ropa", "RoPA"]];
+const RSO = ["N", "P", "K", "U", "C"], RSRC = [["app", "Website and app test"], ["q", "Questionnaire"], ["doc", "Files and evidence"], ["ropa", "RoPA"], ["asm", "Assessments"]];
 
 /* A client account can write S.logs, so its shape is checked each time it is read. */
 const logsClean = (l) => (Array.isArray(l) ? l : []).filter((a) => a && typeof a === "object").slice(-30).map((a) => ({ id: String(a.id || ""), name: String(a.name || "File").slice(0, 160), kind: String(a.kind || "").slice(0, 60), at: String(a.at || "").slice(0, 10), own: "client", f: (Array.isArray(a.f) ? a.f : []).filter((x) => x && typeof x === "object").slice(0, 60).map((x) => ({ lv: Object.hasOwn(LVT, x.lv) ? x.lv : "info", ck: String(x.ck || ""), t: String(x.t || "").slice(0, 1500) })) }));
@@ -16,8 +16,8 @@ const RCK = [
   ["8.0", "Every activity names its security measures", (x) => placeholder(x.r.toms), "have no security measures recorded", "N"],
   ["15.0", "Every activity says whether data goes abroad", (x) => xferOpen(x.r.transfer), "do not say whether data is transferred abroad", "N"],
   ["15.0", "Every transfer names the destination", (x) => yes(x.r.transfer) && placeholder(x.r.xdest), "are transferred abroad without a named country", "P", (x) => yes(x.r.transfer)],
-  ["10.1", "High-risk activities have an impact assessment", (x) => x.i.dpiaReq && placeholder(x.r.dpiaref), "meet a legal trigger for an impact assessment, and the record names none", "P", (x) => x.i.dpiaReq],
-  ["1.2", "Legitimate interest is backed by a balancing assessment", (x) => x.i.li, "rely on legitimate interest. Each needs a written balancing assessment", "P", (x) => x.i.li],
+  ["10.1", "High-risk activities have an impact assessment", (x) => x.i.dpiaReq && placeholder(x.r.dpiaref) && !wpOk("dpia", x.r.id), "meet a legal trigger for an impact assessment, and the record names none", "P", (x) => x.i.dpiaReq],
+  ["1.2", "Legitimate interest is backed by a balancing assessment", (x) => x.i.li && !wpOk("lia", x.r.id), "rely on legitimate interest without an approved balancing assessment", "P", (x) => x.i.li],
   ["11.0", "Sensitive data is marked", (x) => x.i.unscreened, "list data that looks sensitive but are not marked", "P"],
   ["17.0", "No required field is blank", (x) => x.i.incomplete, "have blank fields in the record", "P"],
 ];
@@ -66,7 +66,7 @@ function appRows() {
   A.forEach((a) => a.f.filter((x) => !ids.has(x.ck) && (x.lv === "bad" || x.lv === "warn")).forEach((x) => { const u = utGet(x.ck); out.push({ src: "app", k: u && u.r[0], n: u ? +u.r[0].split(".")[0] : 8, t: u ? u.t : a.kind, st: x.lv === "bad" ? "N" : "P", lab: RST[x.lv === "bad" ? "N" : "P"][1] + ", to confirm", d: a.name + " · " + x.t, go: "1.4", tab: "log" }); }));
   return out;
 }
-const resRows = () => [...appRows(), ...qRows(), ...docRows(), ...ropaRows()];
+const resRows = () => [...appRows(), ...qRows(), ...docRows(), ...ropaRows(), ...asmRows()];
 const resCnt = (l) => { const o = { C: 0, K: 0, P: 0, N: 0, U: 0 }; l.forEach((x) => o[x.st]++); return o; };
 
 /* ---------- Into step 2.2 ---------- */
@@ -77,7 +77,7 @@ let resMemo = { x: null, m: {} };
 function resBad(k) {
   if (!X) return []; if (resMemo.x !== X) { const m = {}, put = (k, s, st, t) => { if (k) (m[k] = m[k] || []).push({ s, st, t }); };
     ropaRows().filter((r) => r.k && "PN".includes(r.st)).forEach((r) => put(r.k, "RoPA", r.st, r.d)); docRows().filter((r) => r.k && "PN".includes(r.st)).forEach((r) => put(r.k, "File", r.st, r.t + ". " + r.d));
-    Object.entries(survBad()).forEach(([k, l]) => l.forEach((x) => put(k, "Questionnaire", x.st, String(x.v.r).trim() + (x.v.e ? " · " + x.v.e : "")))); if (X.c.fw.obs) (S.sama || []).forEach((o, i) => { const z = OBSK[o.lib]; if (z) put(z[0], "Observation", z[1] || "P", `OBS ${i + 1}, ${M.sama[o.lib][1]}`); }); resMemo = { x: X, m }; }
+    Object.entries(survBad()).forEach(([k, l]) => l.forEach((x) => put(k, "Questionnaire", x.st, String(x.v.r).trim() + (x.v.e ? " · " + x.v.e : "")))); if (X.c.fw.obs) (S.sama || []).forEach((o, i) => { const z = OBSK[o.lib]; if (z) put(z[0], "Observation", z[1] || "P", `OBS ${i + 1}, ${M.sama[o.lib][1]}`); }); asmFeed().forEach((r) => put(r.k, "Assessment", r.st, r.t)); resMemo = { x: X, m }; }
   return resMemo.m[k] || [];
 }
 const resHint = (k) => resBad(k).map((x) => `<span class="resp">${x.s}: ${esc(cutAt(x.t, 320))}</span>`).join("");
@@ -88,13 +88,14 @@ function resObs(k) { const n = k.split(".")[0], b = [...resBad(k), ...utLinked(k
 
 /* ---------- 2.1 Current-state results ---------- */
 function view21() {
-  const sub = ui.sub["2.1"] === "test" && !alGet().none ? "test" : "res", on = utOn(), tb = (v, l, n) => `<button type="button" data-sub="2.1" data-v="${v}" aria-pressed="${sub === v}">${l}<small>${n}</small></button>`;
-  const bar = `<div class="subnav">${tb("res", "All results", "")}${alGet().none ? "" : tb("test", "Website and app test", on.filter((u) => utRes(u.id)).length + "/" + on.length)}</div>`;
+  const sub = ui.sub["2.1"] === "asm" ? "asm" : ui.sub["2.1"] === "test" && !alGet().none ? "test" : "res", on = utOn(), tb = (v, l, n) => `<button type="button" data-sub="2.1" data-v="${v}" aria-pressed="${sub === v}">${l}<small>${n}</small></button>`;
+  const bar = `<div class="subnav">${tb("res", "All results", "")}${alGet().none ? "" : tb("test", "Website and app test", on.filter((u) => utRes(u.id)).length + "/" + on.length)}${tb("asm", "Assessments", asmWhy().filter(asmNeed).length)}</div>`;
+  if (sub === "asm") return head("2.1", "") + bar + viewAsm() + nav("2.1");
   if (sub === "test") return head("2.1", EXP("ut", ["docx", "pdf", "xlsx"])) + bar + viewTest() + nav("2.1");
   const R = resRows(), f = RST[ui.resF] ? ui.resF : "", xc = xChecks().length, c = resCnt(R), areas = new Set(R.filter((r) => r.k && "PN".includes(r.st)).map((r) => r.n)).size;
   const chip = (v, l, n) => `<button type="button" class="chip" data-resf="${v}" aria-pressed="${f === v}">${l} (${n})</button>`;
-  const note = { app: alGet().none ? "The organisation has no website or app." : alGet().ok ? "" : "The organisation has not agreed to the test yet.", q: "", doc: "", ropa: "" };
-  return head("2.1", EXP("res", ["docx", "pdf", "xlsx"])) + bar + `<div class="kpis">${RSRC.map(([k, l]) => { const s = resCnt(R.filter((r) => r.src === k)), t = s.C + s.K + s.P + s.N; return `<div class="kpi"><b>${l}</b>${sbar(s)}<span class="sub">${s.N} fail, ${s.P} partly, ${s.K} without evidence, ${s.C} pass${s.U ? `, ${s.U} not checked` : ""}</span>${note[k] ? `<span class="sub"><b>${note[k]}</b></span>` : ""}${k === "app" && !alGet().none ? `<button class="lnk" type="button" data-sub="2.1" data-v="test">${t ? "Open the test" : "Start the test"}</button>` : ""}</div>`; }).join("")}</div>
+  const note = { asm: "", app: alGet().none ? "The organisation has no website or app." : alGet().ok ? "" : "The organisation has not agreed to the test yet.", q: "", doc: "", ropa: "" };
+  return head("2.1", EXP("res", ["docx", "pdf", "xlsx"])) + bar + `<div class="kpis">${RSRC.map(([k, l]) => { const s = resCnt(R.filter((r) => r.src === k)), t = s.C + s.K + s.P + s.N; return `<div class="kpi"><b>${l}</b>${sbar(s)}<span class="sub">${s.N} fail, ${s.P} partly, ${s.K} without evidence, ${s.C} pass${s.U ? `, ${s.U} not checked` : ""}</span>${note[k] ? `<span class="sub"><b>${note[k]}</b></span>` : ""}${k === "app" && !alGet().none ? `<button class="lnk" type="button" data-sub="2.1" data-v="test">${t ? "Open the test" : "Start the test"}</button>` : ""}${k === "asm" ? `<button class="lnk" type="button" data-sub="2.1" data-v="asm">Open the assessments</button>` : ""}</div>`; }).join("")}</div>
   ${xc ? `<div class="watch"><b>${xc} answer${xc > 1 ? "s do" : " does"} not agree with another source.</b> Settle ${xc > 1 ? "them" : "it"} before you rate. <button class="lnk" type="button" data-step="1.4" data-tab14="ask">Open step 1.4</button></div>` : ""}
   <div class="panel"><div class="ph2"><div><h3>What passes and what fails</h3><p class="sub">"Said yes, no evidence" means that the client answered yes and no file or link proves it yet. A result marked "to confirm" comes from an automatic check.</p></div></div>
   <div class="chips">${chip("", "All", R.length)}${RSO.map((s) => chip(s, RST[s][1], c[s])).join("")}</div>
@@ -102,7 +103,7 @@ function view21() {
   <div class="confirm"><div><b>${c.N + c.P} results fail or pass only in part</b><span class="sub">They suggest ratings in ${areas} law area${areas === 1 ? "" : "s"}. Check each suggestion in step 2.2 and decide.</span></div><button class="btn primary" type="button" data-step="2.2">Identify the gaps</button></div>` + nav("2.1");
 }
 const resArea = (r) => { const a = r.n && M.areas.find((x) => x.n === r.n); return a ? `Area ${a.n}: ${a.area}` : ""; };
-function resRow(r) { const v = RST[r.st], t = r.tab ? (r.go === "1.4" ? "data-tab14" : "data-tab21") + `="${r.tab}"` : ""; return `<div class="qrow"><div class="q"><small>${esc(resArea(r))}</small><b>${esc(r.t)}</b>${esc(r.d)}${r.x ? `<span class="resp">${esc(r.x)}</span>` : ""}</div><div class="acts"><span class="tag ${v[0]}">${esc(r.lab || v[1])}</span><button class="btn sm" type="button" data-step="${r.go}" ${t}>Open</button></div></div>`; }
+function resRow(r) { const v = RST[r.st], t = r.src === "asm" ? `data-tab21="asm" data-tab21a="${r.a || { 10: "dp", 15: "xf", 1: "li", 4: "vn" }[r.n] || "dp"}"${r.row ? ` data-tabrow="${r.row}"` : ""}` : r.tab ? (r.go === "1.4" ? "data-tab14" : "data-tab21") + `="${r.tab}"` : ""; return `<div class="qrow"><div class="q"><small>${esc(resArea(r))}</small><b>${esc(r.t)}</b>${esc(r.d)}${r.x ? `<span class="resp">${esc(r.x)}</span>` : ""}</div><div class="acts"><span class="tag ${v[0]}">${esc(r.lab || v[1])}</span><button class="btn sm" type="button" data-step="${r.go}" ${t}>Open</button></div></div>`; }
 
 /* ---------- Report ---------- */
 const resSum = (R) => ({ table: { head: ["Source", "Fail", "Partly", "Said yes, no evidence", "Pass", "Not checked"], rows: RSRC.map(([k, l]) => { const s = resCnt(R.filter((r) => r.src === k)); return [l, s.N, s.P, s.K, s.C, s.U]; }) } });
@@ -112,6 +113,6 @@ function resDoc() { const R = resRows(); return { file: "Current_state_results",
 const resBlocks = () => { const R = resRows(), b = R.filter((r) => r.src !== "app" && "PN".includes(r.st)); return [{ h: "Current-state results" }, { p: RESNOTE }, resSum(R), ...(b.length ? [resTab(b)] : [])]; };
 
 function wireResults() {
-  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-tab42],[data-tab14],[data-tab21]"); if (b) { const d = b.dataset; if (d.tab42) ui.sub["4.2"] = d.tab42; if (d.tab14) ui.sub["1.4"] = d.tab14; if (d.tab21) { ui.sub["2.1"] = d.tab21; } } }, true);
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-tab42],[data-tab14],[data-tab21]"); if (b) { const d = b.dataset; if (d.tab42) ui.sub["4.2"] = d.tab42; if (d.tab14) ui.sub["1.4"] = d.tab14; if (d.tab21) { ui.sub["2.1"] = d.tab21; if (d.tab21a) ui.sub["2.1a"] = d.tab21a; if (d.tabrow) ui.dpiaRow = d.tabrow; } } }, true);
   document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-resf]"); if (b) { ui.resF = b.dataset.resf; render(); } });
 }

@@ -26,14 +26,16 @@ function citeSets(c, regs, pdpl) {
   }));
   return [...M1.values()].filter((o) => o.arts.size).map((o) => { const law = (regs[o.j] || []).find((r) => r.tier === 1);
     const num = (s) => +(/(\d+)/.exec(s.replace(/^.*?(Art\.|s\.|cl\.|DPP|r\.|§|APP|IPP|Part)\s*/, "")) || [0, 999])[1];
-    return { id: "C-" + o.j, j: o.j, cite: 1, short: jn(o.j), name: o.j === "DIFC" ? "DIFC Data Protection Law No. 5 of 2020" : o.j === "ADGM" ? "ADGM Data Protection Regulations 2021" : law ? law.name : jn(o.j), src: "the official text", url: (law && law.url) || "", status: "cite", note: (M.citeNote || {})[o.j] || "", miss: o.miss,
+    return { id: "C-" + o.j, j: o.j, cite: 1, short: jn(o.j), name: o.j === "DIFC" ? "DIFC Data Protection Law No. 5 of 2020" : o.j === "ADGM" ? "ADGM Data Protection Regulations 2021" : law ? law.name : jn(o.j), src: "the official text", url: { DIFC: "https://www.difc.com/business/laws-and-regulations/legal-database/difc-laws/data-protection-law-difc-law-no-5-2020", ADGM: "https://www.adgm.com/operating-in-adgm/office-of-data-protection/guidance" }[o.j] || (law && law.url) || "", status: "cite", note: (M.citeNote || {})[o.j] || "", miss: o.miss,
       arts: [...o.arts].sort((a, b) => a[0].replace(/\d.*/, "").localeCompare(b[0].replace(/\d.*/, "")) || num(a[0]) - num(b[0])).map(([ref, as]) => [ref, as.map((a) => a.area).join("; "), as.length === 1 ? as[0].checks.slice(0, 3).join(". ") + "." : as.map((a) => a.area + ": " + a.checks[0]).join(". ") + ".", as.map((a) => a.n)]) }; });
 }
 const artSets = (c, regs, pdpl) => [...artLaws(c), ...citeSets(c, regs, pdpl)];
 let setMemo = { x: null, l: [] };
 const pjArts = () => { if (setMemo.x !== X) setMemo = { x: X, l: artSets(X.c, X.regs, X.pdpl) }; return setMemo.l; };
 // Countries in scope that have neither a checklist nor article references.
-const otherLaws = () => X.c.J.filter((j) => !jurOff(j, X.regs) && !pjArts().some((s) => s.j === j || (s.j === "EU" && (EUM.includes(j) || j === "EU")) || (j === "AE" && ["DIFC", "ADGM"].includes(s.j))));
+// A country with no general data protection law in force has no articles to list, and no gap against a law.
+const noLaws = () => X.c.J.filter((j) => !jurOff(j, X.regs) && Object.hasOwn(AL.noLaw || {}, j));
+const otherLaws = () => X.c.J.filter((j) => !jurOff(j, X.regs) && !Object.hasOwn(AL.noLaw || {}, j) && !pjArts().some((s) => s.j === j || (s.j === "EU" && (EUM.includes(j) || j === "EU")) || (j === "AE" && ["DIFC", "ADGM"].includes(s.j))));
 
 /* The law-area requirements that an article stands behind, so its status follows the matching ratings. */
 let qaInv = null;
@@ -122,9 +124,12 @@ const SUMQ = [
 const sumFor = {}; SUMQ.forEach((q) => q[2].forEach((k) => (sumFor[k] = "q." + q[0])));
 function sumBuild(m, add, lawsFor) {
   SUMQ.forEach(([id, n, cov, t, f, on], i) => { const a = (m.pdpl.find((x) => x.a.n === n) || {}).a; if (!a || (on && !on())) return; if ((id === "li" || id === "ids") && decNo(id)) return;
-    const rule = f ? [...new Set(m.c.J.filter((j) => !jurOff(j, m.regs) && qHas(f, JP[j] || {})).map((j) => `${jn(j)}: ${JP[j][f]}`))].slice(0, 4).join(" · ") : "";
+    const rule = f ? [...new Set(m.c.J.filter((j) => !jurOff(j, m.regs) && qHas(f, JP[j] || {})).map((j) => `${jn(j)}: ${jpv(j, f)}`))].slice(0, 4).join(" · ") : "";
     add({ k: "q." + id, ref: "Q" + String(i + 1).padStart(2, "0"), part: "sum", n, area: a.area, t, why: rule || "", rule: 0, hint: rule, cov, pri: "H", ...lawsFor(cov[0], a) }); });
   const by = new Map(); m.insts.filter((x) => x.on && !x.derived).forEach((x) => by.set(x.j, [...(by.get(x.j) || []), x]));
+  // With many countries, those where the organisation only serves people share one question, so that the client's list stays short.
+  const far = by.size > 6 ? [...by.keys()].filter((j) => S.profile.juris[j] === "res") : [];
+  if (far.length > 1) { const l = far.flatMap((j) => by.get(j)); add({ k: "q.i.far", ref: "QS-FAR", part: "sum", n: 99, area: "Sector rules and standards", t: `Has the organisation been checked in the last year against the sector rules of the countries where it only serves people: ${far.map(jn).join(", ")}?`, why: "", hint: l.slice(0, 8).map((x) => x.name).join("; ") + (l.length > 8 ? `; and ${l.length - 8} more` : ""), cov: [], pri: "M", lk: far, laws: l.map((x) => x.name), inst: far[0] }); far.forEach((j) => by.delete(j)); }
   by.forEach((l, j) => add({ k: "q.i." + j, ref: "QS-" + j, part: "sum", n: 99, area: "Sector rules and standards", t: `Has the organisation been checked in the last year against the sector rules and standards that apply in ${jn(j)}?`, why: "", hint: l.slice(0, 8).map((x) => x.name).join("; ") + (l.length > 8 ? `; and ${l.length - 8} more` : ""), cov: [], pri: "H", lk: [j], laws: l.map((x) => x.name), inst: j }));
 }
 const sumItems = () => dpqItems().filter((x) => x.part === "sum" || (x.own && !x.dec)), detItems = () => dpqItems().filter((x) => !x.dec && x.part !== "sum" && !x.own), fullQ = () => !isClient() || !!((S.qcfg || {}).full);
@@ -158,7 +163,7 @@ const DOCCTL = ["policy", "dsr", "retention", "brp", "vendor", "aipol", "sec"];
 const TMPLRX = /\[(?:insert|company|organi[sz]ation|name|date|client|your|xx|tbd|to be)[^\]]{0,60}\]|<(?:insert|company|client|date)[^>]{0,40}>|lorem ipsum|\bxx\/xx|\bTBD\b/i;
 const MONTHSRX = "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?";
 /* The latest date that stands near a word such as "version", "approved" or "effective". A year on its own counts as its last day. */
-function docDate(t) { const rx = new RegExp(`(?:version|revis\\w*|approv\\w*|effective|issued?|updated|review(?:ed)?|dated?)[^\\n]{0,60}?\\b(?:(\\d{1,2})(?:st|nd|rd|th)?[ ./-]+)?(?:(${MONTHSRX}|\\d{1,2})[ .,/-]+)?(20\\d\\d)\\b`, "gi"), y = []; for (const m of String(t).slice(0, 8000).matchAll(rx)) y.push(+m[3]); const now = new Date().getFullYear(), ok = y.filter((v) => v <= now); return ok.length ? Math.max(...ok) : 0; }
+function docDate(t) { const rx = new RegExp(`(?:version|revis\\w*|approv\\w*|effective|issued?|updated|review(?:ed)?|dated?)[^\\n]{0,60}?\\b(?:(\\d{1,2})(?:st|nd|rd|th)?[ ./-]+)?(?:(${MONTHSRX}|\\d{1,2})[ .,/-]+)?(20\\d\\d)\\b`, "gi"), y = []; const z = String(t), ends = z.length > 12000 ? z.slice(0, 8000) + "\n\n" + z.slice(-4000) : z; for (const m of ends.matchAll(rx)) y.push(+m[3]); const now = new Date().getFullYear(), ok = y.filter((v) => v <= now); return ok.length ? Math.max(...ok) : 0; }
 // Working days in calendar days: 30 working days are about 42 days.
 const calDays = (n, unit) => (/working|business/i.test(String(unit)) ? Math.ceil((n * 7) / 5) : n);
 const limDays = (j) => { const t = (JP[j] || {}).rights || "", h = /(?:(\d) x )?(\d+) hours/i.exec(t); if (h) return Math.ceil(((+h[1] || 1) * +h[2]) / 24); const m = /(\d+)\s*(?:calendar |working |business )?(day|month|week)/i.exec(t) || (/\bone month\b/i.test(t) ? [0, 1, "month"] : null); return m ? calDays(+m[1] * ({ month: 31, week: 7 }[m[2].toLowerCase()] || 1), m[0]) : 0; };

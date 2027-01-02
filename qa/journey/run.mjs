@@ -86,7 +86,7 @@ await T("1.1 data location: each country abroad becomes a flow with the right re
 });
 await T("1.1 the flows reach the open items, the transfer assessment and the reports", async () => {
   const r = await L0.evaluate(() => ({ o: openAuto().filter((x) => x.id.startsWith("loc:")).length, doc: JSON.stringify(locDoc()), d1: JSON.stringify(d1()) })); ok(r.o >= 1, "no open item"); ok(/France/.test(r.doc) && /Data location and cross-border check/.test(r.d1), "missing in the reports");
-  await L0.click("#b-loc-43"); const f = await L0.evaluate(() => ({ st: ui.step, f: S.flows.map((x) => [x.origin, x.to, x.sens, x.how]), again: flowsFromLoc() })); ok(f.st === "4.2" && f.f.some((x) => x.join() === "UK,India,Yes,remote") && !f.again, f);
+  await L0.click("#b-loc-43"); const f = await L0.evaluate(() => ({ st: ui.step, f: S.flows.map((x) => [x.origin, x.to, x.sens, x.how]), again: flowsFromLoc() })); ok(f.st === "2.1" && f.f.some((x) => x.join() === "UK,India,Yes,remote") && !f.again, f);
 });
 await T("1.1 the flows go out and come back in the questionnaire workbook", async () => {
   await go(L0, "1.2"); const f = await file(L0, () => L0.click('[data-export="scope-xlsx"]')); await edit(L0, f, 'XLSX.utils.sheet_add_aoa(wb.Sheets["Data location"], [[99, "United Kingdom", "Brazil", "Sent", "HR system", "Payroll or benefits provider", "Employment records; Health data", "Regular"], [100, "", "Atlantis", "Stored"]], { origin: -1 });');

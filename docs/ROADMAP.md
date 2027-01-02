@@ -1,5 +1,13 @@
 # Roadmap
 
+## 0.7: assessments in step 2.1, automatic website test
+
+- **Assessments before the gaps.** DPIA, transfer, legitimate interest, vendor and AI assessments run in step 2.1, on the facts as they are today. Their results suggest ratings in step 2.2. Step 4.2 keeps what can only be finished after the fixes: measures, remaining risk, opinions and sign-off (GDPR Art. 35(7)(d), 35(11) and 36).
+- **Automatic website test.** On claude.ai, ticking the agreement starts a web search for each link. In the hosted app, the server opens the pages when `SITE_CHECK=true`. Neither sees apps or pages behind a sign-in. `tools/site-visit.mjs` records a real visit with cookies and trackers, for upload in step 2.1.
+- **Laws.** Article references for Türkiye, Morocco, Lebanon, Israel and ADGM (see the notes in the tool: some need checking). UAE Central Bank consumer protection, telemarketing and child safety rules. National transfer options for nine more countries. Countries without a data protection law say so instead of showing empty topics.
+- **Vendors.** Courts, police and regulators are no longer listed as vendors.
+- Open: no article references for Jordan, Ukraine, Chile, Vietnam, Ghana, Kazakhstan, Panama and Costa Rica. Russia is not in the Atlas.
+
 ## 0.1: hosted foundation
 - Sign-in, roles (platform admin, consultant, client admin, client user), client organisations
 - Assessments stored on the server, with autosave, conflict detection and saved versions

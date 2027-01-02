@@ -118,7 +118,7 @@ globalThis.DPW_IN = (() => {
     ["HR and admin", "CCTV and building access", "Protect people and premises", "Legitimate interest", "Video, badge number, entry times", "Staff, visitors", "Cameras; access system", "CCTV system; access system", "Security company; landlord", "M", "a:cctv"],
     ["HR and admin", "Visitor register", "Know who is on the premises", "Legitimate interest", "Name, employer, time of visit", "Visitors", "The person", "Visitor register", "Security company", "", ""],
   ].map((r, i) => ({ i, dept: r[0], activity: r[1], purpose: r[2], basis: r[3], cats: r[4], subjects: r[5], source: r[6], systems: r[7], recipients: r[8], scr: r[9], when: r[10] }));
-  const SCRM = { S: ["t_sensitive", "g_special", "q_special"], A: ["t_tech", "g_eval"], M: ["t_monitor", "g_monitor"], L: ["t_linking", "g_match"], K: ["t_capacity", "g_vuln", "u_child"] };
+  const SCRM = { S: ["t_sensitive", "g_special", "q_special", "ae_sens", "d_special", "b_sens", "o_sens"], A: ["t_tech", "g_eval"], M: ["t_monitor", "g_monitor"], L: ["t_linking", "g_match"], K: ["t_capacity", "g_vuln", "u_child"] };
   // A chosen activity brings its rows in whatever the sector. Without an activity rule, the sector decides.
   const fits = (r, q, sector) => { const S0 = [].concat(sector), W = r.when.split(" ").filter(Boolean).map((w) => { const [t, v] = w.split(":"); return [t, v.split(",")]; }), act = W.filter((w) => w[0] === "a"); return (act.length ? act : W).every(([t, l]) => (t === "s" ? S0 : q.acts || []).some((x) => l.includes(x))); };
 

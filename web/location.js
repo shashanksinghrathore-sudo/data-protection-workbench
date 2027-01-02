@@ -14,6 +14,8 @@ const EEA3 = ["NO", "IS", "LI"], NOATLAS = new Set();
 // Other names people type in the search box.
 const ALIAS = { AE: "uae emirates dubai abu dhabi", SA: "ksa kingdom", UK: "gb great britain england scotland wales", US: "usa america", KR: "korea republic", KP: "dprk", TR: "turkey", CZ: "czech republic", NL: "holland", CI: "ivory coast", CV: "cape verde", SZ: "swaziland", MM: "burma", MK: "macedonia", TL: "east timor", CD: "drc congo kinshasa", CG: "congo brazzaville", VA: "holy see", EU: "eu", HK: "hong kong sar", MO: "macau", PS: "palestinian territories", BA: "bosnia", VN: "viet nam", RU: "russian federation", ST: "sao tome", BY: "belorussia" };
 function addPlaces() {
+  // Not in the Atlas, and no general data protection law is known. Confirm with a local lawyer.
+  AL.noLaw = Object.assign({ IQ: "We know of no general data protection law there, and the country is not in the Atlas yet; confirm with a local lawyer" }, AL.noLaw);
   Object.entries(PLACES).forEach(([reg, l]) => l.split(";").forEach((x) => { const c = x.slice(0, 2); if (A.C[c]) return; NOATLAS.add(c); A.C[c] = [x.slice(3), reg, "", ""]; }));
   AL.euMembers.concat(EEA3).forEach((c) => { if (!JP[c]) JP[c] = Object.assign({}, JP.EU, { note: (EEA3.includes(c) ? "The GDPR applies through the EEA Agreement" : "The GDPR applies") + "; the national data protection act is not in the Atlas yet, so check it" }); });
 }
@@ -83,7 +85,7 @@ function locCheck(r) {
   if (!m) return [r.mech === "none" ? "s" : "f", r.mech === "none" ? "No safeguard in place" : "Safeguard not recorded", `${names}: the law asks for a ground or safeguard before the transfer.`];
   if (["derog", "limited", "exempt"].includes(m) && r.reg === "Yes") return ["s", "Exception used for a regular transfer", `${lab}. Exceptions are for occasional transfers. Look for a standing safeguard.`];
   if (m === "adequacy") return ["f", "Adequacy to confirm", "The workbench has no list for this law. Check the regulator's current list."];
-  return ["a", "Safeguard recorded", `${lab}. Check the signed document and complete the transfer risk assessment in step 4.2.`];
+  return ["a", "Safeguard recorded", `${lab}. Check the signed document and complete the transfer risk assessment in step 2.1.`];
 }
 const locSens = (r) => (r.data || []).some((d) => IN.SENS.includes(d));
 /* What does not fit together. */
@@ -121,10 +123,10 @@ function locPanel() {
    ${notes.map((n) => `<div class="watch">${esc(n)}</div>`).join("")}</div>
   <div class="panel"><div class="ph2"><div><h3>2. Data that crosses a border <span class="tag">${R.length}</span></h3><p class="sub">One row for each country and use. Complete the details: who receives the data, which data, and the safeguard.</p></div><div class="acts">${mis.length ? `<button class="btn sm primary" type="button" id="b-loc-sync">Add ${mis.length} missing</button>` : ""}<button class="btn sm" type="button" id="b-loc-add">Add a row</button></div></div>
    ${R.map(card).join("") || '<div class="empty">No data goes abroad according to the answers so far.</div>'}</div>
-  ${cl ? "" : `<div class="panel"><div class="ph2"><div><h3>3. Cross-border check by country</h3><p class="sub">The rule of each country whose people's data is used. Adequacy is checked against the lists of the <a href="${ADQ_SRC.EU[1]}" target="_blank" rel="noopener">European Commission</a> and <a href="${ADQ_SRC.UK[1]}" target="_blank" rel="noopener">gov.uk</a> only. Confirm every result with a lawyer.</p></div>${R.some(locCross) ? '<button class="btn sm primary" type="button" id="b-loc-43">Assess these flows in step 4.2</button>' : ""}</div>
+  ${cl ? "" : `<div class="panel"><div class="ph2"><div><h3>3. Cross-border check by country</h3><p class="sub">The rule of each country whose people's data is used. Adequacy is checked against the lists of the <a href="${ADQ_SRC.EU[1]}" target="_blank" rel="noopener">European Commission</a> and <a href="${ADQ_SRC.UK[1]}" target="_blank" rel="noopener">gov.uk</a> only. Confirm every result with a lawyer.</p></div>${R.some(locCross) ? '<button class="btn sm primary" type="button" id="b-loc-43">Assess these flows in step 2.1</button>' : ""}</div>
    ${O.length > 1 ? `<div class="tbl-scroll"><table style="min-width:760px"><thead><tr>${RULEHEAD.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${locRules().map((r) => `<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : '<div class="empty">Choose a country in the first tab.</div>'}</div>`}` + nav("1.1");
 }
-/* Copies flows that cross a border into the transfer risk assessment (step 4.2). */
+/* Copies flows that cross a border into the transfer risk assessment (step 2.1). */
 function flowsFromLoc() {
   const F = pj("flows"); let n = 0;
   locRows().filter((r) => locCross(r) && !(inEEA(r.from) && inEEA(r.to)) && !F.some((f) => f.loc === r.id)).forEach((r) => {
@@ -166,7 +168,7 @@ function wireLocation() {
     if ((b = t.closest("[data-go11]"))) { ui.sub["1.1"] = b.dataset.go11; render(); window.scrollTo(0, 0); return; }
     if (t.id === "b-loc-sync") { locMissing().forEach(([to, how]) => locRows().push(locNew({ to, how, auto: 1 }))); changed(); return; }
     if (t.id === "b-loc-add") { locRows().push(locNew({})); changed(); return; }
-    if (t.id === "b-loc-43") { const n = flowsFromLoc(); toast(n ? `${n} ${n === 1 ? "flow" : "flows"} added to step 4.2` : "These flows are already in step 4.2"); if (n) changed(); ui.sub["4.2"] = "xf"; go("4.2"); return; }
+    if (t.id === "b-loc-43") { const n = flowsFromLoc(); toast(n ? `${n} ${n === 1 ? "flow" : "flows"} added to step 2.1` : "These flows are already in step 2.1"); if (n) changed(); ui.sub["2.1"] = "asm"; ui.sub["2.1a"] = "xf"; go("2.1"); return; }
     if ((b = t.closest("[data-ldel]"))) { if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = "Confirm remove"; return; } asQ().loc = locRows().filter((r) => r.id !== b.dataset.ldel); changed(); return; }
   });
   document.addEventListener("change", (e) => { const t = e.target, d = t.dataset; if (!d.loc) return; const r = locRows().find((x) => x.id === d.loc); if (!r) return; if (d.k === "from" && oReg(r.from || "") !== oReg(t.value || "")) r.mech = ""; r[d.k] = t.value; changed(); });
