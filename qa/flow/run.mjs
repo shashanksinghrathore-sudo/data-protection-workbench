@@ -135,6 +135,24 @@ await T("The recorder keeps to the site and to robots.txt", async () => {
   const own = new Function("host", pick("const own =", ", L = (await") + "; return own;"), c = mk("User-agent: *\nUser-agent: Googlebot\nDisallow: /private\nDisallow: /*.pdf$\nAllow: /private/open\n\nUser-agent: Bad\nDisallow: /"), u = (p) => c("https://a.example" + p);
   ok(u("/private/x") && u("/f.pdf") && !u("/f.pdfx") && !u("/private/open") && !u("/"), "robots"); const o = own("shop.co.uk"); ok(o("www.shop.co.uk") && o("help.shop.co.uk") && !o("partner.co.uk") && !o("myshop.co.uk"), "own");
 });
+await T("Card payments, telecom operators in the UAE, Russia and GDPR Arts. 29 and 31", async () => {
+  const r = await A0.evaluate(() => { const g = (p) => { S = blank(); S.profile.name = "Dune Group (UAT)"; Object.assign(S.profile, p); changed(); return Object.values(X.regs).flat(); }, o = {}, pci = (l) => l.filter((x) => /PCI DSS/.test(x.name));
+    o.pci = [pci(g({ sector: "RET", juris: { AE: "est", SA: "res" }, q: { acts: ["shop"] } })).length, pci(g({ sector: "RET", juris: { AE: "est" }, q: { acts: ["shop"] }, fw: { int: true } })).length, pci(g({ sector: "HLT", juris: { AE: "est" }, q: { acts: ["clin"] } })).length]; o.off = pci(g({ sector: "RET", juris: { AE: "est" }, q: { acts: ["shop"] } })).every((x) => !(X.insts.find((i) => i.key === x.key) || {}).on);
+    g({ sector: "RET", juris: { SA: "est" }, q: { acts: ["shop"] } }); S.inst["INT|PCI Data Security Standard (PCI DSS)"] = true; S.profile.juris = { AE: "est", SA: "est" }; changed(); o.keep = X.insts.some((i) => /PCI DSS/.test(i.name) && i.on);
+    o.tel = g({ sector: "TEL", juris: { AE: "est" } }).some((x) => /TDRA/.test(x.name)); o.tel0 = g({ sector: "RET", juris: { AE: "est" } }).some((x) => /TDRA/.test(x.name)); o.ru = g({ sector: "TRN", juris: { RU: "res" } }).some((x) => /152-FZ/.test(x.name) && x.tier === 1); o.clk = BCLK.RU.map((x) => x[2]).join();
+    g({ sector: "RET", juris: { DE: "est" }, q: { vend: ["cloud"] } }); const s = pjArts().find((x) => /EU/.test(x.id)); o.a = ["Art. 29", "Art. 31"].every((a) => s.arts.some((r) => r[0] === a && artOn(s, r, X.c))); return o; });
+  ok(r.pci.join() === "1,1,0" && r.off && r.keep && r.tel && !r.tel0 && r.ru && r.clk === "24,72" && r.a, r);
+});
+await T("Laws without a legitimate interest basis, free-zone scope, and transfers under a law with no general ban", async () => {
+  const r = await A0.evaluate(() => { const o = {}, set = (p) => { S = blank(); S.profile.name = "Dune Group (UAT)"; Object.assign(S.profile, p); changed(); }, q = { acts: ["shop"], data: ["id"], subj: ["cust"] };
+    const fill = () => { S.ropa = smList(secsOf(S.profile), asQ(), M.depts).map((x, i) => ({ ...smRow(x), id: "r" + i, sug: false })); changed(); };
+    set({ sector: "RET", juris: { AE: "est" }, q }); o.home = noLIhome(); o.law = !!(X.regs.AE.find((x) => /^DIFC/.test(x.name)) || {}).note || !X.regs.AE.some((x) => /^DIFC/.test(x.name) && x.tier === 1 && !x.off); fill(); o.li = S.ropa.filter((x) => /^legitimate interest/i.test(x.basis)).length;
+    set({ sector: "RET", juris: { AE: "est" }, aez: { ON: false, ADGM: true }, q }); o.adgm = noLIhome() || noLI().length; o.why = X.regs.AE.some((x) => /45\) of 2021/.test(x.name) && /Art\. 2\(2\)/.test(x.why));
+    set({ sector: "RET", juris: { AE: "est", DE: "est" }, q }); fill(); o.mix = [noLIhome(), noLI().join(), asmRows().some((x) => x.k === "1.0" && /UAE federal law/.test(x.t) && x.st === "P")];
+    set({ sector: "RET", juris: { US: "est" }, q }); fill(); const t = S.ropa[0]; t.transfer = "Yes"; t.xdest = "India"; S.xfer[t.id] = { mech: "none" }; changed(); o.us = asmRows().find((x) => x.t === "Transfer: " + t.activity).st;
+    set({ sector: "RET", juris: { DE: "est" }, q }); fill(); const u = S.ropa[0]; u.transfer = "Yes"; u.xdest = "India"; S.xfer[u.id] = { mech: "none" }; changed(); o.de = asmRows().find((x) => x.t === "Transfer: " + u.activity).st; return o; });
+  ok(r.home && r.law && r.li === 0 && !r.adgm && r.why && !r.mix[0] && r.mix[1] === "AE" && r.mix[2] && r.us === "P" && r.de === "N", r);
+});
 await T("The breach procedure names sector notices, and plans show only their own findings", async () => {
   await org(A0, SA); const r = await A0.evaluate(() => { S.profile.sector = "FIN"; S.profile.licence = "PSP"; S.sama = [{ id: "a", lib: 0 }, { id: "b", lib: 24 }]; changed(); acceptAll(); changed(); return { b: docText({ blocks: draftBlocks("brp") }), p: docText({ blocks: planBlocks("A1") }), p2: docText({ blocks: planBlocks("C3") }), step: X.inits.some((i) => /See the key area in step/.test(docText({ blocks: planBlocks(i.id) }))), n: sectorNotices().length, ob: M.sama[24][1] }; }); ok(r.n > 0 && /SAMA Cyber Security Framework/.test(r.b) && !r.p.includes(r.ob) && r.p2.includes(r.ob) && !r.step, [r.n, r.ob, r.step]);
 });

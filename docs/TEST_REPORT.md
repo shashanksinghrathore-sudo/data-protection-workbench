@@ -1,4 +1,25 @@
-# Test report: release 0.3
+# Test report
+
+## Release 0.7, 2 January 2027: a second hundred profiles, assessments in step 2.1, automatic website test
+
+Profiles of well-known kinds of business in eight sectors, about half of them in the UAE. Names and results per company are not kept here.
+
+| Check, final code | Result |
+|---|---|
+| Laws, questions and transfers on 100 profiles | 100 of 100 (65 in round 1) |
+| Steps 1.2 to 3.3 on 100 profiles | 86 of 100. The other 14 include a country without an article list or without a law, and the tool says so |
+| Assessments, documents, Excel files, damaged files, half-way changes, every screen | 100 of 100 each |
+| `qa/flow`, `quest`, `project`, `toolkit`, `sources`, `journey`, `world` | 24, 11, 9, 11, 26, 36 and 19, all passed |
+| Sample-firm scenarios; server tests; acceptance suites | 100 of 100; 95 of 95; 48 and 23, all passed |
+
+Main faults found and fixed: legitimate interest offered under laws that do not have it (UAE federal law, India, China); DIFC and ADGM law
+shown to onshore companies; US transfers failed for lack of a mechanism; PCI DSS offered only with the international benchmarks; GDPR
+Arts. 29 and 31 missing; the website test never started by itself. Two code reviews found 12 and 2 problems; all are fixed.
+
+Limits: the expected results were written by the same author as the tool. The automatic website test ran on simulated answers only.
+UAE telecom, telemarketing and child safety rules and all Russian rules come from commentary. No lawyer has reviewed the content.
+
+## Release 0.3
 
 ## Release 0.5.7, 1 January 2027: a hundred business profiles in ten rounds
 

@@ -25,7 +25,7 @@ const LAWWHO = [
   [/Consumer Data Right/i, "Binds designated sectors: banking, non-bank lending and energy.", (c) => c.sectors.includes("FIN") || c.sectors.includes("ENR")],
   [/small-scale personal information/i, "Eases some duties for small organisations.", () => S.profile.size === "S"],
 ];
-function lawNote(r, c) { if (r[1] !== "D" || r[9] !== "ALL" || !(c.acts.length || c.data.length)) return ""; const x = LAWWHO.find((w) => w[0].test(r[5])); return x && !x[2](c) ? x[1] : ""; }
+function lawNote(r, c) { if (r[0] === "AE" && /^DIFC .*ADGM/.test(r[5])) return aezList().some((z) => z !== "ON") ? "" : "Binds only entities registered in the DIFC or ADGM. Tick the zone in step 1.1 if that applies."; if (r[1] !== "D" || r[9] !== "ALL" || !(c.acts.length || c.data.length)) return ""; const x = LAWWHO.find((w) => w[0].test(r[5])); return x && !x[2](c) ? x[1] : ""; }
 
 /* ---------- Sector rules for only part of a sector ---------- */
 const SECWHO = [
@@ -45,7 +45,7 @@ const SECWHO = [
 ];
 const secFit = (name, c) => { if (!c.acts.length) return ""; const x = SECWHO.find((w) => w[0].test(name)); return x && !x[2](c) ? `Written for ${x[1]}, so it is not selected. Tick it if that fits.` : ""; };
 // Sector rules that an activity brings in even when the sector was not chosen.
-const SPECIAL = [[/^E-Commerce Law/i, (c) => ["shop", "deliver", "platform"].some((a) => c.acts.includes(a))], [/My Health My Data/i, (c) => c.data.includes("hlt")], [/Fair Credit Reporting/i, (c) => c.acts.includes("lend") || c.data.includes("credit")], [/Family Educational/i, (c) => c.acts.some((a) => ["teach", "lms", "exam"].includes(a))], [/Children's Online Privacy Code|age assurance/i, (c) => c.flags.children], [/Platform Work Directive|^Rider Law/i, (c) => c.acts.includes("deliver")], [/deceptive design/i, (c) => c.acts.includes("platform")], [/Do Not Call/i, (c) => c.flags.marketing], [/Article 5\(3\) ePrivacy/i, (c) => c.data.includes("dev")]];
+const SPECIAL = [[/PCI DSS/, (c) => ["pay", "shop"].some((a) => c.acts.includes(a))], [/^E-Commerce Law/i, (c) => ["shop", "deliver", "platform"].some((a) => c.acts.includes(a))], [/My Health My Data/i, (c) => c.data.includes("hlt")], [/Fair Credit Reporting/i, (c) => c.acts.includes("lend") || c.data.includes("credit")], [/Family Educational/i, (c) => c.acts.some((a) => ["teach", "lms", "exam"].includes(a))], [/Children's Online Privacy Code|age assurance/i, (c) => c.flags.children], [/Platform Work Directive|^Rider Law/i, (c) => c.acts.includes("deliver")], [/deceptive design/i, (c) => c.acts.includes("platform")], [/Do Not Call/i, (c) => c.flags.marketing], [/Article 5\(3\) ePrivacy/i, (c) => c.data.includes("dev")]];
 const bySpecial = (r, c) => SPECIAL.some(([rx, t]) => rx.test(r[5]) && t(c));
 
 /* ---------- Transfer grounds by country of origin ----------
@@ -69,6 +69,7 @@ const XNAT = {
   ZA: [N0, ["law", "Recipient bound by a law with adequate protection (POPIA s. 72(1)(a))"], ["bcr", "Binding corporate rules (s. 72(1)(a))"], ["scc", "Binding agreement with adequate protection (s. 72(1)(a))"], ["consent", "Consent, a contract, or benefit of the person (s. 72(1)(b)-(e))"], N1],
   PH: [N0, ["contract", "Contract or other reasonable means that give comparable protection: the sender stays accountable (Data Privacy Act s. 21)"], ["cert", "Recipient certified under APEC or Global CBPR"], ["consent", "Consent of the person"], N1],
   UY: [N0, ["adequacy", "Country the URCDP treats as adequate (Law 18.331 Art. 23)"], ["scc", "Contract clauses or a code of conduct authorised by the URCDP"], ["consent", "Consent, a contract, or another exception in Art. 23"], N1],
+  RU: [N0, ["notice", "Notice of the transfer given to Roskomnadzor, and no ban or limit received (152-FZ Art. 12)"], N1],
   CN: [N0, ["assessment", "Security assessment passed at the CAC: critical infrastructure operators, important data or large volumes (PIPL Art. 38(1) and 40)"], ["scc", "CAC standard contract signed and filed (Art. 38(3))"], ["cert", "Certification by an accredited body (Art. 38(2))"], ["exempt", "Exempt case under the 2024 cross-border data provisions, such as a contract with the person or small volumes, recorded in writing"], N1],
   EG: [N0, ["licence", "Licence or permit from the Centre, and protection at least equal to Egyptian law (PDPL Art. 14)"], ["consent", "Explicit consent, for a case listed in Art. 15"], ["processor", "Disclosure to a controller or processor abroad under a licence (Art. 16)"], N1],
   TR: [N0, ["adequacy", "Country, sector or body with a Board adequacy decision (Law 6698 Art. 9(1))"], ["scc", "Board standard contract, unchanged, and notified within five business days of signing (Art. 9(4) and (5))"], ["bcr", "Binding corporate rules approved by the Board (Art. 9(4))"], ["approval", "Written undertaking with the Board's permission (Art. 9(4))"], ["derog", "Occasional case listed in Art. 9(6)"], N1],
